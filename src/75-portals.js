@@ -9,10 +9,10 @@
 // scene, built into the page (see build.mjs), behind moving mist.
 //
 // Walking into either navigates the browser to that site, as clicking a link
-// would (client/wwwad-links.js). The links are written once, here.
+// would (wwwad-links.js in wwwad-core). The links are written once, here.
 // ===========================================================================
 
-// Where each portal leads comes from WWWAD_SITES, written into the page when it is built (scripts/sites.mjs): the other sites' ports on this machine by default, their real addresses for the deployed build.
+// Where each portal leads comes from WWWAD_SITES, written into the page when it is built (build.mjs): the other sites' ports on this machine by default, their real addresses for the deployed build.
 const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
   { key: 'lariano', label: 'Palazzo Lariano', href: PORTAL_HREF.lariano || WWWAD_SITES.palazzo, arrive: 'hainmoor-door', back: 'Lariano gate' },
@@ -135,7 +135,7 @@ function portalFrame() {
   if (under && P.x > BARROW.end - 0.75 && Math.abs(P.z - DOOR.z) < DOOR.w / 2 + 0.1) through = PORTALS[1];
   portalWays.frame(near, through);
 }
-// What happens on walking in is the shared code's (client/wwwad-links.js); this is what it needs from the moor.
+// What happens on walking in is the shared code's (wwwad-links.js in wwwad-core); this is what it needs from the moor.
 const portalWays = wwwadPortals({
   sign: document.getElementById('door'),
   identity: () => net.identity(),

@@ -6,9 +6,9 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 // off to one side, and a ring of small stones round the lot. Everything is
 // made by this page when it opens. Units are metres. +Y is up; north is -Z.
 //
-// The helpers, the walking and the visitors are copies from the palace
-// (scenes/palazzo), kept recognisably parallel until the shared walking library
-// is extracted (docs/DESIGN.md, decision 16).
+// The helpers and the visitors began as copies from the palace
+// (the palazzo scene of the world-wide-wad repository); the walking is the shared library from wwwad-walk
+// (decision 16 in that repository's docs/DESIGN.md).
 // ---------------------------------------------------------------------------
 
 const TEST = window.__HAINMOOR_TEST__ || null;       // set only by the headless test harness

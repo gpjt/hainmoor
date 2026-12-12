@@ -1,6 +1,6 @@
 
 // ===========================================================================
-// Other visitors. The shared code (client/wwwad-visitors.js) keeps the list of
+// Other visitors. The shared code (wwwad-visitors.js in wwwad-core) keeps the list of
 // who is here, their names over their heads and the chat box; this file draws
 // them, each as a cloaked figure carrying a lantern, and tells the
 // shared code about the moor. If there is no server, none of this shows and
@@ -74,7 +74,7 @@ function buildVisitors() {
 }
 
 // --- everything else ---------------------------------------------------------------
-// Who is here, their names and what they say, the name box and the chat: the shared code in client/wwwad-visitors.js.
+// Who is here, their names and what they say, the name box and the chat: the shared code in wwwad-visitors.js in wwwad-core.
 const net = wwwadVisitors({
   url: TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
   camera, view: canvas, headHeight: 2.0,

@@ -1,6 +1,6 @@
 // ===========================================================================
 // Walking. The body, the input and the controls round the view are the shared
-// code in walk/wwwad-walk.js; this file tells it about the moor, and
+// code in wwwad-walk.js, from the wwwad-walk repository; this file tells it about the moor, and
 // runs the frame loop. There is land everywhere; floors lie under the barrow; and there is an edge in the fog.
 // ===========================================================================
 
@@ -137,7 +137,7 @@ async function main() {
   $('soundBtn').addEventListener('click', toggleSound); walker.bind(); net.bind();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
-  const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are? (client/wwwad-links.js)
+  const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are? (wwwad-links.js in wwwad-core)
   walker.startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
   net.arrive(arrival);
   window.__boot('ready'); document.body.dataset.ready = '1';
@@ -163,7 +163,7 @@ function installDebug() {                                  // hooks for the head
     },
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
-    P, PLACES, THREE, scene, camera, renderer, net, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
+    P, PLACES, THREE, scene, camera, renderer, net, keys, portalLeaving: () => portalWays.leaving, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
   };
 }
