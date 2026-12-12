@@ -78,7 +78,7 @@ From anywhere:
 
 ```
 curl -s -o /dev/null -D - https://hainmoor.gpjt.dev/ | head -5          # 200, text/html
-curl -s https://hainmoor.gpjt.dev/ | grep -c 'wwwad-walk'               # not 0: this repository's build (the old page does not name that repository)
+curl -s https://hainmoor.gpjt.dev/ | grep -c 'wwwad-core'               # not 0: this repository's build (the old page does not name that repository)
 curl -s -o /dev/null -D - https://hainmoor.gpjt.dev/auth/google/login | grep -i '^location'    # accounts.google.com, with redirect_uri=https%3A%2F%2Fhainmoor...
 ```
 
