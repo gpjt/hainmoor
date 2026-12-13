@@ -16,7 +16,9 @@ scene, and deployed from there at `hainmoor.gpjt.dev` on 10 December. On
 wwwad-core and wwwad-walk; the place itself is unchanged. Three portals
 lead out, to Amagasa Street, the Palazzo Lariano and Nerathis, and each
 of those has a portal here. See `docs/DESIGN.md`; `docs/DEPLOY.md` is how
-this repository's build takes the old one's place on the server.
+this repository's build took the old one's place on the server, which
+Giles reported done on 13 December 2026; the copy in `world-wide-wad`
+has since been removed.
 
 ## Commands
 

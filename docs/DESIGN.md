@@ -118,9 +118,15 @@ shadows), no post-processing.
 - Its animation (grass, fog, motes, flicker) and its wind sound were
   not checked by any test; only stills were looked at.
 
-## Still to do
+- Deployed from this repository: Giles reported on 13 December 2026
+  that he had swapped the services by `docs/DEPLOY.md` and that all looks
+  good. What he looked at, and on which devices, is not recorded.
 
-1. Deploying this repository's build in place of the one from
-   `world-wide-wad` (`docs/DEPLOY.md`).
-2. Then removing the moor from `world-wide-wad`, whose tests still walk
-   between its own three scenes.
+## Done since the move
+
+1. This repository's build deployed in place of the one from
+   `world-wide-wad` (reported 13 December 2026).
+2. The moor removed from `world-wide-wad` (13 December 2026). Its portal
+   test there now uses a stand-in for this site, so no test walks a
+   browser between this site and a real other one: each side is tested
+   alone.

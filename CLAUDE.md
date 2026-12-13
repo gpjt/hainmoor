@@ -30,8 +30,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   the tools in `world-wide-wad/test/`.
 - `docs/DEPLOY.md` and `deploy/hainmoor.service`: how it is deployed at
   `hainmoor.gpjt.dev`.
-- Checked in headless Chromium only since the move. Giles has walked the
-  deployed moor (built from `world-wide-wad`) on desktop and phone.
+- Deployed from this repository: Giles reported on 13 December 2026 that
+  the swap was done and all looks good. The copy in `world-wide-wad` was
+  then removed; this is the only one. The tests run in headless Chromium
+  only.
 
 ## Commands
 

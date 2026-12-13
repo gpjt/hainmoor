@@ -4,11 +4,13 @@ How this repository's build takes over `hainmoor.gpjt.dev` from the one
 that has run there since 10 December 2026, built from the
 `world-wide-wad` repository.
 
-Status: **written on 12 December 2026 and not yet carried out.** What it
-rests on: step 1 (install, build, the server's start command) was
+Status: **carried out by Giles**, who reported on 13 December 2026 that
+the moor was deployed this way and that all looks good. Which of the
+checks he ran is not recorded. What the steps rested on when written (12
+December): step 1 (install, build, the server's start command) was
 rehearsed on a developer's machine from a fresh clone, with no GitHub key
 and no sign-in settings, and the page was served with the deployed
-addresses in it. The swap of services was not rehearsed. The rest is as
+addresses in it. The swap of services was not rehearsed. The rest was as
 it was done for Nerathis on 12 December 2026 (`docs/DEPLOY.md` in that
 repository), which worked. The shape of the whole thing, and what each
 nginx must do, are in `docs/DEPLOY.md` of `world-wide-wad`.
@@ -94,18 +96,21 @@ Then in a browser:
 
 ## Going back
 
-If anything is wrong, the old build is still on the VM:
+This worked only until `/opt/wwwad` was next updated: the moor was taken
+out of `world-wide-wad` on 13 December 2026, and a `git pull` there
+removes the old build's files. Until then:
 
 ```
 sudo systemctl disable --now hainmoor
 sudo systemctl enable --now wwwad@hainmoor
 ```
 
+After it, going back means an earlier commit of this repository
+("Updating", below, with `git checkout <commit>` in place of `git pull`).
+
 ## Afterwards, in `/opt/wwwad`
 
-Until the moor is taken out of `world-wide-wad`, that repository still
-builds a copy of it, which nothing serves. Two things to know when
-updating the street and the palace there:
+Two things to know when updating the street and the palace there:
 
 - `sudo systemctl restart 'wwwad@*'` restarts only the instances that
   are running, so it leaves the moor alone. Do not `enable` or `start`
@@ -124,7 +129,11 @@ WWWAD_SITES=deploy/sites.json npm run build
 uv sync --project node_modules/wwwad-core/server --no-dev
 ```
 
-then `sudo systemctl restart hainmoor`.
+then:
+
+```
+sudo systemctl restart hainmoor
+```
 
 `npm ci` empties `node_modules` and fills it again, which takes the
 server's `.venv` with it; that is why `uv sync` is run every time, and
