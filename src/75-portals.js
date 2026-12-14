@@ -12,12 +12,14 @@
 // would (wwwad-links.js in wwwad-core). The links are written once, here.
 // ===========================================================================
 
-// Where each portal leads comes from WWWAD_SITES, written into the page when it is built (build.mjs): the other sites' ports on this machine by default, their real addresses for the deployed build.
+// Where each portal leads is written here, as a link's address is written in a page: the other sites' real addresses. A page built
+// on a developer's machine leads to them too. (Until 14 December 2026 a file of addresses, sites.json, was written into the page by
+// the build, with ports on this machine by default; decision 26 in world-wide-wad's DESIGN.md.) A test can name others (portalHref).
 const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
-  { key: 'lariano', label: 'Palazzo Lariano', href: PORTAL_HREF.lariano || WWWAD_SITES.palazzo, arrive: 'hainmoor-door', back: 'Lariano gate' },
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || WWWAD_SITES.amagasa, arrive: 'hainmoor-gate', back: 'Amagasa gate' },
-  { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || WWWAD_SITES.nerathis, arrive: 'hainmoor-door', back: 'Nerathis gate' },
+  { key: 'lariano', label: 'Palazzo Lariano', href: PORTAL_HREF.lariano || 'https://palazzo.gpjt.dev/', arrive: 'hainmoor-door', back: 'Lariano gate' },
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'hainmoor-gate', back: 'Amagasa gate' },
+  { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'hainmoor-door', back: 'Nerathis gate' },
 ];
 // The lesser trilithon that leads to Nerathis: where it stands, the way out through it (nx, nz) and the way across it (tx, tz).
 const SEA = (() => { const a = HENGE.sea.deg * PI / 180, yaw = -a; return { x: Math.sin(a) * HENGE.inner, z: -Math.cos(a) * HENGE.inner, nx: Math.sin(a), nz: -Math.cos(a), tx: Math.cos(yaw), tz: -Math.sin(yaw), yaw, w: HENGE.sea.w, h: HENGE.sea.top }; })();
