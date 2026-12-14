@@ -8,7 +8,7 @@ visitors are cloaked figures, each carrying a lantern lit in their own
 colour, which is seen through the fog before its bearer is.
 
 It is a World-wide WAD site. The project's decisions are recorded in
-`docs/DESIGN.md` of the `world-wide-wad` repository, by number; this note
+`DESIGN.md` of the `world-wide-wad` repository, by number; this note
 is about this place only.
 
 ## Where it came from

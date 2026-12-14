@@ -1,7 +1,6 @@
-# Hainmoor, as a service of its own on the VM that runs the World-wide WAD sites. It takes the place of
-# wwwad@hainmoor, which ran the moor from the world-wide-wad repository, on the same port and with the same settings file.
-# Install as /etc/systemd/system/hainmoor.service, then:
+# Hainmoor as a systemd service. Install as /etc/systemd/system/hainmoor.service, then:
 #
+#   systemctl daemon-reload
 #   systemctl enable --now hainmoor
 #
 # It reads its settings from /etc/wwwad/hainmoor.env. See docs/DEPLOY.md.

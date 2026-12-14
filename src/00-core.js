@@ -8,7 +8,7 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 //
 // The helpers and the visitors began as copies from the palace
 // (the palazzo scene of the world-wide-wad repository); the walking is the shared library from wwwad-walk
-// (decision 16 in that repository's docs/DESIGN.md).
+// (decision 16 in that repository's DESIGN.md).
 // ---------------------------------------------------------------------------
 
 const TEST = window.__HAINMOOR_TEST__ || null;       // set only by the headless test harness

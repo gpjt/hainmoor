@@ -1,39 +1,44 @@
 # Deploying Hainmoor
 
-How this repository's build takes over `hainmoor.gpjt.dev` from the one
-that has run there since 10 December 2026, built from the
-`world-wide-wad` repository.
+How the moor is put on the internet as `hainmoor.gpjt.dev`. The general
+account is `docs/DEPLOY.md` in `wwwad-core` (after `npm install`, in
+`node_modules/wwwad-core/`): what a deployed site is, what the web
+server in front must do, and how to set a machine up. This note is those
+steps with this site's names.
 
-Status: **carried out by Giles**, who reported on 13 December 2026 that
-the moor was deployed this way and that all looks good. Which of the
-checks he ran is not recorded. What the steps rested on when written (12
-December): step 1 (install, build, the server's start command) was
-rehearsed on a developer's machine from a fresh clone, with no GitHub key
-and no sign-in settings, and the page was served with the deployed
-addresses in it. The swap of services was not rehearsed. The rest was as
-it was done for Nerathis on 12 December 2026 (`docs/DEPLOY.md` in that
-repository), which worked. The shape of the whole thing, and what each
-nginx must do, are in `docs/DEPLOY.md` of `world-wide-wad`.
+Status: deployed. It has been at this address since 10 December 2026, at first built from
+the `world-wide-wad` repository, where the project began. This
+repository's build took over by 13 December 2026, when Giles reported
+that he had carried out the swap by an earlier form of this note and
+that all looked good. Which checks he ran is not recorded.
 
-## What changes and what does not
+The note was rewritten on 14 December 2026 as how the site is deployed,
+not how it was moved. **In this form it has not been followed from
+nothing.** Its commands are the ones that were run, apart from step 4:
+until that day the machine's nginx had every site in one file, kept in
+`world-wide-wad`, and whether step 4 has been carried out there is not
+recorded here.
 
-- **Changes:** the moor gets a folder of its own on the VM
-  (`/opt/hainmoor`) and a service of its own (`hainmoor.service`), in
-  place of the instance `wwwad@hainmoor` that runs from `/opt/wwwad`. Its
-  server becomes `wwwad-core`'s, fetched by `npm ci` into `node_modules`.
-- **Does not change:** the name, the port (8767), nginx on the VM, the
-  front nginx, the certificate, Google's redirect addresses, and the
-  settings file `/etc/wwwad/hainmoor.env`, which the new service reads as
-  the old one did. The session secret and the place's name are the same,
-  so people who are signed in stay signed in (read in core's `auth.py`:
-  the cookie's name and signature depend on those two and nothing else).
-- **For visitors:** the place is the same. Everyone on the moor is
-  dropped for a few seconds at the swap; pages reconnect by themselves
-  and denizens rejoin without being asked.
+## What it is
 
-## The swap
+| | |
+|---|---|
+| Address | `https://hainmoor.gpjt.dev` |
+| Folder | `/opt/hainmoor` |
+| Service | `hainmoor`, from `deploy/hainmoor.service` |
+| Port | 8767, on `127.0.0.1` |
+| Settings | `/etc/wwwad/hainmoor.env` |
+| nginx | `/etc/nginx/wwwad/hainmoor.conf`, from `deploy/nginx.conf` |
 
-1. **The code, the page and the server.** On the VM:
+It runs as the user `wwwad`. Its server is `wwwad-core`'s, which
+`npm ci` fetches at the commit `package.json` names.
+
+## Installing
+
+On a machine set up as core's guide says ("Setting up the machine,
+once").
+
+1. **The code, the page and the server.**
 
    ```
    sudo git clone https://github.com/gpjt/hainmoor.git /opt/hainmoor
@@ -51,28 +56,55 @@ nginx must do, are in `docs/DEPLOY.md` of `world-wide-wad`.
    exit
    ```
 
-   `npm ci` fetches `wwwad-core` and `wwwad-walk` from GitHub at the
-   commits `package.json` names; both are public and no key is needed.
-   (`.npmrc` here sets `allow-git=all`, which npm 12 needs before it will
-   fetch a git dependency.) `WWWAD_SITES=deploy/sites.json` makes the
-   portals lead to the real addresses. Nothing so far has touched the
-   running site.
+   `WWWAD_SITES=deploy/sites.json` makes the portals lead to the other
+   sites' real addresses. (`.npmrc` here sets `allow-git=all`, which
+   npm 12 needs before it will fetch a git dependency.)
 
-2. **The service.** As yourself:
+2. **Settings.** `/etc/wwwad/hainmoor.env`:
+
+   ```
+   PORT=8767
+   WWWAD_PUBLIC_URL=https://hainmoor.gpjt.dev
+   WWWAD_GOOGLE_CLIENT_ID=...
+   WWWAD_GOOGLE_CLIENT_SECRET=...
+   WWWAD_SESSION_SECRET=...
+   WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt
+   ```
+
+   What the last four are, and where they come from, is in core's
+   `docs/SIGN-IN-SETUP.md`. The file is never put in a repository.
+
+   ```
+   sudo chown root:wwwad /etc/wwwad/hainmoor.env
+   sudo chmod 640 /etc/wwwad/hainmoor.env
+   ```
+
+3. **The service.**
 
    ```
    sudo cp /opt/hainmoor/deploy/hainmoor.service /etc/systemd/system/
    sudo systemctl daemon-reload
-   sudo systemctl disable --now wwwad@hainmoor
    sudo systemctl enable --now hainmoor
    sudo journalctl -u hainmoor -n 20
    ```
 
-   The two cannot run at once: they want the same port. The log should
-   say `Hainmoor: listening on http://127.0.0.1:8767/` and should not
-   carry the warning that no sign-in is set up.
+   The log should say `listening on http://127.0.0.1:8767/` and should
+   not carry the warning that no sign-in is set up.
 
-That is all: nginx already passes `hainmoor.gpjt.dev` to port 8767.
+4. **nginx.**
+
+   ```
+   sudo cp /opt/hainmoor/deploy/nginx.conf /etc/nginx/wwwad/hainmoor.conf
+   sudo nginx -t && sudo systemctl reload nginx
+   ```
+
+5. **Outside this machine.** The name `hainmoor.gpjt.dev` must reach it over
+   `https`, and the Google client whose keys are in the settings file
+   must list this redirect address:
+
+   ```
+   https://hainmoor.gpjt.dev/auth/google/callback
+   ```
 
 ## Checking it
 
@@ -80,7 +112,6 @@ From anywhere:
 
 ```
 curl -s -o /dev/null -D - https://hainmoor.gpjt.dev/ | head -5          # 200, text/html
-curl -s https://hainmoor.gpjt.dev/ | grep -c 'wwwad-core'               # not 0: this repository's build (the old page does not name that repository)
 curl -s -o /dev/null -D - https://hainmoor.gpjt.dev/auth/google/login | grep -i '^location'    # accounts.google.com, with redirect_uri=https%3A%2F%2Fhainmoor...
 ```
 
@@ -94,39 +125,18 @@ Then in a browser:
    through the portal that leads back from each site.
 4. On a phone: walk, look, and open the chat.
 
-## Going back
-
-This worked only until `/opt/wwwad` was next updated: the moor was taken
-out of `world-wide-wad` on 13 December 2026, and a `git pull` there
-removes the old build's files. Until then:
-
-```
-sudo systemctl disable --now hainmoor
-sudo systemctl enable --now wwwad@hainmoor
-```
-
-After it, going back means an earlier commit of this repository
-("Updating", below, with `git checkout <commit>` in place of `git pull`).
-
-## Afterwards, in `/opt/wwwad`
-
-Two things to know when updating the street and the palace there:
-
-- `sudo systemctl restart 'wwwad@*'` restarts only the instances that
-  are running, so it leaves the moor alone. Do not `enable` or `start`
-  `wwwad@hainmoor` again: it would fail to start, the port being taken.
-- The street's and the palace's portals to the moor are links to
-  `hainmoor.gpjt.dev` and need nothing done.
-
 ## Updating
 
 As `wwwad`, in `/opt/hainmoor`:
 
 ```
+sudo -u wwwad -H bash
+cd /opt/hainmoor
 git pull
 npm ci --omit=dev
 WWWAD_SITES=deploy/sites.json npm run build
 uv sync --project node_modules/wwwad-core/server --no-dev
+exit
 ```
 
 then:
@@ -141,3 +151,12 @@ why the service is restarted afterwards. When only this site's own page
 has changed (`package.json` and `place.json` untouched), `git pull` and
 the build line are enough, with no restart: the server reads the page
 from disk for each request.
+
+A restart drops everyone here for a few seconds. Pages reconnect by
+themselves and denizens rejoin without being asked.
+
+To go back to an earlier build, do the same with
+`git checkout <commit>` in place of `git pull`.
+
+If `deploy/nginx.conf` or `deploy/hainmoor.service` has changed, copy it
+again as in steps 3 and 4.
