@@ -16,7 +16,7 @@
 const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
   { key: 'lariano', label: 'Palazzo Lariano', href: PORTAL_HREF.lariano || WWWAD_SITES.palazzo, arrive: 'hainmoor-door', back: 'Lariano gate' },
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || WWWAD_SITES.amagasa, arrive: 'hainmoor-gate', back: 'Barrow chamber' },
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || WWWAD_SITES.amagasa, arrive: 'hainmoor-gate', back: 'Amagasa gate' },
   { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || WWWAD_SITES.nerathis, arrive: 'hainmoor-door', back: 'Nerathis gate' },
 ];
 // The lesser trilithon that leads to Nerathis: where it stands, the way out through it (nx, nz) and the way across it (tx, tz).

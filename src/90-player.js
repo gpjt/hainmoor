@@ -12,14 +12,18 @@ const PLACES = [   // name, x, z, heading (0 = north, 90 = west, 180 = south, 27
   ['Lariano gate', 0, -3.7, 180, 2],                       // inside the horseshoe with the great trilithon behind, as if having stepped out of its arch
   ['Barrow chamber', 56.2, -18, 90, 0, BY + 1],            // in the chamber with the street's doorway behind
   ['Nerathis gate', -3.9, -2.8, 234, 2],                   // inside the horseshoe with the lesser trilithon behind
+  ['Amagasa gate', 56.2, -18, 90, 0, BY + 1],              // where the street's portal sends people: the same spot as 'Barrow chamber', under a name of its own
 ];
+// Places by portals are left out of the Places menu, so that portals are found by walking. They are still places: the site at
+// the other end of each portal asks for its one by name, and place.json lists them all.
+const OFF_MENU = ['Lariano gate', 'Nerathis gate', 'Amagasa gate'];
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 0, z: 40, yaw: 0 },
   ground: (x, z, y) => groundAt(x, z, y),
   refuse: (x, z) => { const out = x * x + z * z; return out > EDGE * EDGE && out > P.x * P.x + P.z * P.z; },       // far out in the fog there is no going further, only back
-  places: PLACES,
+  places: PLACES, offMenu: OFF_MENU,
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
   alsoButtons: [$('soundBtn')],
   canChat: () => net.present, openChat: () => net.chat.open(),

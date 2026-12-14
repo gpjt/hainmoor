@@ -104,7 +104,13 @@ shadows), no post-processing.
   here.
 - **A portal names the place it leads back to** (`back` in `PORTALS`),
   and each other site's portal here asks for that place by name
-  (`#arrive=lariano-gate` and so on). Renaming one of those three places
+  (`#arrive=lariano-gate`, `#arrive=amagasa-gate`, `#arrive=nerathis-gate`).
+  Those three places are left out of the Places menu (`OFF_MENU` in
+  `src/90-player.js`), so that the portals are found by walking: decision
+  25 in `world-wide-wad`'s design note, 14 December 2026. "Amagasa gate"
+  was added then, at the same spot as "Barrow chamber", which the
+  street's portal used to ask for and which is still in the menu.
+  Renaming one of those three places
   breaks the way in from another site, which no test here can see.
 - Stone shapes come from a seed passed to `megalith()`; the ring stones
   and tussocks from their own seeded random streams. Changing a seed or
