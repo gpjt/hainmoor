@@ -65,7 +65,7 @@ nginx must do, are in `docs/DEPLOY.md` of `world-wide-wad`.
    sudo systemctl daemon-reload
    sudo systemctl disable --now wwwad@hainmoor
    sudo systemctl enable --now hainmoor
-   journalctl -u hainmoor -n 20
+   sudo journalctl -u hainmoor -n 20
    ```
 
    The two cannot run at once: they want the same port. The log should

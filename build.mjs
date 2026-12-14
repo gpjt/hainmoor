@@ -13,7 +13,7 @@ for (const name of ['amagasa', 'palazzo', 'nerathis']) if (typeof sites[name] !=
 const sitesConstant = () => `const WWWAD_SITES = ${JSON.stringify(sites)};       // where the portals lead: see build.mjs`;
 // The views through the portals: small pictures of the other places, carried in the page, because code here cannot draw another
 // site's scene. Those of the palace and the street are the pictures those two sites show of each other (rendered from their scenes;
-// docs/SCENES.md in the world-wide-wad repository says how). After one is remade there, copy it here again.
+// build.mjs in each of those sites' repositories says how). After one is remade there, copy it here again.
 // The view through the portal to Nerathis is a picture rendered from that site, which is in a repository of its own. To remake it after Nerathis changes,
 // in that repository:   node test/shot.cjs '{"out":"portal-view.jpg","w":328,"h":400,"at":[0,5.2,27],"yaw":0,"pitch":3,"t":3}'
 // and copy its shots/portal-view.jpg over src/portal-nerathis.jpg here.
