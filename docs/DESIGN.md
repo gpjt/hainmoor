@@ -109,7 +109,10 @@ shadows), no post-processing.
   `src/90-player.js`), so that the portals are found by walking: decision
   25 in `world-wide-wad`'s design note, 14 December 2026. "Amagasa gate"
   was added then, at the same spot as "Barrow chamber", which the
-  street's portal used to ask for and which is still in the menu.
+  street's portal used to ask for. "Barrow chamber" is kept as a place,
+  so that old links to it still lead there, and is out of the menu too:
+  the menu's "Barrow" is outside the mound, and the chamber is found by
+  walking in.
   Renaming one of those three places
   breaks the way in from another site, which no test here can see.
 - Stone shapes come from a seed passed to `megalith()`; the ring stones

@@ -121,10 +121,10 @@ Then in a browser:
    and had joined in before, you are a denizen again without being asked.
 2. See yourself from a second browser; say something.
 3. Walk through each of the three portals, and come back through the
-   portal that leads back from each site. Two are not in the Places
+   portal that leads back from each site. They are not in the Places
    menu: the gates to the palace and to Nerathis are the two trilithons
-   of the henge. The one to the street is in the barrow's chamber, which
-   is in the menu.
+   of the henge, and the one to the street is in the barrow's chamber,
+   at the end of the passage into the mound.
 4. On a phone: walk, look, and open the chat.
 
 ## Updating
