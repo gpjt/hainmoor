@@ -6,7 +6,11 @@
 // enough to be seen from the mound's door. Between the stones of the lesser
 // trilithon at the north-west of the horseshoe, Nerathis: sea-green, and
 // moving as water moves. Each is a small picture of the other
-// scene, built into the page (see build.mjs), behind moving mist.
+// scene, behind moving mist. The pictures are files beside the page, in
+// static/pictures (docs/DESIGN.md says where each comes from): each is asked
+// for as its portal is made. Until it has come, and for good if it never does,
+// the two in the henge show nothing between their stones, and the doorway in
+// the barrow shows its dark glow.
 //
 // Walking into either navigates the browser to that site, as clicking a link
 // would (wwwad-links.js in wwwad-core). The links are written once, here.
@@ -69,24 +73,31 @@ const PORTAL_FRAG = /* glsl */`
   }`;
 
 const portalClock = { value: 0 };
-function portalSheet(picture, aspect, w, h, doorW, doorH, neon) {
+const PORTAL_SHEET = {};       // each portal's material by key, kept for the tests, which ask whether each portal has its picture
+function portalSheet(key, file, aspect, w, h, doorW, doorH, neon) {       // key: the portal's, as in PORTALS; file: its picture, in static/pictures
   const mat = new THREE.ShaderMaterial({
     uniforms: { uTime: portalClock, uPic: { value: null }, uHas: { value: 0 }, uNeon: { value: neon === true ? 1 : neon || 0 },       // 0: the palace, 1: the street, 2: Nerathis
       uFogD: fogNow, uFogC: { value: FOG_SEEN }, uAspect: { value: aspect },
       uSize: { value: new THREE.Vector2(w, h) }, uDoor: { value: new THREE.Vector2(doorW, doorH) } },
     transparent: neon !== true, depthWrite: neon === true, side: THREE.DoubleSide, vertexShader: PORTAL_VERT, fragmentShader: PORTAL_FRAG });
-  const pic = new THREE.TextureLoader().load(picture, () => { mat.uniforms.uHas.value = 1; });
-  pic.colorSpace = THREE.NoColorSpace; mat.uniforms.uPic.value = pic;                 // the shader writes screen colours itself, so the picture is used as it is
+  // The view through it. wwwadStatic (wwwad-core) gives the picture's address from the name place.json gives its folder. The
+  // picture is asked for now and shown when it comes (uHas); a picture that never comes is no error, and the portal works without.
+  const address = wwwadStatic('pictures', file);
+  arriving.push(new Promise((settled) => {
+    const pic = new THREE.TextureLoader().load(address, () => { mat.uniforms.uHas.value = 1; settled(true); }, undefined, () => settled(false));
+    pic.colorSpace = THREE.NoColorSpace; mat.uniforms.uPic.value = pic;               // the shader writes screen colours itself, so the picture is used as it is
+  }));
+  PORTAL_SHEET[key] = mat;
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h).translate(0, h / 2, 0), mat); mesh.layers.set(1); mesh.renderOrder = 2; scene.add(mesh); return mesh;
 }
 
 function buildPortals() {
   // In the henge the sheet is wider and taller than the arch: the stones themselves cut it to shape.
-  const gate = portalSheet(PICTURE_PALAZZO, 216 / 450, GATE.w + 1.4, GATE.h + 0.5, GATE.w + 0.5, GATE.h, false);
+  const gate = portalSheet('lariano', 'portal-palazzo.jpg', 216 / 450, GATE.w + 1.4, GATE.h + 0.5, GATE.w + 0.5, GATE.h, false);
   gate.position.set(GATE.x, terrainHeight(GATE.x, GATE.z) - 0.25, GATE.z);
-  const sea = portalSheet(PICTURE_NERATHIS, 328 / 400, SEA.w + 1.4, SEA.h + 0.5, SEA.w + 0.5, SEA.h, 2);
+  const sea = portalSheet('nerathis', 'portal-nerathis.jpg', 328 / 400, SEA.w + 1.4, SEA.h + 0.5, SEA.w + 0.5, SEA.h, 2);
   sea.rotation.y = SEA.yaw; sea.position.set(SEA.x, terrainHeight(SEA.x, SEA.z) - 0.25, SEA.z);
-  const door = portalSheet(PICTURE_AMAGASA, 328 / 400, DOOR.w + 0.9, DOOR.h + 0.3, DOOR.w + 0.9, DOOR.h + 0.3, true);
+  const door = portalSheet('amagasa', 'portal-amagasa.jpg', 328 / 400, DOOR.w + 0.9, DOOR.h + 0.3, DOOR.w + 0.9, DOOR.h + 0.3, true);
   door.rotation.y = -PI / 2; door.position.set(DOOR.x, BY, DOOR.z);
 
   // The street's light on the air of the chamber: a soft glow in front of the doorway that flickers with it.

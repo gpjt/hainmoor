@@ -99,9 +99,9 @@ shadows), no post-processing.
   colours directly. A lantern's glow is fogged less than its bearer, on
   purpose.
 - **The portal pictures are copies** of pictures rendered from the other
-  sites' scenes (`build.mjs` says where each comes from). When one of
-  those places changes its look, the picture is remade there and copied
-  here.
+  sites' scenes, kept as files beside the page: "The views through the
+  portals", below, says how the portals use them and where each comes
+  from.
 - **A portal names the place it leads back to** (`back` in `PORTALS`),
   and each other site's portal here asks for that place by name
   (`#arrive=lariano-gate`, `#arrive=amagasa-gate`, `#arrive=nerathis-gate`).
@@ -122,6 +122,64 @@ shadows), no post-processing.
   reaches by walking. The test hooks use it to remake the picture of the
   moor that other sites show in their portals.
 
+## The views through the portals
+
+Each portal shows the place it leads to: a small picture of that site's
+scene, because code here cannot draw another site's scene. The three
+are `portal-palazzo.jpg` (30 kB), `portal-amagasa.jpg` (46 kB) and
+`portal-nerathis.jpg` (21 kB), in `static/pictures/`.
+
+**They are files beside the page, since 17 December 2026** (decision 30
+in `world-wide-wad`'s design note; wwwad-core's `docs/STATIC.md` is the
+account of such files). Until then the build wrote them into the page
+as text, and the page was 296 kB; it is now 171 kB. `place.json` lists
+the folder under `static`, with the name `pictures` and the address
+`/static/pictures/`. The build writes that name and address into the
+page (`build.mjs`), and `75-portals.js` asks for each picture by name
+(`wwwadStatic('pictures', ...)`) as it makes the portal. The portals
+themselves are drawn exactly as before. Amagasa Street made the same
+move first, the same day; its design note has the fuller account.
+
+- **A portal does not wait for its picture.** The place starts without
+  them. Until a picture has come, and for good if it never does, the two in the henge show nothing between their stones and the doorway in the barrow shows a dark glow
+  (`uHas` in the shader), and the portal leads there all the same.
+- **Everything in `static/pictures/` is public**, sent to anyone who
+  asks. Put nothing there that is not meant to be published.
+- **A picture's name is in two places**: the file's own, and
+  `75-portals.js`. A name that matches no file fails `npm test`: the shared
+  tools count a file the page asked for and did not get as a failure.
+- **Opened from disk, with no server, the portals have no pictures.** A
+  browser will not give a page opened from disk a picture to draw a 3D
+  scene with. The place is otherwise the same. Giles, 17 December
+  2026: opening the page from a file is an edge case that need not be
+  supported, there being no other people and no sign-in that way
+  either.
+- **The tests' hooks.** `__dbg.loaded()` settles when every picture has
+  come or been given up, and says which came; `__dbg.portals()` says which
+  portals are showing theirs. `test/portals.json` requires all three and
+  pictures each portal; `test/portals-without.json` has the tools withhold
+  the files, requires none, and takes the same pictures
+  (`npm run test:pictures`). Both specs begin by waiting two seconds:
+  the page fades in at start-up, and a picture taken sooner shows the
+  fade and the boot log over the scene.
+- **Who sends them** is a matter for whoever deploys: the site's own
+  server by default, and nginx as `docs/DEPLOY.md` has it.
+
+**Where each picture comes from.** They are copies. Those of the palace
+and the street are the pictures those two sites show of each other,
+rendered from their scenes: the design note in each of those
+repositories (`gpjt/amagasa`, `gpjt/palazzo`) says how each is made.
+That of Nerathis is rendered in `gpjt/nerathis`:
+
+```
+node test/shot.cjs '{"out":"portal-view.jpg","w":328,"h":400,"at":[0,5.2,27],"yaw":0,"pitch":3,"t":3}'
+```
+
+and its `shots/portal-view.jpg` copied over
+`static/pictures/portal-nerathis.jpg` here. When one of those places
+changes its look, the picture is remade there and copied here again. A
+replaced picture needs no build: the page holds only its name.
+
 ## What has and has not been checked
 
 - Since the move, in headless Chromium only (12 December 2026): the page
@@ -138,6 +196,25 @@ shadows), no post-processing.
 - Deployed from this repository: Giles reported on 13 December 2026
   that he had swapped the services by `docs/DEPLOY.md` and that all looks
   good. What he looked at, and on which devices, is not recorded.
+- The portals' pictures as files (17 December 2026), in headless
+  Chromium only, at wwwad-core `d974173`. The whole suite passes, with
+  two new specs for the portals and a new check, from the shared tools,
+  that the place starts with every static file withheld. Pictures from
+  the source as it was and as it is were compared (900 by 600, the
+  same views in the same order): the palace's gate, Nerathis's gate
+  and the open moor are the same in every pixel; the street's doorway
+  in the barrow differs by one level in 255 at most, and it was taken
+  while the page's fade at start-up was ending, which run-to-run
+  comparisons showed changes a picture by itself. The street's doorway
+  and the palace's gate were looked at with their pictures and
+  without: without, the doorway is a dark glow and the gate is empty
+  air between its stones, and nothing in the page fails.
+  wwwad-core's real server, run here, sent each picture as the file
+  is. **Not
+  checked:** any of it on a real phone or desktop; nginx sending this
+  site's pictures, which is how `docs/DEPLOY.md` has them deployed
+  (nginx doing so was tried on Amagasa Street the same day); the page
+  opened from disk.
 
 ## Done since the move
 
@@ -147,3 +224,7 @@ shadows), no post-processing.
    test there now uses a stand-in for this site, so no test walks a
    browser between this site and a real other one: each side is tested
    alone.
+3. The views through the portals moved out of the page into
+   `static/pictures/` (17 December 2026): decision 30 in
+   `world-wide-wad`'s design note. With it the site moved to
+   wwwad-core `d974173`. Built and tested; not yet deployed.

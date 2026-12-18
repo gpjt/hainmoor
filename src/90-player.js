@@ -165,6 +165,8 @@ function installDebug() {                                  // hooks for the head
       renderer.render(scene, camera);
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
     },
+    loaded: () => Promise.all(arriving),                                             // settles when every picture has come or been given up, and says which came
+    portals: () => Object.fromEntries(Object.entries(PORTAL_SHEET).map(([key, mat]) => [key, mat.uniforms.uHas.value === 1])),       // which portals are showing their pictures
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
     P, PLACES, THREE, scene, camera, renderer, net, keys, portalLeaving: () => portalWays.leaving, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),

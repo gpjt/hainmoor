@@ -36,8 +36,11 @@ building.
 
 The portals lead to the other sites' real addresses, which are written
 in the source as a link's is in a page; so do those of a page built on
-a developer's machine. The page is built to `dist/index.html`, one file that works
-alone: opened with no server it is the same place, empty of other people.
+a developer's machine. The page is built to `dist/index.html`, one file. Beside
+it go three pictures, the views through the portals (`static/pictures/`,
+which `place.json` lists): the page asks for them once it has started,
+and the place is whole without them but for those views. With the
+server unreachable it is the same place, empty of other people.
 
 ## Licence
 

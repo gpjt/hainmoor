@@ -11,5 +11,8 @@
     {"name": "Barrow chamber", "p": [56.2, 3.01, -18], "yaw": 90},
     {"name": "Nerathis gate", "p": [-3.9, 5.37, -2.8], "yaw": 234},
     {"name": "Amagasa gate", "p": [56.2, 3.01, -18], "yaw": 90}
+  ],
+  "static": [
+    {"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"}
   ]
 }
