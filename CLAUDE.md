@@ -25,6 +25,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   how the portals use them. A portal whose picture has not come shows
   nothing, or in the barrow a dark glow: the place must start and work
   without them.
+- The three portals lead to the Interstice, Amagasa Street and
+  Nerathis. The gate in the great trilithon led to the Palazzo
+  Lariano until 18 December 2026, when Giles had it given to the
+  Interstice (the hub: decision 31 in `world-wide-wad`'s design note);
+  its place is "Interstice gate", and "Lariano gate" is gone
+  (`docs/DESIGN.md`, "The gate to the Interstice").
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.

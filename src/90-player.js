@@ -9,14 +9,14 @@ const $ = (id) => document.getElementById(id);
 // --- places -------------------------------------------------------------------------
 const PLACES = [   // name, x, z, heading (0 = north, 90 = west, 180 = south, 270 = east), pitch, and for a spot under a roof the height to find the floor below
   ['The moor', 0, 40, 0, 3], ['Henge', 0, 9, 0, 9], ['Barrow', 38.5, -17.2, 272, 1], ['Ring stones', -44, 49, 118, 0],
-  ['Lariano gate', 0, -3.7, 180, 2],                       // inside the horseshoe with the great trilithon behind, as if having stepped out of its arch
+  ['Interstice gate', 0, -3.7, 180, 2],                     // inside the horseshoe with the great trilithon behind, as if having stepped out of its arch
   ['Barrow chamber', 56.2, -18, 90, 0, BY + 1],            // in the chamber with the street's doorway behind. Not in the menu: see OFF_MENU
   ['Nerathis gate', -3.9, -2.8, 234, 2],                   // inside the horseshoe with the lesser trilithon behind
   ['Amagasa gate', 56.2, -18, 90, 0, BY + 1],              // where the street's portal sends people: the same spot as 'Barrow chamber', under a name of its own
 ];
 // Places by portals are left out of the Places menu, so that portals are found by walking. They are still places: the site at
 // the other end of each portal asks for its one by name, and place.json lists them all.
-const OFF_MENU = ['Lariano gate', 'Nerathis gate', 'Amagasa gate', 'Barrow chamber'];      // the chamber is where the street's portal is; it stays a place so that old links to it still lead there
+const OFF_MENU = ['Interstice gate', 'Nerathis gate', 'Amagasa gate', 'Barrow chamber'];      // the chamber is where the street's portal is; it stays a place so that old links to it still lead there
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,

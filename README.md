@@ -14,8 +14,9 @@ Built on 8 December 2026 in the `world-wide-wad` repository, as its third
 scene, and deployed from there at `hainmoor.gpjt.dev` on 10 December. On
 12 December 2026 it was moved here, with its history, and rebuilt on
 wwwad-core and wwwad-walk; the place itself is unchanged. Three portals
-lead out, to Amagasa Street, the Palazzo Lariano and Nerathis, and each
-of those has a portal here. See `docs/DESIGN.md`; `docs/DEPLOY.md` is how it is
+lead out, to Amagasa Street, Nerathis and the Interstice, the tower
+with a door to every site, and each of those has a portal here. The
+Palazzo Lariano is reached through the Interstice. See `docs/DESIGN.md`; `docs/DEPLOY.md` is how it is
 deployed, at `hainmoor.gpjt.dev`.
 
 ## Commands

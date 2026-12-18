@@ -16,7 +16,7 @@ module.exports = {
   // place here (and where that is) that the other site's portal asks for. `under`: start beneath the barrow's mound, not on it.
   portals: [
     { to: 'the street', key: 'amagasa', start: { walk: [55.4, -18], yaw: 270, under: 4 }, sign: 'To Amagasa Street', asks: 'hainmoor-gate', back: 'amagasa-gate', at: [56.2, -18], y: 3.01 },
-    { to: 'the palace', key: 'lariano', start: { walk: [0, -2.6], yaw: 0 }, sign: 'To Palazzo Lariano', asks: 'hainmoor-door', back: 'lariano-gate', at: [0, -3.7], y: 5.38 },
+    { to: 'the Interstice', key: 'interstice', start: { walk: [0, -2.6], yaw: 0 }, sign: 'To the Interstice', asks: 'hainmoor-door', back: 'interstice-gate', at: [0, -3.7], y: 5.38 },
     { to: 'Nerathis', key: 'nerathis', start: { walk: [-2.6, -1.9], yaw: 54 }, sign: 'To Nerathis', asks: 'hainmoor-door', back: 'nerathis-gate', at: [-3.9, -2.8], y: 5.37 },
   ],
 };

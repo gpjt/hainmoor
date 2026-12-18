@@ -1,7 +1,9 @@
 
 // ===========================================================================
-// The three ways out. In the arch of the great trilithon, the palace: pale, seen
-// through the fog and hard to tell from it until you are close. At the end of
+// The three ways out. In the arch of the great trilithon, the Interstice, the
+// tower with a door to every place: paper and ink, pale, seen through the fog
+// and hard to tell from it until you are close. (Until 18 December 2026 that
+// arch led to the palace.) At the end of
 // the barrow's passage, the street: night and neon in the last doorway, bright
 // enough to be seen from the mound's door. Between the stones of the lesser
 // trilithon at the north-west of the horseshoe, Nerathis: sea-green, and
@@ -21,7 +23,7 @@
 // the build, with ports on this machine by default; decision 26 in world-wide-wad's DESIGN.md.) A test can name others (portalHref).
 const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
-  { key: 'lariano', label: 'Palazzo Lariano', href: PORTAL_HREF.lariano || 'https://palazzo.gpjt.dev/', arrive: 'hainmoor-door', back: 'Lariano gate' },
+  { key: 'interstice', label: 'the Interstice', href: PORTAL_HREF.interstice || 'https://interstice.gpjt.dev/', arrive: 'hainmoor-door', back: 'Interstice gate' },
   { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'hainmoor-gate', back: 'Amagasa gate' },
   { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'hainmoor-door', back: 'Nerathis gate' },
 ];
@@ -53,7 +55,7 @@ const PORTAL_FRAG = /* glsl */`
       alpha = uHas * (0.94 - 0.3 * m) * smoothstep(-0.1, 0.7, d.y) * smoothstep(uDoor.y + 0.15, uDoor.y - 0.6, d.y);
       fogD *= 0.7;
     } else if (uNeon < 0.5) {
-      // The palace: daylight from somewhere else, most of its colour lost to the fog on this side.
+      // The Interstice: the light of somewhere else, most of its colour lost to the fog on this side. (Written for the palace's daylight, which this arch showed first.)
       float lum = dot(pic, vec3(0.3, 0.5, 0.2));
       vec3 p = mix(vec3(lum), pic, 0.6) * 1.05 + vec3(0.16, 0.14, 0.09);
       float m = clamp(mist * mist * 1.7, 0.0, 1.0);
@@ -76,7 +78,7 @@ const portalClock = { value: 0 };
 const PORTAL_SHEET = {};       // each portal's material by key, kept for the tests, which ask whether each portal has its picture
 function portalSheet(key, file, aspect, w, h, doorW, doorH, neon) {       // key: the portal's, as in PORTALS; file: its picture, in static/pictures
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uTime: portalClock, uPic: { value: null }, uHas: { value: 0 }, uNeon: { value: neon === true ? 1 : neon || 0 },       // 0: the palace, 1: the street, 2: Nerathis
+    uniforms: { uTime: portalClock, uPic: { value: null }, uHas: { value: 0 }, uNeon: { value: neon === true ? 1 : neon || 0 },       // 0: the Interstice, 1: the street, 2: Nerathis
       uFogD: fogNow, uFogC: { value: FOG_SEEN }, uAspect: { value: aspect },
       uSize: { value: new THREE.Vector2(w, h) }, uDoor: { value: new THREE.Vector2(doorW, doorH) } },
     transparent: neon !== true, depthWrite: neon === true, side: THREE.DoubleSide, vertexShader: PORTAL_VERT, fragmentShader: PORTAL_FRAG });
@@ -93,7 +95,7 @@ function portalSheet(key, file, aspect, w, h, doorW, doorH, neon) {       // key
 
 function buildPortals() {
   // In the henge the sheet is wider and taller than the arch: the stones themselves cut it to shape.
-  const gate = portalSheet('lariano', 'portal-palazzo.jpg', 216 / 450, GATE.w + 1.4, GATE.h + 0.5, GATE.w + 0.5, GATE.h, false);
+  const gate = portalSheet('interstice', 'portal-interstice.jpg', 216 / 450, GATE.w + 1.4, GATE.h + 0.5, GATE.w + 0.5, GATE.h, false);
   gate.position.set(GATE.x, terrainHeight(GATE.x, GATE.z) - 0.25, GATE.z);
   const sea = portalSheet('nerathis', 'portal-nerathis.jpg', 328 / 400, SEA.w + 1.4, SEA.h + 0.5, SEA.w + 0.5, SEA.h, 2);
   sea.rotation.y = SEA.yaw; sea.position.set(SEA.x, terrainHeight(SEA.x, SEA.z) - 0.25, SEA.z);

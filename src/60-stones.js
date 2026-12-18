@@ -39,7 +39,7 @@ function lintel(x, z, yaw, len, y, seed, w = 1.1, t = 0.85) {
   plant('stone', megalith(len, t, w, seed, { taper: 0.05, rough: 0.07 }), x, z, yaw, 0, y);
 }
 
-const HENGE = { r: 15.5, n: 20, top: 4.3, inner: 7.2, gate: { w: 1.6, top: 6.3 }, sea: { deg: -54, w: 1.0, top: 5.3 } };     // gate: the great trilithon at the north of the horseshoe, whose arch is the way to the palace; sea: the lesser one at the north-west, the way to Nerathis
+const HENGE = { r: 15.5, n: 20, top: 4.3, inner: 7.2, gate: { w: 1.6, top: 6.3 }, sea: { deg: -54, w: 1.0, top: 5.3 } };     // gate: the great trilithon at the north of the horseshoe, whose arch is the way to the Interstice; sea: the lesser one at the north-west, the way to Nerathis
 const HY = terrainHeight(0, 0);
 
 function buildHenge() {

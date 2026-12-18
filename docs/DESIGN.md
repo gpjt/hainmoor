@@ -69,8 +69,8 @@ shadows), no post-processing.
   the ground mesh, and the instanced tussocks that sway
 - `50-sky.js` the dome, the lights, and `fogFrame()`
 - `60-stones.js` henge, barrow (front, passage, chamber), ring stones
-- `75-portals.js` the three portals: the palace in the arch of the great
-  trilithon, Nerathis in a lesser one, the street in the doorway at the
+- `75-portals.js` the three portals: the Interstice in the arch of the
+  great trilithon (the palace, until 18 December 2026), Nerathis in a lesser one, the street in the doorway at the
   end of the barrow
 - `85-visitors.js` how other people look, and what core's visitors code
   needs to know about the moor
@@ -104,7 +104,7 @@ shadows), no post-processing.
   from.
 - **A portal names the place it leads back to** (`back` in `PORTALS`),
   and each other site's portal here asks for that place by name
-  (`#arrive=lariano-gate`, `#arrive=amagasa-gate`, `#arrive=nerathis-gate`).
+  (`#arrive=interstice-gate`, `#arrive=amagasa-gate`, `#arrive=nerathis-gate`).
   Those three places are left out of the Places menu (`OFF_MENU` in
   `src/90-player.js`), so that the portals are found by walking: decision
   25 in `world-wide-wad`'s design note, 14 December 2026. "Amagasa gate"
@@ -126,8 +126,9 @@ shadows), no post-processing.
 
 Each portal shows the place it leads to: a small picture of that site's
 scene, because code here cannot draw another site's scene. The three
-are `portal-palazzo.jpg` (30 kB), `portal-amagasa.jpg` (46 kB) and
-`portal-nerathis.jpg` (21 kB), in `static/pictures/`.
+are `portal-interstice.jpg` (51 kB: a pen drawing, all fine lines,
+which does not pack down as the others do), `portal-amagasa.jpg`
+(46 kB) and `portal-nerathis.jpg` (21 kB), in `static/pictures/`.
 
 **They are files beside the page, since 17 December 2026** (decision 30
 in `world-wide-wad`'s design note; wwwad-core's `docs/STATIC.md` is the
@@ -168,11 +169,20 @@ move first, the same day; its design note has the fuller account.
 - **Who sends them** is a matter for whoever deploys: the site's own
   server by default, and nginx as `docs/DEPLOY.md` has it.
 
-**Where each picture comes from.** They are copies. Those of the palace
-and the street are the pictures those two sites show of each other,
-rendered from their scenes: the design note in each of those
-repositories (`gpjt/amagasa`, `gpjt/palazzo`) says how each is made.
-That of Nerathis is rendered in `gpjt/nerathis`:
+**Where each picture comes from.** They are copies. That of the street
+is the picture the palace shows of it, rendered from its scene: the
+design note in `gpjt/amagasa` says how it is made. That of the
+Interstice was made on 18 December 2026 in a copy of `gpjt/interstice`
+at its commit `207d87f` (a copy, so as to leave nothing behind in a
+repository another session keeps):
+
+```
+npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0,"place":6,"pitch":7,"fov":44,"t":3}]}'
+```
+
+Place 6 there is "Hainmoor door", just inside its door to the moor:
+the picture is what a visitor sees on stepping through. That of
+Nerathis is rendered in `gpjt/nerathis`:
 
 ```
 node test/shot.cjs '{"out":"portal-view.jpg","w":328,"h":400,"at":[0,5.2,27],"yaw":0,"pitch":3,"t":3}'
@@ -182,6 +192,38 @@ and its `shots/portal-view.jpg` copied over
 `static/pictures/portal-nerathis.jpg` here. When one of those places
 changes its look, the picture is remade there and copied here again. A
 replaced picture needs no build: the page holds only its name.
+
+## The gate to the Interstice
+
+On 18 December 2026 the arch of the great trilithon, which had led to
+the Palazzo Lariano, was given to the Interstice (`gpjt/interstice`;
+decision 31 in `world-wide-wad`'s design note): the project's hub, a
+tower with a door to every site, so that a site with one portal, to
+it, is joined to all the rest. Giles chose to replace the gate to the
+palace and not to add a fourth portal. The same day the palace's door
+to the moor was given to the Interstice too, which had left this gate
+leading to a place the palace no longer has. The way between the two
+is now through the Interstice.
+
+- **The gate is the same stones and the same arch.** No geometry and
+  no collider changed, and the walking routes end where they did.
+- **What changed to the eye:** the picture between the stones, a pen
+  drawing where the palace's garden was. It is drawn as the palace
+  was (the first of the shader's three ways): pale, most of its
+  colour lost to the fog, and nothing at all until it has come.
+- **The place by it is "Interstice gate"**, where "Lariano gate" was:
+  the same spot inside the horseshoe, left out of the Places menu.
+  `place.json` has it. "Lariano gate" is gone.
+- **It asks the Interstice for `hainmoor-door`**, the place there that
+  is just inside its door to the moor. (The palace's place had the
+  same name.)
+- **Two expectations in `test/walk.json` were changed by hand**, not
+  recorded again: the list of places, for the new name, and the link
+  that walking into the gate takes, for the new address. Their
+  numbers are as they were.
+- **The other end.** The Interstice's door to the moor asks for "The
+  moor" as built: changing it to ask for `interstice-gate` is for
+  that site's repository.
 
 ## What has and has not been checked
 
@@ -233,6 +275,18 @@ replaced picture needs no build: the page holds only its name.
   on the web only in comments and in what a function that tests call
   reports.
 
+- The gate to the Interstice (18 December 2026), in headless
+  Chromium only, at wwwad-core `73d34c3`. The whole suite passes,
+  with the gate under its new name in the portals' two specs and in
+  the shared portal test. All 20 expectations in `test/walk.json`
+  pass, the two changed by hand among them; nothing was recorded
+  again. The gate was looked at from inside the horseshoe, close to,
+  from outside (where the drawing is seen the other way round, as the
+  palace's garden was), from "Henge", and without its picture: empty
+  air between the stones, with the motes rising in it.
+  **Not checked:** the real way through, which needs this deployed; a
+  phone in the hand.
+
 ## Done since the move
 
 1. This repository's build deployed in place of the one from
@@ -248,3 +302,6 @@ replaced picture needs no build: the page holds only its name.
    reports the site right on a desktop and on a phone, and from another
    machine the page and all three pictures are those of this
    repository (`docs/DEPLOY.md` has the record).
+4. The great trilithon's gate given to the Interstice, where it had
+   led to the palace (18 December 2026): "The gate to the
+   Interstice", above.
