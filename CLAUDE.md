@@ -38,7 +38,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   agreed, what was built on 20 December 2026 at his asking, what
   building it changed, and what is not built. Read both before
   changing the scene. **He has seen stills of the build ("a good
-  start"), not the place itself moving, and it is not deployed**: `hainmoor.gpjt.dev` is still the old place, and
+  start"), asked for the fog to move, and has seen that in his own
+  browser and chosen its speed (`docs/REMAKE.md`, "The fog moves");
+  it is not deployed**: `hainmoor.gpjt.dev` is still the old place, and
   `docs/DESIGN.md` is still the account of that one (its parts on
   how the site is built, tested and deployed mostly still hold; its
   account of the stones, the fog and the portals does not).
@@ -48,7 +50,8 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   can still be drawn.
 - The sleeper's stirring and the dreams in the doors go by the clock.
   `#clock=N` in the address sets a visitor's clock to N seconds (the
-  tests set theirs in `test/site.cjs`), and `__dbg.view` takes
+  tests set theirs in `test/site.cjs`), `#wind=N` makes the wind that
+  carries the fog N times what it is, and `__dbg.view` takes
   `part` (0 to 1, to hold the fog) and `clock` for a picture.
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an

@@ -80,7 +80,7 @@ function toggleSound() {
 }
 function soundFollows() {                                  // the wind comes and goes in gusts; under the mound it is a murmur from the door
   if (!audio || !audio.on) return;
-  const t = audio.ctx.currentTime, blow = 0.5 + 0.3 * Math.sin(clock * 0.31) + 0.2 * Math.sin(clock * 0.83 + 1.7) * Math.sin(clock * 0.13);
+  const t = audio.ctx.currentTime, blow = gust(clock);
   const inside = walker.mode === 'walk' && P.x > BARROW.face && P.gy < BY + 1 && Math.abs(P.z - BARROW.cz) < 3, deep = inside ? clamp((P.x - BARROW.face) / 6, 0, 1) : 0;
   audio.out.gain.setTargetAtTime((0.5 + 0.9 * blow) * (1 - 0.8 * deep) * (1 - 0.8 * fog.stir), t, 0.3);
   audio.gust.frequency.setTargetAtTime((260 + 420 * blow) * (1 - 0.6 * deep), t, 0.3);
@@ -183,7 +183,7 @@ function installDebug() {                                  // hooks for the head
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
       if (s.part !== undefined) fog.held = s.part;
       if (s.clock !== undefined) clockShift = s.clock - Date.now() / 1000;
-      if (s.t !== undefined) clock = s.t;
+      if (s.t !== undefined) { clock = s.t; fog.blown = REDUCED ? 0 : s.t * 1.6; }       // the fog as it would be after that long of a middling wind
       if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]); walker.setMode('walk'); update(0.016); }
       else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
       else if (s.intro !== undefined) { walker.setMode('intro'); clock = s.intro; update(0); }
@@ -196,7 +196,7 @@ function installDebug() {                                  // hooks for the head
     loaded: () => Promise.all(arriving),                                             // settles when every picture has come or been given up, and says which came
     portals: () => Object.fromEntries(PORTALS.map((p) => [p.key, pictures[p.key].has])),       // which doors have their pictures
     dreams: (t) => { const d = dreamsAt(t ?? wallClock()); return { barrow: d.barrow.key, parting: d.parting.key }; },       // which dreams are here at a time
-    stirring: (t) => +stirring(t ?? wallClock()).toFixed(3), fog,
+    stirring: (t) => +stirring(t ?? wallClock()).toFixed(3), fog, draw, windSpeed,
     setClock(n) { clockShift = n - Date.now() / 1000; }, wallClock, placeFor,
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     frames(n, dt = 0.1) { for (let i = 0; i < n; i++) update(dt); return { part: +fog.part.toFixed(3), still: +fog.still.toFixed(1), yaw: +P.yaw.toFixed(3) }; },       // run the place on for a while, as the frame loop would

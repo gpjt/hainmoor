@@ -91,6 +91,8 @@ const EDGE = 60;                                     // nobody walks further out
 // The sleeper stirs, and the doors change, by the clock on the wall: every visitor's page works out the same from its own
 // clock, and no server knows of it. #clock=N in the address sets this visitor's clock to N seconds, counting on from there,
 // so that a stirring or a door can be had without waiting for it (the Interstice does the same).
+// #wind=N in the address, for trying the fog: the wind is N times what it is (1 as built, 0 none, at most 20). Giles chose the speed built with it: twice the first guess.
+const WIND_TRIED = (() => { const m = /(?:^|[#&])wind=(\d+(?:\.\d+)?)(?:&|$)/.exec(location.hash || ''); return m ? Math.min(+m[1], 20) : 1; })();
 const clockAsked = (hash) => { const m = /(?:^|[#&])clock=(\d+(?:\.\d+)?)(?:&|$)/.exec(hash || ''); return m ? +m[1] : null; };
 let clockShift = (() => { const n = clockAsked(location.hash) ?? (TEST && TEST.clock !== undefined ? TEST.clock : null); return n === null ? 0 : n - Date.now() / 1000; })();       // a test sets it too, so that which dreams are here does not depend on when the test is run
 const wallClock = () => Date.now() / 1000 + clockShift;

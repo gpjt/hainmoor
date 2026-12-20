@@ -45,8 +45,9 @@ Still asked, and built as proposed or not built:
 - **The sound is made in the page and comes late.** Not answered.
   All that is built is that the wind drops at a stirring.
 - **The work is done on `main`**, and the public site stays as it was
-  last deployed until the remade one is ready. Not answered. Nothing
-  is committed.
+  last deployed until the remade one is ready. Not answered in
+  words; he had the first build committed and pushed to `main` on 20
+  December 2026, and it is not deployed.
 
 ## The first build
 
@@ -74,11 +75,56 @@ order of the work" below had it in steps with a look between each.
 - **Seen in pictures** by the one who built it: every place named in
   "The plan", shut and parted, desktop and phone shapes, and the two
   cheaper levels of drawing.
-- **Not seen by anybody**: any of it moving, any of it on a real
-  phone or a real graphics chip (the pictures are from a software
-  renderer), and how fast it runs. Nothing is known of how the paper
-  looks as a visitor turns except that it was built to stay with
-  the direction looked in.
+- **Not known**: how fast it runs, and how it does on a phone.
+  Giles has since looked at it moving in a browser of his own ("The
+  fog moves", below); what he made of the paper as a visitor turns
+  he has not said.
+
+## The fog moves
+
+Giles, having seen the stills: "let's have fog move. Right now the
+scene is too static, but I think moving fog will bring it to life."
+Built on 20 December 2026. He looked at it in the page itself: at
+the first guess of the wind's speed it looked static to him, and
+with the hook below he chose twice that ("enough movement to catch
+the eye, not so much that it looks busy"). The speed is his choice;
+the other numbers here are still first guesses.
+
+- **The wind** is from the west and a little north, as the thorn is
+  bent. It carries the fog at between 0.8 and 2.4 metres a second, in
+  gusts, and the sound of the wind goes by the same gusts.
+- **Banks.** The fog is thicker and thinner in banks some twenty-five
+  metres across. A bank that passes between a visitor and a stone
+  takes the stone; one that passes over a visitor closes the place
+  in to a few metres. So the tall stones come and go.
+- **Wisps.** In the banks are thin layers one above another, drawn
+  out along the wind and going faster than the banks: they are seen
+  as pale bands that cross the standing stones.
+- **The mist on the ground** lies knee deep in tongues, also going
+  with the wind, which take the grass and the feet of the stones as
+  they pass.
+- **The paper's grey wash** overhead goes over very slowly the same
+  way. The glow and the veins of the parting do not move.
+- **When the sleeper stirs the wind drops** to about a seventh, and
+  the fog hangs: that is now one of the lesser signs, to the eye as
+  well as the ear. The fog does not curl.
+- **A hook for trying it**: `#wind=N` in the address makes the wind
+  N times what it is (`#wind=4`, or with the clock
+  `#clock=0&wind=4`), so that a speed can be found by eye.
+- **For a visitor who has asked for less motion** the fog stands.
+  (Shown once by hand in a browser set that way; no test keeps it.)
+- **How it is drawn**: each surface's shader asks how much fog lies
+  along the line from the eye, at four distances (2.5, 8, 16 and 30
+  metres), where before it asked only at the surface. That is twelve
+  more readings of the noise texture for every painted point, and
+  two more for the ground mist. **What that costs a phone is not
+  known.**
+- **Shown by tests** (`test/fog.json`): the wind carries the fog, and
+  at a stirring it all but stops. **Seen**: by Giles, moving, in his
+  own browser. By the one who built it, only as sheets of stills
+  from four films made of the software renderer's pictures at the
+  first, slower speed: standing at the start, standing in the ring,
+  a stirring and a parting from the middle stone, and a walk in.
 
 What building it changed in the design is said where it belongs
 below, each marked **as built**.
@@ -157,7 +203,8 @@ middle stone. A visitor's own east is +x and south is +z, as now.
   change to what was agreed, and is Giles's to keep or not.**
 - **The lesser signs** come to everybody on the moor at each
   stirring: the wind drops, the lanterns gutter, the sound shifts,
-  the fog curls. (Built: the wind and the lanterns. The fog does not
+  the fog curls. (Built: the wind, which drops, so that the fog
+  hangs, "The fog moves" above; and the lanterns. The fog does not
   yet curl, and there is no other sound.)
 - **So nobody waits more than about three minutes**, and a visitor
   who sits down as a stirring begins has it at once. Nothing tells
@@ -358,5 +405,6 @@ to the public before the last. **Steps 1 to 5 were built together on
 source as built that day, and its tests. Read for it: `wwwad-walk.js`
 and the shared test tools in `node_modules`, the Interstice's
 `src/60-portal.js`, and the other four sites' `place.json`. The
-pictures were drawn by a software renderer in headless Chromium, and
-nothing has been seen moving or on a phone.
+pictures were drawn by a software renderer in headless Chromium.
+Moving, it has been seen only in films made of those pictures, and
+never on a phone.
