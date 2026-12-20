@@ -96,9 +96,9 @@ stays poised for ever and does not change over the months. (Giles.)
 - **Lost, and then shown.** Not knowing where one is, and finding
   that one was in the middle of it all along. (From the mood Giles
   set.)
-- **Psychedelic, Gothic, druidic.** His three words for the register:
-  a world a little too alive; dusk and dust, not a postcard; old
-  rites whose reasons are forgotten.
+- **Psychedelic, Gothic, druidic.** His three words for the register.
+  As they were read back to him: a world a little too alive; age and
+  decay, not a postcard; old rites whose reasons are forgotten.
 
 It is not horror, and it is not witty. The Interstice is the
 project's dry, fussy catalogue of doors. This is its opposite.
@@ -150,9 +150,10 @@ project's dry, fussy catalogue of doors. This is its opposite.
   it. Beneath, works made to hold something down and to frighten
   people off: the proposals for the waste sites were fields of
   spikes, thorns and forbidding blocks, and that is a shape for a
-  ring nobody would take for the famous one. The stones are of a
-  size to sit on and to miss in fog, not trilithons. Its plan is
-  open.
+  ring nobody would take for the famous one. Of those shapes it is
+  the blocks: pointed stones were drawn and were too plainly teeth
+  ("The look", below). The stones of the later ring are of a size to
+  sit on and to miss in fog, not trilithons. Its plan is open.
 - **The stone in the middle**, which everybody takes for an altar
   and sits on. It is the stopper. The danger is greatest there, and
   the parting comes there.
@@ -213,6 +214,67 @@ project's dry, fussy catalogue of doors. This is its opposite.
 - **Each may be its own kind of threshold**, as the barrow's is:
   Nerathis is a drowned city, and might be a pool looked down into.
 
+## The look
+
+**A starting point, agreed by Giles on 20 December 2026 from a
+study.** He called it "the right starting point", and it is that and
+not a finished look. This section was written from what he said of
+the pictures, and he has read it and agreed it.
+
+The study is kept: `docs/study/look.html`, which `npm run study`
+draws into `shots/`. No picture of it is in the repository, since the
+page draws them again. It is one still page and no part of the site.
+
+- **It is a watercolour.** The place is to look made by hand, as the
+  Interstice does, and in another way: washes of colour on paper,
+  where the Interstice is a pen's line. Hyper-real was thought of
+  and not taken.
+- **The fog is the paper, and the paper is where the light is.**
+  Things are stains of colour in it. Distance is layers of wash:
+  what is further off is paler. Far ground goes to paper sooner than
+  what stands on it, so that no colour ends in a line.
+- **The picture with the fog shut is the one to work from.** Nearly
+  bare paper: the nearest low stones, the rest of their ring fading
+  behind them, and the tall stones as ghosts above. It was the
+  quietest picture of the study, with the least in it, and the one
+  he chose.
+- **Two kinds of stone.** Low, rounded stones in a ring, of a size
+  to sit on, with moss on them: the holy place as later people left
+  it. Outside them, far taller, dark slabs with worn shoulders, some
+  broken short, leaning a little and not all one way: what the
+  builders made. They are blunt. Pointed ones were drawn first, and
+  Giles found them too like teeth, and heavy-handed.
+- **Moss softens the low stones** (Giles), and stays on them. Letting
+  its colour run past a stone's edge onto bare paper, as a painter's
+  slip, was his idea, was drawn, and was dropped by him.
+- **The low stones keep a dark edge**, where a wash has stopped and
+  the pigment gathered. Giles: it gives "an ukiyo-e vibe without
+  going too hard".
+- **Not one colour only.** The moor is winter: straw, umber, a grey
+  like bone. Round the ring and on the mound the ground is a deep,
+  wet green, too green for the moor about it, and it thins out into
+  the moor in patches with no edge, whether the fog is shut or
+  parted (Giles). Green is the sleeper's colour.
+- **The mouth of the mound is the only true black.**
+- **When the fog parts**, a sick green-gold comes up in the haze
+  beyond the ring; the forest that was stands in it as ranks of bare
+  trees, each rank a paler wash; and there are faint veins in the
+  sky, like roots seen from beneath. Giles: "excellent too".
+- **It is day.** A pale day in fog, as the study is, and not dusk.
+  (Giles.)
+
+Tried before it, and dropped: dark washes and a loose black line, a
+rust band at the horizon and shattered trunks, after English
+landscape painting of the 1930s and 1940s. Giles: "it's just after
+the war, not the decayed containment vessel we're looking for".
+
+For the design to know: the study draws in three passes (the paint; a
+guide to where one thing ends and the next begins; then the paper,
+which lets edges wander, darkens where a wash stops and settles
+pigment in the paper's tooth). It has been seen only as still
+pictures drawn by the tests' browser, never moving and never on a
+phone.
+
 ## Open
 
 1. **Is the parting each visitor's own, or everybody's at once?**
@@ -227,8 +289,11 @@ project's dry, fussy catalogue of doors. This is its opposite.
    many are there at once, how long each stays, how each shows, and
    whether one that is there is seen at any time or only in the
    parting.
-5. **The look**: the hour, the palette, the materials. The stock
-   look is the weakest thing in the place as it stands.
+5. **The rest of the look.** "The look", above, is where it starts.
+   Still to settle: how the lanterns and cloaks, the carvings, the
+   barrow's chamber and the portals are drawn in this hand; how it
+   looks moving, and going from shut to parted; and whether a phone
+   can afford the last pass.
 6. **The sound.** Nobody who writes it will hear it.
 7. **What the safe place is.**
 8. **How the page says where a portal leads.** It now shows a label
@@ -268,5 +333,9 @@ A conversation with Giles on 20 December 2026, his reading of the
 first draft, and five pictures of
 the place as it stands: the start, the henge, the gate, the barrow's
 front and its chamber. The fog was not seen moving and the wind was
-not heard. The mood came from something that happened to him, which
+not heard. "The look" rests on pictures he chose for their mood
+(watercolours of trees and water in mist, stills from games,
+photographs of winter trees, old wood and a chambered tomb), none of
+which is kept here, and on what he said of two studies drawn for
+him the same day. The mood came from something that happened to him, which
 at his wish is not written down here.

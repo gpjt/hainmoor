@@ -31,6 +31,14 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   Interstice (the hub: decision 31 in `world-wide-wad`'s design note);
   its place is "Interstice gate", and "Lariano gate" is gone
   (`docs/DESIGN.md`, "The gate to the Interstice").
+- **The place is to be remade.** `docs/BRIEF.md` (agreed by Giles on
+  20 December 2026) says what it is to be: read it before designing
+  or building any of that. Nothing in it is built, and
+  `docs/DESIGN.md` is still the account of the place as it stands.
+  `docs/study/look.html` is the study its look starts from, one still
+  page that is no part of the site; `npm run study` draws it into
+  `shots/`. Change the study by copying it, so that what was agreed
+  can still be drawn.
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.
