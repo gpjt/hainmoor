@@ -2,13 +2,13 @@ import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ---------------------------------------------------------------------------
-// Hainmoor: a slight rise on a grassy moor in fog, with a henge on it, a barrow
-// off to one side, and a ring of small stones round the lot. Everything is
-// made by this page when it opens. Units are metres. +Y is up; north is -Z.
+// Hainmoor, remade (docs/BRIEF.md, docs/REMAKE.md): a ring of low stones on a
+// moor in fog, with taller, older stones standing round it and a barrow to one
+// side. It is drawn as a watercolour: the fog is the paper. Everything is made
+// by this page when it opens. Units are metres. +Y is up; north is -Z.
 //
-// The helpers and the visitors began as copies from the palace
-// (the palazzo scene of the world-wide-wad repository); the walking is the shared library from wwwad-walk
-// (decision 16 in that repository's DESIGN.md).
+// The walking is the shared library from wwwad-walk; who else is here, the chat
+// and the links between sites are wwwad-core's.
 // ---------------------------------------------------------------------------
 
 const TEST = window.__HAINMOOR_TEST__ || null;       // set only by the headless test harness
@@ -21,12 +21,12 @@ const TOUCH = matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoin
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const Q = {                                          // quality tier: phones get the lighter one
-  maxPixelRatio: TOUCH ? 1.75 : 2,
-  terrainN: TOUCH ? 150 : 200,
-  anisotropy: TOUCH ? 4 : 8,
-  tufts: TOUCH ? 20000 : 40000,
+  maxPixelRatio: TOUCH ? 1.5 : 2,
+  terrainN: TOUCH ? 130 : 170,
+  paper: 2,                                          // how much of the paper pass is done: 2 all of it, 1 fewer samples, 0 none (10-paint.js)
 };
 if (TEST) Object.assign(Q, { maxPixelRatio: 1 }, TEST.q || {});
+const animated = [];                                 // callbacks run every frame: (time, dt)
 
 // --- small maths helpers ------------------------------------------------------
 const PI = Math.PI, TAU = Math.PI * 2;
@@ -71,37 +71,26 @@ function fbm(x, y, oct = 5) {
   for (let i = 0; i < oct; i++) { s += a * noise2(x * f, y * f); n += a; a *= 0.5; f *= 2.02; }
   return s / n;
 }
-function ridged(x, y, oct = 5) {                      // 0..1, sharp crests: used for mountain ridgelines
-  let a = 0.5, f = 1, s = 0, n = 0, prev = 1;
-  for (let i = 0; i < oct; i++) {
-    let r = 1 - Math.abs(noise2(x * f, y * f)); r *= r;
-    s += a * r * prev; prev = clamp(r * 1.6, 0, 1); n += a; a *= 0.5; f *= 2.07;
-  }
-  return s / n;
-}
-
 // --- renderer, scene, camera ----------------------------------------------------
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.9;
+// Nothing here is lit and nothing is tone-mapped: every shader writes the colour the screen is to show (10-paint.js).
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 let pixelRatio = Math.min(window.devicePixelRatio || 1, Q.maxPixelRatio);
 renderer.setPixelRatio(pixelRatio);
-
-// The fog is the scene's sky, its horizon and its edge. With this density a stone 30 m off is clear, one 60 m off is a
-// shadow, and nothing shows at 100 m. Past the ring of small stones it closes in (see fogFrame in 50-sky.js).
 const scene = new THREE.Scene();
-const FOG = new THREE.Color(0xb4bcbc), FOG_DENSITY = 0.02;
-scene.fog = new THREE.FogExp2(FOG, FOG_DENSITY);
-scene.background = FOG;
-
-const camera = new THREE.PerspectiveCamera(60, 1, 0.2, 500);
+const camera = new THREE.PerspectiveCamera(60, 1, 0.2, 400);
 camera.rotation.order = 'YXZ';
-camera.layers.enable(1);                             // layer 1 = small detail (kept from the palace, where the lake's reflection skips it)
 
-// Where the light comes from: a sun nobody can see, low in the south-east behind the fog.
-const SUN = new THREE.Vector3(0.45, 0.62, 0.64).normalize();
+// --- the lie of the land (docs/remake-plan.svg) --------------------------------------
+const LOW = 7;                                       // radius of the ring of low stones
+const TALL = 15;                                     // and of the tall ones outside it
+const THICK = 42;                                    // from here out the fog thickens
+const EDGE = 60;                                     // nobody walks further out than this
 
-// --- the lie of the land ----------------------------------------------------------
-const RING = 72;                                     // radius of the ring of small stones
-const EDGE = 86;                                     // nobody walks further out than this
+// --- the clock ----------------------------------------------------------------------
+// The sleeper stirs, and the doors change, by the clock on the wall: every visitor's page works out the same from its own
+// clock, and no server knows of it. #clock=N in the address sets this visitor's clock to N seconds, counting on from there,
+// so that a stirring or a door can be had without waiting for it (the Interstice does the same).
+const clockAsked = (hash) => { const m = /(?:^|[#&])clock=(\d+(?:\.\d+)?)(?:&|$)/.exec(hash || ''); return m ? +m[1] : null; };
+let clockShift = (() => { const n = clockAsked(location.hash) ?? (TEST && TEST.clock !== undefined ? TEST.clock : null); return n === null ? 0 : n - Date.now() / 1000; })();       // a test sets it too, so that which dreams are here does not depend on when the test is run
+const wallClock = () => Date.now() / 1000 + clockShift;

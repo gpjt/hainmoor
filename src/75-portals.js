@@ -1,153 +1,156 @@
-
 // ===========================================================================
-// The three ways out. In the arch of the great trilithon, the Interstice, the
-// tower with a door to every place: paper and ink, pale, seen through the fog
-// and hard to tell from it until you are close. (Until 18 December 2026 that
-// arch led to the palace.) At the end of
-// the barrow's passage, the street: night and neon in the last doorway, bright
-// enough to be seen from the mound's door. Between the stones of the lesser
-// trilithon at the north-west of the horseshoe, Nerathis: sea-green, and
-// moving as water moves. Each is a small picture of the other
-// scene, behind moving mist. The pictures are files beside the page, in
-// static/pictures (docs/DESIGN.md says where each comes from): each is asked
-// for as its portal is made. Until it has come, and for good if it never does,
-// the two in the henge show nothing between their stones, and the doorway in
-// the barrow shows its dark glow.
+// The ways out (docs/BRIEF.md, "The portals"). They are the sleeper's hunting
+// grounds: what it sees in its dreams.
 //
-// Walking into either navigates the browser to that site, as clicking a link
-// would (wwwad-links.js in wwwad-core). The links are written once, here.
+// One is always there: the gate, two tall stones beside the way in, with the
+// Interstice between them. The Interstice is a pen drawing on pale paper, and
+// here the fog is the paper: its door is a patch of fog with a drawing in it.
+//
+// The others are dreams, and come and go by the clock. Time is cut into turns
+// of twenty minutes, and in each, from a seed made of the turn's number, one
+// dream is at the far end of the barrow, lighting the passage, and another
+// shows only while the fog is parted: in the gap between two tall stones to
+// the north, or, if it is the drowned city, in the pool, looked down into.
+//
+// Each shows a small picture of the place it leads to, kept as a file beside
+// the page (static/pictures; docs/DESIGN.md says where each comes from). The
+// place starts without them, and a door leads where it leads whether or not
+// its picture has come. Walking into one navigates the browser to that site,
+// as clicking a link would (wwwad-links.js in wwwad-core).
 // ===========================================================================
 
-// Where each portal leads is written here, as a link's address is written in a page: the other sites' real addresses. A page built
-// on a developer's machine leads to them too. (Until 14 December 2026 a file of addresses, sites.json, was written into the page by
-// the build, with ports on this machine by default; decision 26 in world-wide-wad's DESIGN.md.) A test can name others (portalHref).
+// Where each leads is written here, as a link's address is written in a page. A test can name others (portalHref).
 const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
-  { key: 'interstice', label: 'the Interstice', href: PORTAL_HREF.interstice || 'https://interstice.gpjt.dev/', arrive: 'hainmoor-door', back: 'Interstice gate' },
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'hainmoor-gate', back: 'Amagasa gate' },
-  { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'hainmoor-door', back: 'Nerathis gate' },
+  { key: 'interstice', label: 'the Interstice', href: PORTAL_HREF.interstice || 'https://interstice.gpjt.dev/', arrive: 'hainmoor-door', back: 'Interstice gate', picture: 'portal-interstice.jpg', aspect: 216 / 450 },
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'hainmoor-gate', back: 'Amagasa gate', picture: 'portal-amagasa.jpg', aspect: 328 / 400, glow: [1.0, 0.22, 0.62] },
+  { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'hainmoor-door', back: 'Nerathis gate', picture: 'portal-nerathis.jpg', aspect: 328 / 400, glow: [0.16, 0.74, 0.68] },
+  { key: 'palazzo', label: 'the Palazzo Lariano', href: PORTAL_HREF.palazzo || 'https://palazzo.gpjt.dev/', arrive: 'hainmoor-door', back: 'Palazzo gate', picture: 'portal-palazzo.jpg', aspect: 896 / 672, glow: [1.0, 0.78, 0.42] },
+  { key: 'tallowwick', label: 'Tallowwick', href: PORTAL_HREF.tallowwick || 'https://tallowwick.gpjt.dev/', arrive: 'hainmoor-door', back: 'Tallowwick gate', picture: 'portal-tallowwick.jpg', aspect: 896 / 672, glow: [1.0, 0.5, 0.18] },
 ];
-// The lesser trilithon that leads to Nerathis: where it stands, the way out through it (nx, nz) and the way across it (tx, tz).
-const SEA = (() => { const a = HENGE.sea.deg * PI / 180, yaw = -a; return { x: Math.sin(a) * HENGE.inner, z: -Math.cos(a) * HENGE.inner, nx: Math.sin(a), nz: -Math.cos(a), tx: Math.cos(yaw), tz: -Math.sin(yaw), yaw, w: HENGE.sea.w, h: HENGE.sea.top }; })();
-const GATE = { x: 0, z: -HENGE.inner, w: HENGE.gate.w, h: HENGE.gate.top };            // the arch of the great trilithon
-const DOOR = { x: BARROW.end + 0.12, z: BARROW.cz, w: 1.5, h: 2.15 };                   // the doorway in the chamber's end wall
+const DREAMS = PORTALS.slice(1);
 
-const PORTAL_VERT = /* glsl */`
-  varying vec2 vUv; varying float vDepth;
-  void main() { vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vDepth = -mv.z; gl_Position = projectionMatrix * mv; }`;
-const PORTAL_FRAG = /* glsl */`
-  uniform float uTime; uniform float uHas; uniform float uNeon; uniform float uFogD; uniform float uAspect; uniform vec2 uSize; uniform vec2 uDoor; uniform vec3 uFogC; uniform sampler2D uPic;
-  varying vec2 vUv; varying float vDepth;
-  float hashP(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-  float mistP(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hashP(i), hashP(i + vec2(1.0, 0.0)), f.x), mix(hashP(i + vec2(0.0, 1.0)), hashP(i + vec2(1.0, 1.0)), f.x), f.y); }
-  void main() {
-    vec2 d = vec2((vUv.x - 0.5) * uSize.x, vUv.y * uSize.y);                       // metres from the middle of the sill
-    vec2 q = d + vec2(sin(d.y * 3.0 + uTime * 0.8), cos(d.x * 4.0 + uTime * 0.7)) * 0.012;       // the picture swims a little, as if seen through moving air
-    float tall = max(uDoor.y, uDoor.x / uAspect);                                    // the picture fills the doorway, cut down to its middle
-    vec3 pic = texture2D(uPic, clamp(vec2(0.5 + q.x / (tall * uAspect), 0.5 + (q.y - uDoor.y * 0.5) / tall), 0.004, 0.996)).rgb;
-    float mist = mistP(d * 1.3 + vec2(uTime * 0.05, -uTime * 0.08)) * 0.6 + mistP(d * 3.1 - vec2(uTime * 0.1, uTime * 0.04)) * 0.4;
-    vec3 col; float alpha; float fogD = uFogD;
-    if (uNeon > 1.5) {
-      // Nerathis: sunlit water standing upright between the stones, with the light moving in it.
-      float caust = 0.5 + 0.5 * sin(d.x * 5.0 + uTime * 1.1 + sin(d.y * 3.0 + uTime * 0.7) * 1.5);
-      float m = clamp(mist * mist * 1.5, 0.0, 1.0);
-      col = mix(pic * 1.08 + vec3(0.08, 0.24, 0.22) * caust * 0.4, uFogC, 0.1 + 0.3 * m);
-      alpha = uHas * (0.94 - 0.3 * m) * smoothstep(-0.1, 0.7, d.y) * smoothstep(uDoor.y + 0.15, uDoor.y - 0.6, d.y);
-      fogD *= 0.7;
-    } else if (uNeon < 0.5) {
-      // The Interstice: the light of somewhere else, most of its colour lost to the fog on this side. (Written for the palace's daylight, which this arch showed first.)
-      float lum = dot(pic, vec3(0.3, 0.5, 0.2));
-      vec3 p = mix(vec3(lum), pic, 0.6) * 1.05 + vec3(0.16, 0.14, 0.09);
-      float m = clamp(mist * mist * 1.7, 0.0, 1.0);
-      col = mix(p, uFogC * 1.06, 0.3 + 0.45 * m);
-      alpha = uHas * (0.82 - 0.42 * m) * smoothstep(-0.1, 0.9, d.y) * smoothstep(uDoor.y + 0.15, uDoor.y - 0.6, d.y);       // thinning into the grass at its foot, and under the lintel
-    } else {
-      // The street: a lit screen's worth of night, with the flicker of signs out of sight.
-      float flick = 0.88 + 0.12 * step(0.3, hashP(vec2(floor(uTime * 11.0), 3.0))) * (0.9 + 0.1 * sin(uTime * 37.0));
-      float edge = min(uDoor.x * 0.5 - abs(d.x), min(d.y, uDoor.y - d.y));           // metres in from the frame
-      col = mix(vec3(0.22, 0.03, 0.16), pic * 1.25 + vec3(0.03, 0.0, 0.04), uHas) * flick;
-      col = mix(col, vec3(0.75, 0.2, 0.9), clamp(mist * mist * 0.35, 0.0, 1.0));
-      col += mix(vec3(1.0, 0.16, 0.55), vec3(0.1, 0.85, 1.0), 0.5 + 0.5 * sin(d.y * 2.6 + uTime * 0.7)) * exp(-max(edge, 0.0) * 11.0) * 0.6 * flick;
-      alpha = 1.0; fogD *= 0.45;                                                      // it carries further through the fog than grey stone does
-    }
-    float fog = 1.0 - exp(-fogD * fogD * vDepth * vDepth);
-    gl_FragColor = vec4(mix(col, uFogC, fog), alpha * (uNeon < 0.5 ? 1.0 - fog * 0.6 : 1.0));       // written as the screen wants it, like the sky
-  }`;
-
-const portalClock = { value: 0 };
-const PORTAL_SHEET = {};       // each portal's material by key, kept for the tests, which ask whether each portal has its picture
-function portalSheet(key, file, aspect, w, h, doorW, doorH, neon) {       // key: the portal's, as in PORTALS; file: its picture, in static/pictures
-  const mat = new THREE.ShaderMaterial({
-    uniforms: { uTime: portalClock, uPic: { value: null }, uHas: { value: 0 }, uNeon: { value: neon === true ? 1 : neon || 0 },       // 0: the Interstice, 1: the street, 2: Nerathis
-      uFogD: fogNow, uFogC: { value: FOG_SEEN }, uAspect: { value: aspect },
-      uSize: { value: new THREE.Vector2(w, h) }, uDoor: { value: new THREE.Vector2(doorW, doorH) } },
-    transparent: neon !== true, depthWrite: neon === true, side: THREE.DoubleSide, vertexShader: PORTAL_VERT, fragmentShader: PORTAL_FRAG });
-  // The view through it. wwwadStatic (wwwad-core) gives the picture's address from the name place.json gives its folder. The
-  // picture is asked for now and shown when it comes (uHas); a picture that never comes is no error, and the portal works without.
-  const address = wwwadStatic('pictures', file);
-  arriving.push(new Promise((settled) => {
-    const pic = new THREE.TextureLoader().load(address, () => { mat.uniforms.uHas.value = 1; settled(true); }, undefined, () => settled(false));
-    pic.colorSpace = THREE.NoColorSpace; mat.uniforms.uPic.value = pic;               // the shader writes screen colours itself, so the picture is used as it is
-  }));
-  PORTAL_SHEET[key] = mat;
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h).translate(0, h / 2, 0), mat); mesh.layers.set(1); mesh.renderOrder = 2; scene.add(mesh); return mesh;
+// --- which dreams are here just now ----------------------------------------------------
+const DREAM_TURN = 1200;
+function dreamsAt(t) {                                     // the dream in the barrow and the one in the parting at clock time t: never the same one
+  const r = mulberry32(Math.floor(t / DREAM_TURN) * 104729 + 5), i = (r() * DREAMS.length) | 0, j = (i + 1 + ((r() * (DREAMS.length - 1)) | 0)) % DREAMS.length;
+  return { barrow: DREAMS[i], parting: DREAMS[j] };
 }
+let dreams = dreamsAt(wallClock());
 
+const DOOR = { x: BARROW.end + 0.12, z: BARROW.cz, w: 1.5, h: 2.15 };       // the doorway in the chamber's end wall
+let GAP = null;                                                             // the gap to the north where a dream shows in the parting: set when the stones are up
+
+// --- how a door is drawn ------------------------------------------------------------------
+// uMode: 0 the Interstice, ink in the fog; 1 a dream in the dark at the end of the barrow; 2 a dream as a stain in the
+// parted haze; 3 the pool. uShow: how far a door that comes and goes is there (0 to 1).
+const SHEET_VERT = /* glsl */`
+  varying vec2 vUv; varying vec3 vP;
+  void main() { vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const SHEET_FRAG = /* glsl */`
+  precision highp float; varying vec2 vUv; varying vec3 vP;
+  uniform sampler2D uPic; uniform float uHas, uMode, uAspect, uShow; uniform vec2 uSize; uniform vec3 uTint;
+  ${COMMON}
+  void main() {
+    vec3 pap = paper(normalize(vP - uEye)); float w = washed(vP);
+    if (uMode > 2.5) {
+      // The pool: standing water, which is the paper again, a little darker, with the dream under it when there is one.
+      vec2 c = (vUv - 0.5) * uSize; float rr = length(c);
+      vec2 q = c + (soft(c * 0.8 + uTime * 0.06).rg - 0.5) * 0.35;
+      vec3 pic = texture2D(uPic, clamp(0.5 + q / (uSize.x * 0.62) * vec2(1.0, -uAspect), 0.004, 0.996)).rgb;
+      vec3 water = mix(pap * vec3(0.70, 0.76, 0.80), vec3(0.30, 0.37, 0.42), 0.35 + 0.3 * fbm(c * 0.7 + uTime * 0.03));
+      float rag = (fbm(c * 1.1) - 0.5) * 1.2, seen = uHas * uShow * (1.0 - smoothstep(uSize.x * 0.2, uSize.x * 0.42, rr + rag));
+      vec3 col = mix(water, mix(pic, water, 0.25), seen);
+      w = 1.0 - (1.0 - w) * exp(-max(length(vP - uEye) - 9.0, 0.0) * 0.075);     // the mist lies on it as it lies on the ground
+      w *= 1.0 - 0.4 * seen;
+      gl_FragColor = vec4(mix(col, pap, w), 1.0 - smoothstep(uSize.x * 0.36, uSize.x * 0.5, rr + rag * 0.6)); return;
+    }
+    vec2 d = vec2((vUv.x - 0.5) * uSize.x, vUv.y * uSize.y);                       // metres from the middle of the sill
+    vec2 q = d + (soft(d * 0.7 + vec2(uTime * 0.05, -uTime * 0.04)).rg - 0.5) * 0.22;       // the picture swims a little, as if seen through moving air
+    float tall = max(uSize.y, uSize.x / uAspect);                                  // the picture fills the door, cut down to its middle
+    vec3 pic = texture2D(uPic, clamp(vec2(0.5 + q.x / (tall * uAspect), 0.5 + (q.y - uSize.y * 0.5) / tall), 0.004, 0.996), uMode < 0.5 ? 0.0 : 1.6).rgb;       // a dream is seen without its small detail: it is a wash, not a photograph
+    float edge = min(min(uSize.x * 0.5 - abs(d.x), d.y + 0.4), uSize.y - d.y);    // metres in from the frame
+    float inside = smoothstep(0.0, 1.0, edge + (fbm(d * 0.9 + 3.0) - 0.5) * 1.7);   // a wash has no straight edge
+    if (uMode < 0.5) {
+      // The Interstice: a pen drawing, and the fog is its paper. The picture's ink is laid on the fog and its paper is left out.
+      float ink = clamp(1.0 - dot(pic, vec3(0.34)) / 0.80, 0.0, 1.0);
+      gl_FragColor = vec4(pap * (1.0 - 0.82 * smoothstep(0.03, 0.5, ink)), inside * uHas * (1.0 - 0.75 * w));
+    } else if (uMode < 1.5) {
+      // A dream in the dark: bright, the one strong colour in the place, guttering when the sleeper stirs.
+      float flick = 1.0 - 0.12 * uStir * soft(vec2(uTime * 9.0, 3.0)).r;
+      float rim = exp(-max(min(uSize.x * 0.5 - abs(d.x), min(d.y, uSize.y - d.y)), 0.0) * 9.0);
+      vec3 col = mix(uTint * (0.25 + 0.2 * fbm(d * 1.3 + uTime * 0.1)), mix(pic, uTint, 0.12) * 1.2, uHas) * (0.8 + 0.4 * fbm(d * 2.0 + uTime * 0.2)) * flick + uTint * rim * 0.5;
+      float f = w * mix(mix(0.6, 0.3, uPart), 1.0, smoothstep(14.0, 32.0, length(vP - uEye)));       // from out on the moor the fog takes it as it takes the mouth it is seen through
+      gl_FragColor = vec4(mix(col, pap, f), 0.4);
+    } else {
+      // A dream in the haze: a stain of another place's colours, there only while the fog is parted.
+      vec3 col = mix(pap, pic * 1.05, 0.78) + uTint * 0.05;
+      gl_FragColor = vec4(col, inside * uHas * uShow * (1.0 - 0.6 * w));
+    }
+  }`;
+const pictures = {};           // each site's picture by its portal's key: { texture, has }
+function loadPictures() {
+  // wwwadStatic (wwwad-core) gives a picture's address from the name place.json gives its folder. Each is asked for now and
+  // shown when it comes; a picture that never comes is no error.
+  for (const p of PORTALS) {
+    const pic = pictures[p.key] = { texture: null, has: false };
+    arriving.push(new Promise((settled) => {
+      pic.texture = new THREE.TextureLoader().load(wwwadStatic('pictures', p.picture), () => { pic.has = true; settled(true); }, undefined, () => settled(false));
+      pic.texture.colorSpace = THREE.NoColorSpace;          // the shaders write screen colours themselves, so a picture is used as it is
+    }));
+  }
+}
+function sheet(mode, w, h, geo) {
+  const mat = new THREE.ShaderMaterial({ uniforms: { ...U, uPic: { value: null }, uHas: { value: 0 }, uMode: { value: mode }, uAspect: { value: 1 }, uShow: { value: 1 }, uSize: { value: new THREE.Vector2(w, h) }, uTint: { value: new THREE.Color(1, 1, 1) } },
+    transparent: mode !== 1, depthWrite: mode === 1, side: THREE.DoubleSide, vertexShader: SHEET_VERT, fragmentShader: SHEET_FRAG });
+  const mesh = new THREE.Mesh(geo || new THREE.PlaneGeometry(w, h).translate(0, h / 2, 0), mat); mesh.renderOrder = 2; mesh.frustumCulled = false; scene.add(mesh); return mesh;
+}
+const shows = (mesh, portal) => { const u = mesh.material.uniforms, pic = pictures[portal.key]; u.uPic.value = pic.texture; u.uHas.value = pic.has ? 1 : 0; u.uAspect.value = portal.aspect; if (portal.glow) u.uTint.value.setRGB(...portal.glow); };
+
+let gateSheet, doorSheet, gapSheet, poolSheet;
 function buildPortals() {
-  // In the henge the sheet is wider and taller than the arch: the stones themselves cut it to shape.
-  const gate = portalSheet('interstice', 'portal-interstice.jpg', 216 / 450, GATE.w + 1.4, GATE.h + 0.5, GATE.w + 0.5, GATE.h, false);
-  gate.position.set(GATE.x, terrainHeight(GATE.x, GATE.z) - 0.25, GATE.z);
-  const sea = portalSheet('nerathis', 'portal-nerathis.jpg', 328 / 400, SEA.w + 1.4, SEA.h + 0.5, SEA.w + 0.5, SEA.h, 2);
-  sea.rotation.y = SEA.yaw; sea.position.set(SEA.x, terrainHeight(SEA.x, SEA.z) - 0.25, SEA.z);
-  const door = portalSheet('amagasa', 'portal-amagasa.jpg', 328 / 400, DOOR.w + 0.9, DOOR.h + 0.3, DOOR.w + 0.9, DOOR.h + 0.3, true);
-  door.rotation.y = -PI / 2; door.position.set(DOOR.x, BY, DOOR.z);
-
-  // The street's light on the air of the chamber: a soft glow in front of the doorway that flickers with it.
-  const glowMat = new THREE.MeshBasicMaterial({ map: T.blot, color: 0xff3aa0, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 4.4), glowMat); glow.rotation.y = -PI / 2; glow.position.set(DOOR.x - 0.25, BY + 1.15, DOOR.z); glow.layers.set(1); glow.renderOrder = 3; scene.add(glow);
-
-  // Motes of pale light that rise in the arch of the gate and drift out of it: the one thing about it that moves enough to catch the eye.
-  const N = 46, seed = new Float32Array(N * 4), pos = new Float32Array(N * 3), gy = terrainHeight(GATE.x, GATE.z);
-  for (let i = 0; i < N; i++) { const a = (i * 0.618034) % 1, b = (i * 0.754877) % 1; seed.set([GATE.x + (a - 0.5) * 1.5, GATE.z + (b - 0.5) * 2.4, (i * 0.381966) % 1, 0.03 + ((i * 7) % 11) * 0.003], i * 4); }
-  const moteGeo = new THREE.BufferGeometry(); moteGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); moteGeo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
-  const moteMat = new THREE.ShaderMaterial({ uniforms: { uTime: portalClock, uY: { value: gy }, uScale: { value: 1 }, uFogD: fogNow }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: /* glsl */`
-      attribute vec4 aSeed; uniform float uTime; uniform float uY; uniform float uScale; uniform float uFogD; varying float vA;
-      void main() {
-        float t = fract(aSeed.z + uTime * aSeed.w), ph = aSeed.z * 50.0;        // each one's slow climb, over and over
-        vec3 p = vec3(aSeed.x + sin(uTime * 0.5 + ph) * 0.2, uY + 0.2 + t * 5.6, aSeed.y + cos(uTime * 0.4 + ph * 1.3) * 0.3);
-        vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = uScale * (0.05 + 0.035 * aSeed.z) / max(0.3, -mv.z);
-        vA = sin(t * 3.14159) * (0.45 + 0.55 * sin(uTime * (1.5 + aSeed.z * 2.0) + ph)) * exp(-uFogD * uFogD * mv.z * mv.z * 0.5);
-      }`,
-    fragmentShader: /* glsl */`
-      varying float vA;
-      void main() { float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(vec3(1.0, 0.93, 0.74) * smoothstep(0.5, 0.0, d) * max(vA, 0.0) * 0.85, 1.0); }` });
-  const motes = new THREE.Points(moteGeo, moteMat); motes.frustumCulled = false; motes.layers.set(1); motes.renderOrder = 3; scene.add(motes);
-  animated.push((t) => {
-    portalClock.value = t; moteMat.uniforms.uScale.value = renderer.domElement.height / (2 * Math.tan(camera.fov * PI / 360));       // so a mote is the same size in the world on any screen
-    glowMat.opacity = REDUCED ? 0.16 : 0.14 + 0.05 * Math.sin(t * 2.1) + 0.03 * Math.sin(t * 7.3);
+  loadPictures();
+  gateSheet = sheet(0, GATE.half * 2 + 0.8, 6.2); gateSheet.rotation.y = GATE.yaw; gateSheet.position.set(GATE.x, terrainHeight(GATE.x, GATE.z) - 0.3, GATE.z);
+  doorSheet = sheet(1, DOOR.w + 0.9, DOOR.h + 0.3); doorSheet.rotation.y = -PI / 2; doorSheet.position.set(DOOR.x, BY, DOOR.z);
+  const t = TALL_STONES[11]; GAP = { x: t.x, z: t.z, nx: Math.sin(t.a), nz: -Math.cos(t.a), w: 5.2, h: 8 };       // where a stone was taken away, due north, in the glow
+  gapSheet = sheet(2, GAP.w + 2, GAP.h); gapSheet.rotation.y = -t.a; gapSheet.position.set(GAP.x, terrainHeight(GAP.x, GAP.z) - 0.4, GAP.z);
+  poolSheet = sheet(3, POOL.r * 2.2, POOL.r * 2.2, new THREE.CircleGeometry(POOL.r * 1.1, 40).rotateX(-PI / 2)); poolSheet.position.set(POOL.x, WATER, POOL.z);
+  animated.push(() => {
+    dreams = dreamsAt(wallClock());
+    shows(gateSheet, PORTALS[0]); shows(doorSheet, dreams.barrow); U.uDream.value.setRGB(...dreams.barrow.glow);
+    const drowned = dreams.parting.key === 'nerathis';       // the drowned city is looked down into; anything else stands in the gap
+    shows(gapSheet, dreams.parting); shows(poolSheet, dreams.parting);
+    gapSheet.visible = !drowned && fog.eased > 0.01; gapSheet.material.uniforms.uShow.value = 1;
+    poolSheet.material.uniforms.uShow.value = drowned ? fog.eased : 0;
   });
 }
 
-// Called every frame while walking: say where a portal leads as the visitor comes up to it, and take them there when they walk in.
+// Called every frame while walking: say where a door leads as the visitor comes up to it, and take them there when they walk in.
 function portalFrame() {
   if (portalWays.leaving) return;
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);        // the way the visitor is facing
   let near = null, through = null;
-  // the gate can be walked into from either side
-  const gz = P.z - GATE.z, onHill = Math.abs(P.gy - terrainHeight(P.x, P.z)) < 0.3;
-  if (onHill && Math.abs(gz) < 10 && Math.abs(P.x - GATE.x) < 2.5 + Math.abs(gz) * 0.5 && fz * (gz > 0 ? -1 : 1) > 0.2) near = PORTALS[0];       // near it and facing it, not with their back to it having just arrived
-  if (onHill && Math.abs(gz) < 0.3 && Math.abs(P.x - GATE.x) < GATE.w / 2 - 0.1) through = PORTALS[0];
-  // the lesser trilithon, which can be walked into from either side
-  const sx = P.x - SEA.x, sz = P.z - SEA.z, out = sx * SEA.nx + sz * SEA.nz, across = Math.abs(sx * SEA.tx + sz * SEA.tz);
-  // The two trilithons stand close, and someone inside the horseshoe can be near both: the one they are looking toward is the one named.
-  const toward = (x, z) => { const dx = x - P.x, dz = z - P.z; return (fx * dx + fz * dz) / Math.max(Math.hypot(dx, dz), 0.01); };
-  if (onHill && Math.abs(out) < 8 && across < 1.6 + Math.abs(out) * 0.5 && (fx * SEA.nx + fz * SEA.nz) * (out > 0 ? -1 : 1) > 0.2 && !(near && toward(GATE.x, GATE.z) > toward(SEA.x, SEA.z))) near = PORTALS[2];
-  if (onHill && Math.abs(out) < 0.3 && across < SEA.w / 2 - 0.1) through = PORTALS[2];
-  // the doorway is at the end of the barrow: named from the mound's door inward
+  const onMoor = Math.abs(P.gy - terrainHeight(P.x, P.z)) < 0.3;
+  // the gate can be walked into from either side: named to someone near it and facing it
+  const gx = P.x - GATE.x, gz = P.z - GATE.z, gnx = Math.sin(GATE.yaw), gnz = Math.cos(GATE.yaw), out = gx * gnx + gz * gnz, across = Math.abs(gx * gnz - gz * gnx);
+  if (onMoor && Math.abs(out) < 7 && across < 1.6 + Math.abs(out) * 0.5 && (fx * gnx + fz * gnz) * (out > 0 ? -1 : 1) > 0.45) near = PORTALS[0];
+  if (onMoor && Math.abs(out) < 0.3 && across < GATE.half - 0.1) through = PORTALS[0];
+  // the doorway at the end of the barrow: named from the mouth inward
   const under = P.gy < BY + 1 && Math.abs(P.z - BARROW.cz) < 3, dx = P.x - BARROW.face;
-  if (under && dx > -9 && P.x < BARROW.end && Math.abs(P.z - BARROW.cz) < (dx > 0 ? 3 : 1.5 - dx * 0.4) && fx > 0.2) near = PORTALS[1];
-  if (under && P.x > BARROW.end - 0.75 && Math.abs(P.z - DOOR.z) < DOOR.w / 2 + 0.1) through = PORTALS[1];
+  if (under && dx > -7 && P.x < BARROW.end && Math.abs(P.z - BARROW.cz) < (dx > 0 ? 3 : 1.5 - dx * 0.4) && fx > 0.2) near = dreams.barrow;
+  if (under && P.x > BARROW.end - 0.75 && Math.abs(P.z - DOOR.z) < DOOR.w / 2 + 0.1) through = dreams.barrow;
+  // the dream in the parting: there to be walked into only while the fog is still parted enough to see it
+  if (fog.eased > 0.3 && onMoor) {
+    if (dreams.parting.key === 'nerathis') {
+      const d = Math.hypot(P.x - POOL.x, P.z - POOL.z);
+      if (d < 7 && (fx * (POOL.x - P.x) + fz * (POOL.z - P.z)) / Math.max(d, 0.01) > 0.2) near = dreams.parting;
+      if (d < POOL.r * 0.45) through = dreams.parting;
+    } else {
+      const px = P.x - GAP.x, pz = P.z - GAP.z, o = px * GAP.nx + pz * GAP.nz, a = Math.abs(px * GAP.nz - pz * GAP.nx);
+      if (Math.abs(o) < 8 && a < 2.2 + Math.abs(o) * 0.5 && (fx * GAP.nx + fz * GAP.nz) * (o > 0 ? -1 : 1) > 0.2) near = dreams.parting;
+      if (Math.abs(o) < 0.35 && a < GAP.w / 2 - 0.4) through = dreams.parting;
+    }
+  }
   portalWays.frame(near, through);
 }
 // What happens on walking in is the shared code's (wwwad-links.js in wwwad-core); this is what it needs from the moor.
@@ -156,5 +159,5 @@ const portalWays = wwwadPortals({
   identity: () => net.identity(),
   onStep(portal, url) { if (TEST) window.__dbg.portalTaken = url.href; return !(TEST && !TEST.portals); },       // under test, only go when the test asks for it
   onLeave() { $('fade').classList.add('on'); if (document.pointerLockElement) document.exitPointerLock(); net.leave(); },
-  onReturn(portal) { $('fade').classList.remove('on'); goTo(PLACES.findIndex((p) => p[0] === portal.back)); },
+  onReturn(portal) { $('fade').classList.remove('on'); goTo(placeFor(wwwadSlug(portal.back))); },
 });

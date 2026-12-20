@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 :root {
-  /* One visual world by choice (a grey morning in fog), so no light/dark pair.
+  /* One visual world by choice (a pale day in fog, on paper), so no light/dark pair.
      Layout: full-bleed 3D view; a quiet HUD pinned to the corners; one panel of words before you walk. */
   --ink: #1a201d;
   --glass: rgba(26, 32, 29, 0.6);
@@ -24,10 +24,10 @@
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }      /* the page never scrolls, and a drag past its edge is not a gesture for the browser (see the touch listeners in wwwad-walk.js, from the wwwad-walk repository) */
-body { background: linear-gradient(#c9cecd 0%, #b4bcbc 55%, #7d8672 62%, #3b4236 100%); color: var(--paper); font: 400 15px/1.45 var(--body); overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+body { background: #e9e8de; color: var(--paper); font: 400 15px/1.45 var(--body); overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; opacity: 0; transition: opacity 1.2s ease; }
 body[data-ready] #view { opacity: 1; }
-.veil { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(20, 26, 23, 0.3) 100%); }
+.veil { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(60, 62, 52, 0.14) 100%); }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--lemon); outline-offset: 2px; }
 [data-ui="0"] .ui { display: none !important; }
@@ -35,7 +35,7 @@ button:focus-visible { outline: 2px solid var(--lemon); outline-offset: 2px; }
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="Walkable 3D view of standing stones on a foggy moor"></canvas>
+<canvas id="view" tabindex="0" aria-label="Walkable 3D view of standing stones on a moor in fog, drawn as a watercolour"></canvas>
 <div class="veil"></div>
 
 <style>
@@ -58,12 +58,12 @@ button:focus-visible { outline: 2px solid var(--lemon); outline-offset: 2px; }
 <style>
 /* The colours of everything the shared code draws (chat box, names, Places menu, hint, joystick). */
 body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var(--mist); --wwwad-edge: var(--line); --wwwad-accent: var(--lemon);
-  --wwwad-hover: rgba(241, 240, 234, 0.12); --wwwad-fade: var(--ink); --wwwad-joy: rgba(26, 32, 29, 0.28); --wwwad-knob: rgba(241, 240, 234, 0.7); }
+  --wwwad-hover: rgba(241, 240, 234, 0.12); --wwwad-fade: #e9e8de; --wwwad-joy: rgba(26, 32, 29, 0.28); --wwwad-knob: rgba(241, 240, 234, 0.7); }
 .hud { position: fixed; display: none; }
 body[data-mode="walk"] .hud { display: flex; }
-#mark { top: 13px; left: 16px; font: 600 1.4rem/1 var(--display); letter-spacing: 0.03em; text-shadow: 0 1px 12px rgba(20, 26, 23, 0.6); pointer-events: none; }
+#mark { top: 13px; left: 16px; font: 600 1.4rem/1 var(--display); letter-spacing: 0.03em; color: var(--ink); text-shadow: 0 0 10px rgba(241, 240, 234, 0.8); pointer-events: none; }
 #tools { top: 10px; right: 12px; gap: 8px; align-items: flex-start; }
-@media (max-width: 460px) { #mark { top: 56px; } } /* on a narrow screen the title drops below the buttons */
+@media (max-width: 460px) { #mark { top: 56px; } body #door { top: 92px; } } /* on a narrow screen the title drops below the buttons, and the door's sign below the title */
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 600; font-size: 14px; }
 #fsBtn[aria-pressed="true"], #soundBtn[aria-pressed="true"] { border-color: var(--lemon); }
 /* The Places menu, the hint, the fade and the joystick are laid out by wwwad-walk.js, from the wwwad-walk repository. */

@@ -1,0 +1,219 @@
+// ===========================================================================
+// The paint and the paper. The place is drawn as a watercolour, after the
+// study in docs/study/look.html, which is the picture to match: the fog is
+// the paper, and the paper is where the light is. Nothing is lit. Every
+// surface has a shader of this site's own that writes paint: the colour the
+// screen is to show, and in the fourth channel how much of the paper has
+// come through it (0 none, 1 all). Then one pass over the whole picture, the
+// paper pass, lets edges wander, softens what is far, darkens where a wash
+// stops and settles pigment in the paper's tooth.
+//
+// All noise is read from a small texture and none is worked out with sines:
+// those sums come out differently on different graphics chips (the Interstice
+// met that on a phone, and its notes say so).
+// ===========================================================================
+
+const noiseTex = (() => {
+  const r = mulberry32(771203), d = new Uint8Array(256 * 256 * 4); for (let i = 0; i < d.length; i++) d[i] = (r() * 256) | 0;
+  const t = new THREE.DataTexture(d, 256, 256, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+})();
+const GLOW = new THREE.Vector3(-0.25, 0, -1).normalize();        // where the haze is brightest when the fog parts: beyond the ring, to the north
+const SHUT = 0.115, PARTED = 0.024;                               // how thick the fog is, shut and parted
+// What every shader is told each frame (fogFrame in 50-sky.js): how far the fog has parted (0 shut, 1 parted), how thick it
+// is, where the eye is, the time, how much the sleeper stirs, and the colour of the dream at the end of the barrow.
+const U = { uNoise: { value: noiseTex }, uPart: { value: 0 }, uDens: { value: SHUT }, uEye: { value: new THREE.Vector3() }, uGlow: { value: GLOW }, uTime: { value: 0 }, uStir: { value: 0 }, uDream: { value: new THREE.Color(0.9, 0.2, 0.6) } };
+
+const COMMON = /* glsl */`
+uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir; uniform vec3 uEye, uGlow;
+vec4 cell(vec2 p) { return texture2D(uNoise, (floor(p) + 0.5) / 256.0); }
+vec4 soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(uNoise, (i + f + 0.5) / 256.0); }
+float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * soft(p).r; p = p * 2.03 + vec2(17.1, 9.2); a *= 0.5; } return s / 0.9375; }
+// The paper, which is the fog and the sky: pale, greyer low down, and when the fog parts a sick green gold comes up in it
+// from beyond the ring, with veins in it like roots seen from beneath.
+vec3 paper(vec3 d) {
+  vec2 q = vec2(atan(d.x, -d.z) * 1.5, d.y * 3.0);
+  vec3 col = mix(vec3(0.80, 0.82, 0.78), vec3(0.935, 0.93, 0.885), smoothstep(-0.05, 0.45, d.y + (fbm(q * 0.8) - 0.5) * 0.3));
+  col = mix(col, vec3(0.56, 0.61, 0.66), smoothstep(0.55, 0.78, fbm(q * vec2(0.7, 1.6) + 40.0)) * 0.30 * smoothstep(0.1, 0.4, d.y));      // a wet grey blue, let run
+  float toward = pow(max(dot(normalize(d.xz), normalize(uGlow.xz)), 0.0), 2.0), low = exp(-pow(max(d.y - 0.04, 0.0) * 2.6, 1.4));
+  float glow = toward * low * (0.75 + 0.5 * fbm(q * 1.2 + 9.0));
+  col = mix(col, vec3(0.80, 0.86, 0.40), clamp(glow, 0.0, 1.0) * uPart * 0.85);
+  col = mix(col, vec3(0.97, 0.96, 0.72), pow(clamp(glow, 0.0, 1.0), 3.0) * uPart * 0.6);
+  float v1 = abs(fbm(q * vec2(1.6, 2.6) + 70.0) - 0.5), v2 = abs(fbm(q * vec2(3.4, 5.0) + 120.0) - 0.5);
+  float vein = (1.0 - smoothstep(0.0, 0.022, v1)) + 0.6 * (1.0 - smoothstep(0.0, 0.012, v2));
+  col = mix(col, vec3(0.50, 0.58, 0.24), clamp(vein, 0.0, 1.0) * uPart * (0.06 + 0.42 * toward) * smoothstep(0.05, 0.35, d.y));
+  return col;
+}
+// How much of the paper has come through between the eye and a point. The fog lies in banks, which drift.
+float washed(vec3 p) { float d = length(p - uEye), bank = 0.6 + 0.8 * fbm(p.xz * 0.05 + vec2(3.0 + uTime * 0.012, 7.0)); return 1.0 - exp(-d * uDens * bank); }
+`;
+
+// --- the ground -----------------------------------------------------------------------
+// Winter moor, with a green that should not be there round the ring and on the mound. uPath: how trodden, as a picture of
+// the middle ninety-six metres seen from above (40-terrain.js).
+function groundMaterial(mound, path) {
+  return new THREE.ShaderMaterial({ uniforms: { ...U, uMound: { value: mound }, uPath: { value: path } },
+    vertexShader: /* glsl */`
+      varying vec3 vP;
+      void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */`
+      precision highp float; varying vec3 vP; uniform vec2 uMound; uniform sampler2D uPath; ${COMMON}
+      void main() {
+        // Winter: straw, umber, a dull olive, laid wet so that each runs into the next.
+        float a = fbm(vP.xz * 0.09 + 11.0), b = fbm(vP.xz * 0.21 + 4.0), c = fbm(vP.xz * 0.6 + 30.0);
+        vec3 col = mix(vec3(0.78, 0.73, 0.56), vec3(0.56, 0.49, 0.39), smoothstep(0.38, 0.64, a));
+        col = mix(col, vec3(0.50, 0.52, 0.38), smoothstep(0.48, 0.70, b) * 0.7);
+        col = mix(col, vec3(0.34, 0.35, 0.37), smoothstep(0.60, 0.78, c) * 0.35);                                            // dark where it is wet
+        // Green where it should not be: round the ring and on the mound, thinning out into the straw over a long way and in patches.
+        float r = length(vP.xz), reach = (fbm(vP.xz * 0.16 + 50.0) - 0.5) * 7.0 + (fbm(vP.xz * 0.7) - 0.5) * 1.6;
+        float lush = 1.0 - smoothstep(5.0, 27.0, r + reach);
+        lush = max(lush, 1.0 - smoothstep(4.0, 15.0, length(vP.xz - uMound) + reach * 0.6));
+        lush = smoothstep(0.2, 0.8, lush + (fbm(vP.xz * 0.22 + 120.0) - 0.5) * 1.1 * (1.0 - abs(lush * 2.0 - 1.0)));      // and where it thins it breaks into patches
+        vec3 green = mix(vec3(0.10, 0.22, 0.10), vec3(0.42, 0.56, 0.14), smoothstep(0.35, 0.75, fbm(vP.xz * 0.38 + 80.0)));
+        col = mix(col, green, lush * (0.55 + 0.4 * smoothstep(0.3, 0.6, fbm(vP.xz * 0.9 + 140.0))));
+        // Where feet have gone: the grass worn thin and the earth showing, faintly. It is all there is to follow.
+        float worn = texture2D(uPath, vP.xz / 96.0 + 0.5).r * (0.5 + 0.5 * fbm(vP.xz * 1.3 + 9.0));
+        col = mix(col, vec3(0.40, 0.33, 0.26), worn * 0.85);
+        // The mist lies on the ground: far land goes to paper sooner than what stands on it, so no colour ends in a line.
+        float far = length(vP - uEye), w = washed(vP); w = 1.0 - (1.0 - w) * exp(-max(far - 9.0, 0.0) * 0.075 * (0.7 + 0.6 * fbm(vP.xz * 0.11 + 33.0)));
+        vec3 d = normalize(vP - uEye);
+        gl_FragColor = vec4(mix(col, paper(vec3(d.x, 0.02, d.z)), w), w);
+      }` });
+}
+
+// --- whatever stands -----------------------------------------------------------------
+// One material for every stone and tree: a stain of one pigment, paler with distance, coming apart at the foot. What differs
+// from one thing to the next is carried in its corners, so that everything of a kind is one mesh (stand() in 30-builders.js):
+//   aLocal  where the corner is in the thing's own shape, in metres, y up from its foot: the wash and the moss follow it
+//   aPig    the pigment
+//   aWash   the height of its foot; how far up the mist at its foot reaches; the least wash it ever has (a far rank of trees
+//           is pale however near the eye); and its kind: 0 always there, 1 the forest that was, there as the fog parts
+//   aGrow   moss; carved lines; and how much of the fog it takes, with the fog shut and parted (the tall stones stand
+//           dark in the parted haze)
+const standMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
+  vertexShader: /* glsl */`
+    attribute vec3 aLocal, aPig; attribute vec4 aWash, aGrow; varying vec3 vP, vN, vL, vPig; varying vec4 vWash, vGrow;
+    uniform vec3 uEye;
+    void main() {
+      vec4 w = modelMatrix * vec4(position, 1.0);
+      if (aWash.w > 0.5) { vec2 d = w.xz - uEye.xz; float l = max(length(d), 0.001); w.xz = uEye.xz + d * (sqrt(l * l + 256.0) / l); }       // the forest that was is never reached: it draws back from whoever walks toward it, and is never nearer than sixteen metres
+      vP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vL = aLocal; vPig = aPig; vWash = aWash; vGrow = aGrow; gl_Position = projectionMatrix * viewMatrix * w;
+    }`,
+  fragmentShader: /* glsl */`
+    precision highp float; varying vec3 vP, vN, vL, vPig; varying vec4 vWash, vGrow; ${COMMON}
+    void main() {
+      vec3 n = normalize(vN), d = normalize(vP - uEye);
+      vec3 col = vPig * (0.78 + 0.5 * fbm(vL.xy * 1.3 + vL.z * 0.7));                                  // one wash, uneven as a wash is
+      col = mix(col, col * 1.9 + vec3(0.10, 0.10, 0.07), smoothstep(0.25, 0.95, n.y) * 0.55);          // the top left pale, where the paper shows
+      col = mix(col, col * 0.55, smoothstep(0.1, 0.8, -dot(n, uGlow)) * 0.5);                           // darker on the side turned from the haze
+      // What grows on it: green from the foot, and lines that branch, cut by somebody and softened since.
+      float moss = (1.0 - smoothstep(0.0, 0.55 + 0.5 * fbm(vL.xz * 2.0), vL.y)) * smoothstep(0.42, 0.55, fbm(vP.xy * vec2(4.0, 2.0) + vP.z * 3.0));
+      col = mix(col, mix(vec3(0.20, 0.40, 0.11), vec3(0.50, 0.64, 0.17), fbm(vP.xy * 5.0)), moss * vGrow.x);
+      float cut = 1.0 - smoothstep(0.0, 0.030, abs(fbm(vL.xy * 1.9 + vL.z * 1.3 + 7.0) - 0.5));
+      col = mix(col, col * 0.5, cut * vGrow.y * smoothstep(0.2, 0.5, fbm(vL.xy * 0.9 + 3.0)));
+      // Distance, as layers of wash; and at the foot it comes apart into the paper.
+      float w = max(washed(vP), vWash.z);
+      float off = length(vP - uEye);
+      float foot = (1.0 - smoothstep(0.0, vWash.y * (0.6 + 0.9 * fbm(vP.xz * 0.35 + vP.y * 0.2)), vP.y - vWash.x)) * smoothstep(5.0, 20.0, off);       // far off: close to, a thing stands on the ground
+      w = clamp(w + foot * (0.25 + 0.75 * w) * 0.9, 0.0, 1.0) * mix(vGrow.z, vGrow.w, uPart);
+      if (vWash.w > 0.5) w = mix(1.0, w, smoothstep(0.0, 1.0, uPart));                                   // the forest that was: not there at all until the fog parts
+      gl_FragColor = vec4(mix(col, paper(d), w), w);
+    }` });
+
+// --- under the mound -------------------------------------------------------------------
+// Inside the barrow the paper does not come: it is dark, and each stone is given its light once, in its corners (caveLit
+// in 60-stones.js): grey day falling off from the mouth, and from the far end the colour of whatever dream is there (uDream).
+const caveMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
+  vertexShader: /* glsl */`
+    attribute vec3 aCave; varying vec3 vP, vCave;
+    void main() { vP = position; vCave = aCave; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: /* glsl */`
+    precision highp float; varying vec3 vP, vCave; uniform vec3 uDream; ${COMMON}
+    void main() {
+      float grain = 0.7 + 0.6 * fbm(vP.xy * 1.7 + vP.z * 1.3);
+      vec3 stone = mix(vec3(0.46, 0.44, 0.40), vec3(0.50, 0.40, 0.31), vCave.z) * grain;               // stone, or the trodden earth
+      float flick = 1.0 - 0.10 * uStir * (0.5 + 0.5 * soft(vec2(uTime * 9.0, 3.0)).r);
+      vec3 col = stone * (0.035 + vCave.x * vec3(0.92, 0.94, 0.90)) + stone * vCave.y * mix(uDream, vec3(dot(uDream, vec3(0.3, 0.5, 0.2)) + 0.25), 0.4) * 2.6 * flick;       // the dream's light on stone, with less of its colour than the dream has
+      float w = washed(vP); w *= mix(mix(0.6, 0.3, uPart), 1.0, smoothstep(14.0, 32.0, length(vP - uEye)));       // seen from outside, the mouth goes into the fog as the rest does, and a little later
+      gl_FragColor = vec4(mix(col, paper(normalize(vP - uEye)), w), w);
+    }` });
+// What shows between the stones in there: nothing. The only true black in the place.
+const darkMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
+  vertexShader: /* glsl */`varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: /* glsl */`
+    precision highp float; varying vec3 vP; ${COMMON}
+    void main() { float w = washed(vP); w *= mix(mix(0.6, 0.3, uPart), 1.0, smoothstep(14.0, 32.0, length(vP - uEye))); gl_FragColor = vec4(mix(vec3(0.012, 0.014, 0.016), paper(normalize(vP - uEye)), w), w); }` });
+
+// --- the paper pass -------------------------------------------------------------------
+// The picture is painted into `paint`, with how far off each point is kept beside it, and then drawn to the screen through
+// the paper. Lengths in it are in the study's pixels (the study was 760 high), so that the paper's grain is the same size
+// in the hand on any screen. The grain is not fixed to the screen: it is carried with the direction looked in (uShift), so
+// that turning the head does not drag every edge through it.
+let paint = null;
+const paperScene = new THREE.Scene(), paperCamera = new THREE.Camera();
+const paperUniforms = { uNoise: U.uNoise, tPaint: { value: null }, tDepth: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uUnit: { value: 1 }, uShift: { value: new THREE.Vector2() }, uNear: { value: 0.2 }, uFar: { value: 400 } };
+const paperMaterial = (full) => new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: paperUniforms, defines: full ? { FULL: 1 } : {},
+  vertexShader: /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: /* glsl */`
+    precision highp float; varying vec2 vUv; uniform sampler2D uNoise, tPaint, tDepth; uniform vec2 uRes, uShift; uniform float uUnit, uNear, uFar;
+    vec4 soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(uNoise, (i + f + 0.5) / 256.0); }
+    float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * soft(p).r; p = p * 2.03 + vec2(17.1, 9.2); a *= 0.5; } return s / 0.9375; }
+    float away(vec2 uv) { float z = texture2D(tDepth, uv).r * 2.0 - 1.0; return min(2.0 * uNear * uFar / (uFar + uNear - z * (uFar - uNear)), 300.0); }       // metres from the eye
+    float jump(vec2 uv, float r) {                           // where one thing ends and the next begins: how far off things are changes suddenly
+      vec2 px = r * uUnit / uRes; float c = away(uv);
+      return smoothstep(0.03, 0.10, (abs(away(uv + vec2(px.x, 0.0)) + away(uv - vec2(px.x, 0.0)) - 2.0 * c) + abs(away(uv + vec2(0.0, px.y)) + away(uv - vec2(0.0, px.y)) - 2.0 * c)) / max(c, 0.5));
+    }
+    void main() {
+      vec2 at = (vUv * uRes + uShift) / uUnit, px = uUnit / uRes;
+      // Wet paint does not keep to its edges: every edge wanders, and the further off a thing is the softer it has run.
+      vec2 run = (soft(at / 60.0 + 9.0).rg - 0.5) * 9.0 + (soft(at / 11.0).ba - 0.5) * 5.0;
+      vec2 uv = vUv + run * px; float far = texture2D(tPaint, uv).a, blur = 1.0 + 4.5 * far, turn = soft(at / 3.0).r * 6.283;
+      #ifdef FULL
+        vec4 p = vec4(0.0); for (int i = 0; i < 8; i++) { float a = float(i) * 0.785 + turn; p += texture2D(tPaint, uv + vec2(cos(a), sin(a)) * blur * (0.4 + 0.6 * fract(float(i) * 0.37)) * px); }
+        vec3 col = p.rgb / 8.0;
+        float e = max(jump(uv, 1.6), 0.6 * jump(uv, 3.2)) * (1.0 - smoothstep(0.3, 0.85, far));
+      #else
+        vec4 p = vec4(0.0); for (int i = 0; i < 4; i++) { float a = float(i) * 1.571 + turn; p += texture2D(tPaint, uv + vec2(cos(a), sin(a)) * blur * (0.5 + 0.5 * fract(float(i) * 0.37)) * px); }
+        vec3 col = p.rgb / 4.0;
+        float e = jump(uv, 2.0) * (1.0 - smoothstep(0.3, 0.85, far));
+      #endif
+      col *= 1.0 - 0.33 * e;                                 // where a wash stops, the pigment gathers: a darker edge, in the wash's own colour
+      float ink = 1.0 - dot(col, vec3(0.33));               // how much paint is there to move
+      #ifdef FULL
+        // Backruns: water let back into a drying wash leaves a pale bloom with a crinkled dark rim.
+        float b = fbm(at / 260.0 + 5.0) + 0.03 * fbm(at / 14.0), rim = 1.0 - smoothstep(0.0, 0.016, abs(b - 0.60));
+        col = mix(col, col * 0.86, rim * ink * 0.6); col = mix(col, col * 1.10 + 0.03, smoothstep(0.60, 0.68, b) * ink * 0.5);
+      #endif
+      // The paper's tooth: pigment settles in its hollows, most where there is most of it.
+      float tooth = soft(at / 1.4).r * 0.5 + soft(at / 3.7 + 20.0).g * 0.5;
+      col *= 1.0 - (tooth - 0.5) * (0.04 + 0.20 * ink);
+      col = mix(col, vec3(0.945, 0.94, 0.90), smoothstep(0.78, 0.92, tooth) * 0.12 * ink);
+      gl_FragColor = vec4(col, 1.0);
+    }` });
+let paperSheets = null;
+const drawn = { calls: 0, tris: 0 };                       // what the paint took, for the tests' hooks: the renderer forgets it when the paper is drawn
+function buildPaper() {
+  // Where the paper cannot be afforded the paint is shown as it is. It still goes by way of the sheet: what the paint keeps
+  // in alpha is how much of it is paper, and put straight on the page that would be taken for how much of it is not there.
+  const plain = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: paperUniforms,
+    vertexShader: /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: /* glsl */`precision highp float; varying vec2 vUv; uniform sampler2D tPaint; void main() { gl_FragColor = vec4(texture2D(tPaint, vUv).rgb, 1.0); }` });
+  paperSheets = [plain, paperMaterial(false), paperMaterial(true)];
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), paperSheets[2]); sheet.frustumCulled = false; paperScene.add(sheet);
+}
+function sizePaper() {                                     // called whenever the picture changes size
+  const w = renderer.domElement.width, h = renderer.domElement.height;
+  if (paint && paint.width === w && paint.height === h) return;
+  if (paint) { paint.depthTexture.dispose(); paint.dispose(); }
+  paint = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true });
+  paint.depthTexture = new THREE.DepthTexture(w, h); paint.depthTexture.type = THREE.UnsignedIntType;
+  paperUniforms.tPaint.value = paint.texture; paperUniforms.tDepth.value = paint.depthTexture; paperUniforms.uRes.value.set(w, h); paperUniforms.uUnit.value = h / 760;
+}
+function draw() {                                          // one picture: the paint, then the paper
+  sizePaper();
+  renderer.setRenderTarget(paint); renderer.render(scene, camera); renderer.setRenderTarget(null);
+  drawn.calls = renderer.info.render.calls; drawn.tris = renderer.info.render.triangles;
+  const perRadian = paint.height / (2 * Math.tan(camera.fov * PI / 360));
+  paperUniforms.uShift.value.set(-camera.rotation.y * perRadian, camera.rotation.x * perRadian);
+  paperUniforms.uNear.value = camera.near; paperUniforms.uFar.value = camera.far;
+  paperScene.children[0].material = paperSheets[Q.paper]; renderer.render(paperScene, paperCamera);
+}

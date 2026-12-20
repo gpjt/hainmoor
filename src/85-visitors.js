@@ -9,11 +9,12 @@
 
 // --- the figure ------------------------------------------------------------------
 // A visitor here is someone in a hooded cloak holding a lantern out in front of them, lit in their own colour. In fog the light
-// is seen before its bearer: the lantern's glow is drawn to carry further than the grey of the figure does.
-// Instanced meshes (figures, lanterns, a patch of shade under each) and one set of points for the glows; nothing is drawn
-// until someone comes. Visitors are not colliders.
+// is seen before its bearer: the figure is a dark stain that the fog takes as it takes a stone, and the lantern's light is a
+// warm bloom in the paper that the fog takes far more slowly. When the sleeper stirs, every lantern gutters: it is the one
+// warning still working. Instanced meshes (figures, lanterns) and one set of points for the blooms; nothing is drawn until
+// someone comes. Visitors are not colliders.
 const VISITOR_MAX = 32;                                    // how many visitors from the network are drawn at once
-const COATS = [[0.15, 0.13, 0.115], [0.1, 0.125, 0.14], [0.16, 0.11, 0.1], [0.11, 0.14, 0.105], [0.13, 0.12, 0.16], [0.08, 0.085, 0.1], [0.19, 0.175, 0.15]];       // dark wools; the moor's light is strong, so these are deeper than they look
+const COATS = [[0.15, 0.13, 0.115], [0.1, 0.125, 0.14], [0.16, 0.11, 0.1], [0.11, 0.14, 0.105], [0.13, 0.12, 0.16], [0.08, 0.085, 0.1], [0.19, 0.175, 0.15]];       // dark wools
 const LAMP_AT = [0.27, 0.9, 0.4];                          // where the lantern hangs, on a figure standing at the origin facing +z
 let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
 function buildVisitors() {
@@ -31,26 +32,41 @@ function buildVisitors() {
     paint(new THREE.CylinderGeometry(0.006, 0.006, 0.17, 4).translate(lx, ly + 0.17, lz), dark),               // its ring and chain
     paint(new THREE.BoxGeometry(0.115, 0.025, 0.115).translate(lx, ly + 0.085, lz), dark), paint(new THREE.BoxGeometry(0.115, 0.025, 0.115).translate(lx, ly - 0.085, lz), dark),
   ], false);
-  const figures = new THREE.InstancedMesh(figure, std({ vertexColors: true, roughness: 0.95 }), VISITOR_MAX);
-  const lamps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.15, 0.09).translate(lx, ly, lz), new THREE.MeshBasicMaterial({ fog: false }), VISITOR_MAX);
-  const shade = new THREE.InstancedMesh(new THREE.CircleGeometry(0.6, 18).rotateX(-PI / 2).translate(0, 0.04, 0), new THREE.MeshBasicMaterial({ color: 0x0c120e, transparent: true, opacity: 0.22, depthWrite: false }), VISITOR_MAX);
+  // A figure is painted as a stone is: one uneven wash of its coat's colour, paler where it faces up, gone into the fog with distance.
+  const figureVert = (tinted) => /* glsl */`
+    varying vec3 vP, vN, vC;
+    void main() {
+      vec4 w = modelMatrix * instanceMatrix * vec4(position, 1.0); vP = w.xyz; vN = normalize(mat3(modelMatrix * instanceMatrix) * normal);
+      vC = instanceColor${tinted ? ' * color' : ''}; gl_Position = projectionMatrix * viewMatrix * w;
+    }`;
+  const figures = new THREE.InstancedMesh(figure, new THREE.ShaderMaterial({ uniforms: U, vertexColors: true, vertexShader: figureVert(true), fragmentShader: /* glsl */`
+    precision highp float; varying vec3 vP, vN, vC; ${COMMON}
+    void main() {
+      vec3 col = vC * (0.8 + 0.45 * fbm(vP.xy * 3.0 + vP.z * 2.0)); col = mix(col, col * 1.7 + 0.06, smoothstep(0.3, 0.95, normalize(vN).y) * 0.5);
+      float w = washed(vP); gl_FragColor = vec4(mix(col, paper(normalize(vP - uEye)), w), w);
+    }` }), VISITOR_MAX);
+  const lamps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.15, 0.09).translate(lx, ly, lz), new THREE.ShaderMaterial({ uniforms: U, vertexShader: figureVert(false), fragmentShader: /* glsl */`
+    precision highp float; varying vec3 vP, vN, vC; ${COMMON}
+    void main() { float w = washed(vP) * 0.4; gl_FragColor = vec4(mix(vC, paper(normalize(vP - uEye)), w), 0.0); }` }), VISITOR_MAX);
   const glowGeo = new THREE.BufferGeometry();
   glowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(VISITOR_MAX * 3), 3)); glowGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(VISITOR_MAX * 3), 3));
-  const glowMat = new THREE.ShaderMaterial({ uniforms: { uScale: { value: 1 }, uFogD: fogNow }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
+  // The bloom. On pale paper a light cannot be brighter than the paper, so it is a warm stain in it, strongest at the lantern.
+  const glowMat = new THREE.ShaderMaterial({ uniforms: { ...U, uScale: { value: 1 } }, transparent: true, depthWrite: false, vertexColors: true,
     vertexShader: /* glsl */`
-      uniform float uScale; uniform float uFogD; varying vec3 vC; varying float vA;
+      uniform float uScale, uDens, uStir, uTime; uniform sampler2D uNoise; varying vec3 vC; varying float vA;
       void main() {
         vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;
-        gl_PointSize = min(uScale * 1.5 / max(0.5, -mv.z), 220.0);            // a metre and a half of glow round the lantern
-        vC = color; vA = exp(-uFogD * uFogD * mv.z * mv.z * 0.3);            // fog dims it less than it dims the figure
+        gl_PointSize = min(uScale * 1.7 / max(0.5, -mv.z), 240.0);            // a metre and three quarters of light round the lantern
+        float gutter = 1.0 - 0.6 * uStir * texture2D(uNoise, vec2(uTime * 0.031 + position.x * 0.37, position.z * 0.41 + uTime * 0.017)).r;       // each in its own time
+        vC = color; vA = exp(mv.z * uDens * 0.3) * gutter;                    // the fog takes it far more slowly than it takes the figure
       }`,
     fragmentShader: /* glsl */`
       varying vec3 vC; varying float vA;
-      void main() { float d = length(gl_PointCoord - 0.5) * 2.0, g = max(0.0, 1.0 - d); gl_FragColor = vec4((vC * 0.7 + 0.12) * g * g * (0.55 + 0.9 * g * g) * vA, 1.0); }` });
+      void main() { float d = length(gl_PointCoord - 0.5) * 2.0, g = max(0.0, 1.0 - d); gl_FragColor = vec4(mix(vec3(1.0, 0.80, 0.42), vC, 0.45), g * g * (0.35 + 0.6 * g * g) * vA); }` });
   const glows = new THREE.Points(glowGeo, glowMat); glows.renderOrder = 4;
   const M4 = new THREE.Matrix4(), R = new THREE.Quaternion(), S = new THREE.Vector3(), at = new THREE.Vector3(), C = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0);
-  for (const mesh of [figures, lamps, shade]) { mesh.setColorAt(0, C.setRGB(1, 1, 1)); mesh.count = 0; }
-  for (const mesh of [figures, lamps, shade, glows]) { mesh.frustumCulled = false; mesh.layers.set(1); scene.add(mesh); }
+  for (const mesh of [figures, lamps]) { mesh.setColorAt(0, C.setRGB(1, 1, 1)); mesh.count = 0; }
+  for (const mesh of [figures, lamps, glows]) { mesh.frustumCulled = false; scene.add(mesh); }
   glowGeo.setDrawRange(0, 0);
   drawVisitors = (list) => {
     const n = Math.min(list.length, VISITOR_MAX), gp = glowGeo.attributes.position, gc = glowGeo.attributes.color;
@@ -58,19 +74,18 @@ function buildVisitors() {
       const v = list[i], turn_ = v.yaw + PI, cs = Math.cos(turn_), sn = Math.sin(turn_), sy = v.s * v.tall;       // a figure faces +z; a visitor's heading is the way their camera looks, which is -z
       M4.compose(at.set(v.x, v.y + v.bob, v.z), R.setFromAxisAngle(UP, turn_), S.set(v.s, sy, v.s));
       figures.setMatrixAt(i, M4); lamps.setMatrixAt(i, M4);
-      shade.setMatrixAt(i, M4.compose(at.set(v.x, v.y, v.z), R, S.set(v.s, 1, v.s)));
-      figures.setColorAt(i, C.setRGB(v.coat[0], v.coat[1], v.coat[2])); lamps.setColorAt(i, C.set(v.colour).lerp(C2, 0.35));
-      gp.setXYZ(i, v.x + (lx * cs + lz * sn) * v.s, v.y + v.bob + ly * sy, v.z + (-lx * sn + lz * cs) * v.s); C.set(v.colour); gc.setXYZ(i, C.r, C.g, C.b);
+      figures.setColorAt(i, C.setRGB(v.coat[0], v.coat[1], v.coat[2])); lamps.setColorAt(i, C.set(wwwadCleanColour(v.colour)).lerp(C2, 0.35));
+      gp.setXYZ(i, v.x + (lx * cs + lz * sn) * v.s, v.y + v.bob + ly * sy, v.z + (-lx * sn + lz * cs) * v.s); C.set(wwwadCleanColour(v.colour)); gc.setXYZ(i, C.r, C.g, C.b);
     }
-    figures.count = lamps.count = shade.count = n; glowGeo.setDrawRange(0, n);
+    figures.count = lamps.count = n; glowGeo.setDrawRange(0, n);
     if (n) {
-      for (const mesh of [figures, lamps, shade]) { mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; }
+      for (const mesh of [figures, lamps]) { mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; }
       gp.needsUpdate = true; gc.needsUpdate = true;
       glowMat.uniforms.uScale.value = renderer.domElement.height / (2 * Math.tan(camera.fov * PI / 360));
     }
     return n;
   };
-  const C2 = new THREE.Color(1, 1, 1);
+  const C2 = new THREE.Color(1, 0.86, 0.6);
 }
 
 // --- everything else ---------------------------------------------------------------

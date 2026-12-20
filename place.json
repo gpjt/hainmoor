@@ -3,14 +3,15 @@
   "bounds": {"min": [-100, -10, -100], "max": [100, 40, 100]},
   "max_speed": 5.6,
   "arrivals": [
-    {"name": "The moor", "p": [0, 3.59, 40], "yaw": 0},
-    {"name": "Henge", "p": [0, 5.31, 9], "yaw": 0},
-    {"name": "Barrow", "p": [38.5, 3.1, -17.2], "yaw": 272},
-    {"name": "Ring stones", "p": [-44, 2.44, 49], "yaw": 118},
-    {"name": "Interstice gate", "p": [0, 5.38, -3.7], "yaw": 180},
-    {"name": "Barrow chamber", "p": [56.2, 3.01, -18], "yaw": 90},
-    {"name": "Nerathis gate", "p": [-3.9, 5.37, -2.8], "yaw": 234},
-    {"name": "Amagasa gate", "p": [56.2, 3.01, -18], "yaw": 90}
+    {"name": "The moor", "p": [1, -0.15, 39], "yaw": 0},
+    {"name": "The ring", "p": [0.4, 0.8, 11.5], "yaw": 0},
+    {"name": "The barrow", "p": [16.1, 0.46, -4.6], "yaw": 268},
+    {"name": "Interstice gate", "p": [-2.6, -0.1, 28.4], "yaw": 331},
+    {"name": "Barrow chamber", "p": [30.9, 0.46, -5], "yaw": 90},
+    {"name": "Amagasa gate", "p": [30.9, 0.46, -5], "yaw": 90},
+    {"name": "Nerathis gate", "p": [30.9, 0.46, -5], "yaw": 90},
+    {"name": "Palazzo gate", "p": [30.9, 0.46, -5], "yaw": 90},
+    {"name": "Tallowwick gate", "p": [30.9, 0.46, -5], "yaw": 90}
   ],
   "static": [
     {"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"}

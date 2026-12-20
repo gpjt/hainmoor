@@ -1,135 +1,104 @@
-
 // ===========================================================================
-// The stones: the henge on the crown of the rise, the barrow to the east of it,
-// the ring of small stones round everything, and a few that lie where they fell.
+// The stones (docs/remake-plan.svg). A ring of low rounded stones with a flat
+// one in the middle: the holy place, as later people left it. Outside it,
+// far taller, what the builders made: dark slabs, some broken, some gone.
+// Two more of those make a gate on the way in. To the east a barrow. A thorn,
+// and when the fog parts, the forest that was.
+// A direction here is an angle from north, going round by east: a stone at
+// angle a and distance r stands at x = sin(a) r, z = -cos(a) r.
 // ===========================================================================
 
-// Set a stone made by megalith() in the ground at (x, z), turned by yaw, sunk a little. Returns the height of its foot.
-function plant(mat, g, x, z, yaw, sink = 0.4, y = null) {
-  if (yaw) g.rotateY(yaw);
-  const foot = (y === null ? terrainHeight(x, z) : y) - sink;
-  g.translate(x, foot, z); faceUV(g);
-  if (mat === 'cave') caveLit(g);
-  addGeo(mat, g); return foot;
-}
-// The dull patch at a stone's foot, where the grass is in its lee: a soft dark blot laid on the ground. rx, rz: half its size along and across the stone.
-function shadeAt(x, z, rx, rz, yaw = 0) {
-  const g = new THREE.PlaneGeometry(rx * 2, rz * 2, 4, 4).rotateX(-PI / 2).rotateY(yaw).translate(x, 0, z), p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setY(i, terrainHeight(p.getX(i), p.getZ(i)) + 0.04);
-  addGeo('shade', g, { d: true });
-}
-// A stone standing upright: w wide (along the way yaw turns the x axis), d thick, its top at height `top` above the ground it stands on.
-function upright(x, z, yaw, w, d, top, seed, o = {}) {
-  const ground = terrainHeight(x, z), g = megalith(w, top + 0.5, d, seed, o);
-  plant(o.mat || 'stone', g, x, z, yaw, 0.5);
-  const reach = Math.max(0, w / 2 - d / 2), n = Math.max(1, Math.ceil(reach / (d * 0.45)));
-  for (let k = -n; k <= n; k++) { const t = (k / n) * reach; collideCircle(x + Math.cos(yaw) * t, z - Math.sin(yaw) * t, d * 0.5, ground - 1, ground + top); }
-  shadeAt(x, z, w * 0.5 + 0.9, d * 0.5 + 0.9, yaw);
-}
-// A stone lying in the grass: len long (along yaw), w wide, t thick. It can be walked round, not over.
-function fallen(x, z, yaw, len, w, t, seed, mat = 'mossy') {
-  const ground = terrainHeight(x, z);
-  plant(mat, megalith(len, t + 0.3, w, seed, { taper: 0.1, rough: 0.12 }), x, z, yaw, 0.3);
-  const reach = Math.max(0, len / 2 - w / 2), n = Math.max(1, Math.ceil(reach / (w * 0.45)));
-  for (let k = -n; k <= n; k++) { const s = (k / n) * reach; collideCircle(x + Math.cos(yaw) * s, z - Math.sin(yaw) * s, w * 0.5, ground - 1, ground + t); }
-  shadeAt(x, z, len * 0.5 + 0.6, w * 0.5 + 0.6, yaw);
-}
-// A stone laid across the tops of others.
-function lintel(x, z, yaw, len, y, seed, w = 1.1, t = 0.85) {
-  plant('stone', megalith(len, t, w, seed, { taper: 0.05, rough: 0.07 }), x, z, yaw, 0, y);
-}
+const MIDDLE = { x: 0.1, z: 0.3, yaw: 0.5, w: 2.3, d: 1.25, top: 0.42 };       // the flat stone in the middle: it can be stepped onto
+const DARK = [0.06, 0.07, 0.10];                                                // the pigment of the tall stones
+const TALL_STONES = [];                                                         // where the tall ones stand, for whatever is set between two of them
 
-const HENGE = { r: 15.5, n: 20, top: 4.3, inner: 7.2, gate: { w: 1.6, top: 6.3 }, sea: { deg: -54, w: 1.0, top: 5.3 } };     // gate: the great trilithon at the north of the horseshoe, whose arch is the way to the Interstice; sea: the lesser one at the north-west, the way to Nerathis
-const HY = terrainHeight(0, 0);
-
-function buildHenge() {
-  const { r, n, top, inner } = HENGE, crown = terrainHeight(r, 0) + top;                     // lintels lie level, whatever the ground does
-  // the outer circle: 20 places; three stones are gone, two have fallen, the rest stand, and some still carry their lintels
-  const gone = [3, 9, 14], down = [8, 15], spans = [[19, 0], [0, 1], [1, 2], [5, 6], [6, 7], [11, 12], [17, 18], [18, 19]];
-  const at = (i, rad = r) => { const a = ((i + 0.5) / n) * TAU; return [Math.sin(a) * rad, -Math.cos(a) * rad, -a]; };       // half a step round, so that the line from the way in to the gate passes between stones
-  for (let i = 0; i < n; i++) {
-    const [x, z, yaw] = at(i);
-    if (gone.includes(i)) continue;
-    if (down.includes(i)) { const [fx, fz] = at(i, r + 2.6); fallen(fx, fz, yaw + PI / 2 + (i % 2 ? 0.2 : -0.25), 4.4, 1.9, 0.75, 40 + i, 'stone'); continue; }
-    const lone = !spans.some((s) => s.includes(i));
-    upright(x, z, yaw, 2.0 + ((i * 7) % 5) * 0.09, 0.95 + ((i * 3) % 4) * 0.06, crown - terrainHeight(x, z) - (lone ? ((i * 5) % 3) * 0.22 : 0), 10 + i, { lean: lone ? (((i * 3) % 5) - 2) * 0.012 : 0 });
+function buildRing() {
+  const r = mulberry32(4242);
+  for (let i = 0; i < 9; i++) {                             // nine, with a gap at the south where the way in comes
+    const a = PI + (i + 1) / 10 * TAU + (r() - 0.5) * 0.12, rad = LOW + (r() - 0.5) * 1.0, x = Math.sin(a) * rad, z = -Math.cos(a) * rad, big = r();
+    const w = 1.0 + big * 0.7, h = 0.75 + big * 0.75, d = 0.7 + r() * 0.4, y = terrainHeight(x, z) - 0.05;
+    stand(boulder(w, h, d, 500 + i), { x, y, z, yaw: r() * TAU, roll: (r() - 0.5) * 0.2, pig: [0.30 + r() * 0.06, 0.29 + r() * 0.05, 0.27 + r() * 0.04], mist: 0.03, moss: 0.9, vein: 0.7 });
+    collideCircle(x, z, Math.max(w, d) * 0.4, y - 1, y + h);
   }
-  for (const [i, j] of spans) { const a = (((i + (j === 0 ? n : j)) / 2 + 0.5) / n) * TAU; lintel(Math.sin(a) * r, -Math.cos(a) * r, -a, 4.95, crown - 0.08, 70 + i); }
+  // The one in the middle, which everybody takes for an altar. Low enough to step onto.
+  const y = terrainHeight(MIDDLE.x, MIDDLE.z) - 0.05, c = Math.cos(MIDDLE.yaw), s = Math.sin(MIDDLE.yaw);
+  stand(boulder(MIDDLE.w, 0.55, MIDDLE.d, 599), { x: MIDDLE.x, y, z: MIDDLE.z, yaw: MIDDLE.yaw, pig: [0.33, 0.32, 0.29], mist: 0.03, moss: 0.9, vein: 1 });
+  floors.push({ x0: MIDDLE.x - 1.2, x1: MIDDLE.x + 1.2, z0: MIDDLE.z - 1.2, z1: MIDDLE.z + 1.2, y: y + MIDDLE.top,
+    in: (x, z) => { const dx = x - MIDDLE.x, dz = z - MIDDLE.z, u = (dx * c - dz * s) / (MIDDLE.w * 0.43), v = (dx * s + dz * c) / (MIDDLE.d * 0.4); return u * u + v * v < 1; } });
+}
 
-  // the horseshoe inside it: five trilithons, open to the south, the greatest at the north
-  const tri = (deg, gap, high, seed, ruined) => {
-    const a = deg * PI / 180, cx = Math.sin(a) * inner, cz = -Math.cos(a) * inner, yaw = -a, ux = Math.cos(yaw), uz = -Math.sin(yaw), off = gap / 2 + 1.0;
-    const y = terrainHeight(cx, cz) + high;
-    upright(cx - ux * off, cz - uz * off, yaw, 2.0, 1.15, y - terrainHeight(cx - ux * off, cz - uz * off), seed);
-    if (ruined) {                                           // one upright down, and the lintel in the grass beside it
-      fallen(cx + ux * (off + 0.6) + Math.sin(a) * 3.4, cz + uz * (off + 0.6) - Math.cos(a) * 3.4, yaw + PI / 2 + 0.15, 5.6, 2.0, 0.85, seed + 1, 'stone');
-      fallen(cx + ux * 0.6 - Math.sin(a) * 2.6, cz + uz * 0.6 + Math.cos(a) * 2.6, yaw + 0.5, 4.6, 1.2, 0.7, seed + 2, 'stone');
-      return;
+// A tall stone at (x, z), its broad face turned by yaw, leaning toward (lx, lz).
+function tallStone(x, z, yaw, w, h, seed, lean, o = {}) {
+  const y = terrainHeight(x, z) - 0.4;
+  stand(slabStone(w, h, seed, o), { x, y, z, yaw, lean, roll: o.roll || 0, pig: DARK, mist: 3.2, layer: 0.06, keep: [1, 0.6] });
+  for (const t of [-0.32, 0, 0.32]) collideCircle(x + Math.cos(yaw) * w * t, z - Math.sin(yaw) * w * t, Math.max(0.5, w * 0.19), y - 1, y + h);
+}
+function buildTall() {
+  const r = mulberry32(1512), kinds = 'ssgbsgsbsgbg';       // twelve places: standing, broken, gone. The path to the barrow goes out where the third stood
+  for (let i = 0; i < 12; i++) {
+    const a = (i + 0.5) / 12 * TAU, rad = TALL + ((i * 5) % 4 - 1.5) * 0.8, x = Math.sin(a) * rad, z = -Math.cos(a) * rad, kind = kinds[i], turn = (r() - 0.5) * 0.5, tip = 0.02 + r() * 0.12, roll = (r() - 0.5) * 0.16;
+    const h = kind === 'b' ? 5 + r() * 3 : 10 + r() * 8, w = 3.6 + r() * 2.4, slant = (r() - 0.5) * (kind === 'b' ? 1.3 : 0.6);
+    TALL_STONES.push({ a, x, z, kind });
+    if (kind === 'g') {                                     // taken away: of two of them a stump is left in the grass
+      if (i === 2 || i === 9) { const y = terrainHeight(x, z) - 0.1; stand(boulder(2.6, 0.8 + r() * 0.4, 1.3, 700 + i), { x, y, z, yaw: -a, pig: [0.16, 0.17, 0.19], mist: 0.05, moss: 0.8 }); collideCircle(x, z, 0.9, y - 1, y + 1); }
+      continue;
     }
-    upright(cx + ux * off, cz + uz * off, yaw, 2.0, 1.15, y - terrainHeight(cx + ux * off, cz + uz * off), seed + 1);
-    lintel(cx, cz, yaw, gap + 4.3, y - 0.08, seed + 2, 1.3, 0.95);
-  };
-  tri(0, HENGE.gate.w, HENGE.gate.top, 100);
-  tri(54, 1.0, 5.3, 110); tri(HENGE.sea.deg, HENGE.sea.w, HENGE.sea.top, 120); tri(110, 0.9, 5.0, 130); tri(-110, 0.9, 5.0, 140, true);
-
-  fallen(-2.9, 0.6, 1.25, 3.4, 1.3, 0.42, 150, 'stone');                       // the flat stone near the middle, clear of the line from the way in to the gate
-  upright(3.2, 29.5, 0.5, 1.7, 1.2, 3.5, 160, { lean: 0.09, taper: 0.3 });       // the outlier beside the way in, leaning toward the circle
+    tallStone(x, z, -a + turn, w, h, 600 + i, { x: -Math.sin(a), z: Math.cos(a), by: tip }, { slant, roll });
+  }
+}
+// The gate: two more of the tall stones, beside the way in, leaning together. The way goes past them, not between.
+function buildGate() {
+  const c = Math.cos(GATE.yaw), s = Math.sin(GATE.yaw), off = GATE.half + 0.95;
+  tallStone(GATE.x - c * off, GATE.z + s * off, GATE.yaw, 1.9, 7.4, 650, { x: c, z: -s, by: 0.09 }, { slant: 0.5, thick: 0.5, waist: 0.2 });
+  tallStone(GATE.x + c * off, GATE.z - s * off, GATE.yaw, 2.1, 6.3, 651, { x: -c, z: s, by: 0.13 }, { slant: -0.4, thick: 0.5, waist: 0.25 });
 }
 
 // --- the barrow ---------------------------------------------------------------------
-// Inside the mound nothing is lit by the scene's lights. Each surface is given its light here, once: grey day falling off from
-// the door, and from the far end the colours of the street that the last doorway opens on.
+// Inside the mound each surface is given its light here, once: how much of the grey day reaches it from the mouth, and how
+// much of the dream's light from the far end. The colour of that light is the shader's to say, since the dream changes.
 function caveLight(x, y, z, nx, ny, nz, out) {
-  const depth = Math.max(0, x - BARROW.face), day = 0.42 * Math.exp(-depth / 1.7) * (0.35 + 0.65 * Math.max(0, -nx));
+  const depth = Math.max(0, x - BARROW.face);
+  out[0] = 0.62 * Math.exp(-depth / 1.7) * (0.35 + 0.65 * Math.max(0, -nx));
   const sx = BARROW.end - 0.15 - x, sy = BY + 1.15 - y, sz = BARROW.cz - z, d2 = sx * sx + sy * sy + sz * sz, d = Math.sqrt(d2) || 1e-3;
-  const neon = 0.62 * (0.12 + 0.88 * Math.max(0, (nx * sx + ny * sy + nz * sz) / d)) / (1 + d2 * 0.16);
-  const m = smoothstep(0.35, 0.9, 0.5 + 0.5 * Math.sin((y - BY) * 0.9 + (z - BARROW.cz) * 1.1 + 0.6));       // mostly the pink of one sign, with the cyan of another across one side
-  out[0] = 0.012 + day * 0.6 + neon * lerp(1.0, 0.1, m); out[1] = 0.012 + day * 0.64 + neon * lerp(0.13, 0.75, m); out[2] = 0.016 + day * 0.66 + neon * lerp(0.5, 1.0, m);
+  out[1] = 0.62 * (0.12 + 0.88 * Math.max(0, (nx * sx + ny * sy + nz * sz) / d)) / (1 + d2 * 0.16);
 }
-function caveLit(g, tint) {
-  const p = g.attributes.position, nm = g.attributes.normal, col = new Float32Array(p.count * 3), c = [0, 0, 0];
-  for (let i = 0; i < p.count; i++) {
-    caveLight(p.getX(i), p.getY(i), p.getZ(i), nm.getX(i), nm.getY(i), nm.getZ(i), c);
-    col[i * 3] = c[0] * (tint ? tint[0] : 1); col[i * 3 + 1] = c[1] * (tint ? tint[1] : 1); col[i * 3 + 2] = c[2] * (tint ? tint[2] : 1);
-  }
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
-}
-
 function buildBarrow() {
   const { face, cz, hall, end } = BARROW, PW = 0.8, CW = 1.9, PH = 1.98, CH = 2.75;       // half-widths and heights of the passage and of the chamber
-  // the front: a row of stones holding back the cut end of the mound, with the door in the middle under a lintel
-  const row = [[-5.6, 1.5], [-4.15, 1.4], [-2.75, 1.4], [-1.45, 1.3], [1.45, 1.3], [2.8, 1.5], [4.2, 1.3], [5.55, 1.4]];
+  const grey = [0.34, 0.33, 0.30];
+  // the front: a row of stones holding back the cut end of the mound, with the mouth in the middle under a capstone
+  const row = [[-4.2, 1.3], [-2.8, 1.3], [-1.45, 1.3], [1.45, 1.3], [2.8, 1.3], [4.2, 1.3]];
   row.forEach(([dz, w], i) => {
-    const jamb = Math.abs(dz) < 2, top = jamb ? 2.75 : Math.max(1.0, moundHeight(face + 0.4, cz + dz) + 0.55 + (i % 3) * 0.14);
-    upright(face - 0.42, cz + dz, PI / 2, w, 0.8, top, 200 + i, { taper: jamb ? 0.08 : 0.2 });
-    slab('dark', face - 0.1, face + 0.3, BY - 0.2, BY + Math.min(top - 0.25, moundHeight(face + 0.3, cz + dz) + 0.1), Math.max(cz + dz - w / 2 - 0.1, dz > 0 ? cz + PW + 0.06 : -1e9), Math.min(cz + dz + w / 2 + 0.1, dz < 0 ? cz - PW - 0.06 : 1e9));       // the earth behind it
+    const jamb = Math.abs(dz) < 2, top = jamb ? 2.75 : Math.max(1.0, moundHeight(face + 0.4, cz + dz) + 0.55 + (i % 3) * 0.14), y = BY - 0.3;
+    stand(megalith(w, top + 0.3, 0.8, 200 + i, { taper: jamb ? 0.08 : 0.2 }), { x: face - 0.42, y, z: cz + dz, yaw: PI / 2, pig: grey, foot: BY, mist: 0.05, moss: 0.8, keep: [0.9, 0.7] });
+    dark(face - 0.1, face + 0.3, BY - 0.2, BY + Math.min(top - 0.25, moundHeight(face + 0.3, cz + dz) + 0.1), Math.max(cz + dz - w / 2 - 0.1, dz > 0 ? cz + PW + 0.06 : -1e9), Math.min(cz + dz + w / 2 + 0.1, dz < 0 ? cz - PW - 0.06 : 1e9));       // the earth behind it
   });
-  lintel(face - 0.38, cz, PI / 2, 3.5, BY + PH + 0.02, 210, 1.0, 0.75);
-  slab('dark', face - 0.05, face + 0.3, BY + PH + 0.1, BY + moundHeight(face + 0.3, cz) + 0.05, cz - 0.9, cz + 0.9);
-  collideBox(face - 0.9, face + 0.3, cz - 6.4, cz - PW, BY - 1, BY + 3.2); collideBox(face - 0.9, face + 0.3, cz + PW, cz + 6.4, BY - 1, BY + 3.2);
+  stand(megalith(3.5, 0.75, 1.2, 210, { taper: 0.04 }), { x: face - 0.38, y: BY + PH + 0.02, z: cz, yaw: PI / 2, pig: [0.40, 0.39, 0.35], foot: BY - 9, mist: 0.1, moss: 0.25, keep: [0.9, 0.7] });
+  dark(face - 0.05, face + 0.3, BY + PH + 0.1, BY + moundHeight(face + 0.3, cz) + 0.05, cz - 0.9, cz + 0.9);
+  collideBox(face - 0.9, face + 0.3, cz - 4.9, cz - PW, BY - 1, BY + 3.2); collideBox(face - 0.9, face + 0.3, cz + PW, cz + 4.9, BY - 1, BY + 3.2);
 
   // the passage and the chamber: upright slabs for walls, slabs laid across for a roof, trodden earth underfoot, and blackness in the gaps
-  const wallStone = (x, z, yaw, w, h, seed) => plant('cave', megalith(w, h + 0.4, 0.5, seed, { taper: 0.07, rough: 0.12 }), x, z, yaw, 0.4, BY);
+  const set = (g, x, y, z, yaw) => { g.rotateY(yaw); g.translate(x, y, z); cave(g); };
+  const wallStone = (x, z, yaw, w, h, seed) => set(megalith(w, h + 0.4, 0.5, seed, { taper: 0.07, rough: 0.12 }), x, BY - 0.4, z, yaw);
   for (let i = 0, x = face + 0.55; x < hall - 0.3; i++, x += 1.04) for (const s of [-1, 1]) wallStone(x, cz + s * (PW + 0.24), 0, 1.0 + ((i + (s > 0 ? 1 : 0)) % 3) * 0.05, PH + 0.1, 300 + i * 2 + s);
   for (let i = 0, x = hall + 0.62; x < end; i++, x += 1.06) for (const s of [-1, 1]) wallStone(x, cz + s * (CW + 0.24), 0, 1.04, CH + 0.1, 340 + i * 2 + s);
   for (const s of [-1, 1]) {
     wallStone(hall - 0.1, cz + s * (PW + (CW - PW) / 2 + 0.12), PI / 2, CW - PW + 0.3, CH + 0.1, 360 + s);                 // the shoulders where the passage opens out
     wallStone(end + 0.24, cz + s * (0.75 + (CW - 0.75) / 2 + 0.1), PI / 2, CW - 0.75 + 0.35, CH + 0.1, 364 + s);       // the end wall, either side of the last doorway
   }
-  plant('cave', megalith(2.4, 0.7, 0.5, 368, { taper: 0.04 }), end + 0.24, cz, PI / 2, 0, BY + 2.12);                  // and the stone over it
-  for (let i = 0, x = face + 0.75; x < hall; i++, x += 1.15) plant('cave', megalith(1.25, 0.5, 2.7, 370 + i, { taper: 0.04, rough: 0.06 }), x, cz, 0, 0, BY + PH + (i % 2) * 0.04);
-  for (let i = 0, x = hall + 0.72; x < end + 0.3; i++, x += 1.42) plant('cave', megalith(1.55, 0.55, 4.9, 380 + i, { taper: 0.04, rough: 0.05 }), x, cz, 0, 0, BY + CH + (i % 2) * 0.05);
-  const earth = (x0, x1, hw) => { const g = new THREE.PlaneGeometry(x1 - x0, hw * 2, Math.ceil((x1 - x0) * 2), Math.ceil(hw * 4)).rotateX(-PI / 2).translate((x0 + x1) / 2, BY + 0.03, cz); worldUV(g); addGeo('cave', caveLit(g, [0.8, 0.66, 0.52])); };
+  set(megalith(2.4, 0.7, 0.5, 368, { taper: 0.04 }), end + 0.24, BY + 2.12, cz, PI / 2);                               // and the stone over it
+  for (let i = 0, x = face + 0.75; x < hall; i++, x += 1.15) set(megalith(1.25, 0.5, 2.7, 370 + i, { taper: 0.04, rough: 0.06 }), x, BY + PH + (i % 2) * 0.04, cz, 0);
+  for (let i = 0, x = hall + 0.72; x < end + 0.3; i++, x += 1.42) set(megalith(1.55, 0.55, 4.9, 380 + i, { taper: 0.04, rough: 0.05 }), x, BY + CH + (i % 2) * 0.05, cz, 0);
+  const earth = (x0, x1, hw) => { const g = new THREE.PlaneGeometry(x1 - x0, hw * 2, Math.ceil((x1 - x0) * 2), Math.ceil(hw * 4)).rotateX(-PI / 2).translate((x0 + x1) / 2, BY + 0.03, cz); cave(g, true); };
   earth(face - 0.05, hall, PW + 0.5); earth(hall, end + 0.3, CW + 0.5);
   for (const s of [-1, 1]) {                                                              // what shows between the stones
-    slab('dark', face + 0.3, hall, BY - 0.1, BY + PH + 0.5, cz + s * (PW + 0.45) - 0.05, cz + s * (PW + 0.45) + 0.05);
-    slab('dark', hall - 0.4, end + 0.6, BY - 0.1, BY + CH + 0.6, cz + s * (CW + 0.45) - 0.05, cz + s * (CW + 0.45) + 0.05);
+    dark(face + 0.3, hall, BY - 0.1, BY + PH + 0.5, cz + s * (PW + 0.45) - 0.05, cz + s * (PW + 0.45) + 0.05);
+    dark(hall - 0.4, end + 0.6, BY - 0.1, BY + CH + 0.6, cz + s * (CW + 0.45) - 0.05, cz + s * (CW + 0.45) + 0.05);
   }
-  slab('dark', hall - 0.45, end + 0.6, BY + CH + 0.5, BY + CH + 0.6, cz - CW - 0.5, cz + CW + 0.5);
-  slab('dark', hall - 0.45, hall - 0.35, BY + PH + 0.3, BY + CH + 0.6, cz - CW - 0.5, cz + CW + 0.5);       // behind the shoulders of the chamber, over the passage's roof
-  for (const s of [-1, 1]) slab('dark', hall - 0.45, hall - 0.35, BY - 0.1, BY + CH + 0.6, Math.min(cz + s * (PW + 0.42), cz + s * (CW + 0.5)), Math.max(cz + s * (PW + 0.42), cz + s * (CW + 0.5)));
-  slab('dark', face + 0.3, hall, BY + PH + 0.45, BY + PH + 0.55, cz - PW - 0.5, cz + PW + 0.5);
-  slab('dark', end + 0.55, end + 0.65, BY - 0.1, BY + CH + 0.6, cz - CW - 0.5, cz + CW + 0.5);
+  dark(hall - 0.45, end + 0.6, BY + CH + 0.5, BY + CH + 0.6, cz - CW - 0.5, cz + CW + 0.5);
+  dark(hall - 0.45, hall - 0.35, BY + PH + 0.3, BY + CH + 0.6, cz - CW - 0.5, cz + CW + 0.5);       // behind the shoulders of the chamber, over the passage's roof
+  for (const s of [-1, 1]) dark(hall - 0.45, hall - 0.35, BY - 0.1, BY + CH + 0.6, Math.min(cz + s * (PW + 0.42), cz + s * (CW + 0.5)), Math.max(cz + s * (PW + 0.42), cz + s * (CW + 0.5)));
+  dark(face + 0.3, hall, BY + PH + 0.45, BY + PH + 0.55, cz - PW - 0.5, cz + PW + 0.5);
+  dark(end + 0.55, end + 0.65, BY - 0.1, BY + CH + 0.6, cz - CW - 0.5, cz + CW + 0.5);
 
   floorRect(face - 0.05, end, cz - CW, cz + CW, BY + 0.03);
   // Colliders stop at head height, so that they do not catch someone walking over the mound above.
@@ -140,14 +109,19 @@ function buildBarrow() {
   collideBox(end, end + 0.6, cz - CW - 0.7, cz + CW + 0.7, BY - 1, BY + 1.9);
 }
 
-// The ring of small stones round the whole place, and a few strays on the moor.
-function buildRing() {
-  const r = mulberry32(72), n = 58;
-  for (let i = 0; i < n; i++) {
-    const a = (i + (r() - 0.5) * 0.5) / n * TAU, rad = RING + (r() - 0.5) * 3, x = Math.sin(a) * rad, z = Math.cos(a) * rad, w = 0.6 + r() * 0.45, h = 0.8 + r() * 0.8, d = 0.4 + r() * 0.25;
-    plant('mossy', megalith(w, h + 0.3, d, 400 + i, { taper: 0.25, rough: 0.13, lean: (r() - 0.5) * 0.22 }), x, z, -a + (r() - 0.5) * 0.7, 0.3);
-    collideCircle(x, z, Math.max(w, d) * 0.45, terrainHeight(x, z) - 1, terrainHeight(x, z) + h); shadeAt(x, z, w * 0.5 + 0.5, d * 0.5 + 0.5);
+// One thorn by the ring, bent by the wind, that nobody has dared to cut: a black tangle.
+function buildThorn() {
+  const x = -10.5, z = 3.5, y = terrainHeight(x, z) - 0.1;
+  stand(tree(4.6, 7, 77, { wind: new THREE.Vector3(0.5, -0.12, 0.12), spread: 1.5, trunk: 0.22, rad: 0.15 }), { x, y, z, pig: [0.06, 0.06, 0.07], mist: 0.25 });
+  collideCircle(x, z, 0.3, y - 1, y + 3);
+}
+// And when the fog parts, the forest that was: three ranks of it, each a paler wash than the one in front, thickest to the
+// north where the haze is. It is not there to be walked into: a visitor goes through where its trees are as through air.
+function buildForest() {
+  const r = mulberry32(2706), ranks = [[27, 0.52, [0.13, 0.16, 0.15], 17, 6], [41, 0.72, [0.18, 0.24, 0.20], 22, 8], [58, 0.85, [0.20, 0.29, 0.23], 28, 10]];
+  for (const [far, layer, pig, north, rest] of ranks) for (let i = 0; i < north + rest; i++) {
+    const a = i < north ? -1.7 + (i + r()) / north * 3.0 : 1.3 + (i - north + r()) / rest * (TAU - 3.0), rad = far + (r() - 0.5) * 9, x = Math.sin(a) * rad, z = -Math.cos(a) * rad, h = 15 + r() * 11, seed = 3000 + far * 40 + i;
+    if (moundHeight(x, z) > 0 || (Math.abs(x) < 6 && z > 18)) { r(); continue; }               // none on the mound, and none in the way in
+    stand(tree(h, 5, seed, { spread: 0.7, trunk: 0.46, rad: h * 0.016 }), { x, y: terrainHeight(x, z) - 0.4, z, yaw: r() * TAU, pig, mist: 5 + far * 0.08, layer, forest: true });
   }
-  fallen(-31, 21, 0.7, 3.6, 1.5, 0.6, 450); fallen(22, -41, 2.1, 3.0, 1.4, 0.55, 451); fallen(-47, -22, 1.3, 4.1, 1.6, 0.6, 452); fallen(30, 44, 0.2, 2.6, 1.3, 0.5, 453);
-  upright(-39, -44, 0.9, 1.4, 0.9, 2.3, 454, { lean: -0.12, taper: 0.3, mat: 'mossy' });
 }

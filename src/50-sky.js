@@ -1,19 +1,12 @@
-
 // ===========================================================================
-// Sky and light. There is no sky to speak of: fog in every direction, a little
-// paler overhead and where the sun must be. The light is the fog's own, soft
-// from all sides, with a faint lean from the south-east so that a stone has a
-// bright side and a dull one.
+// The sky and the fog. There is no sky: paper in every direction. And the fog
+// is the heart of the place (docs/BRIEF.md): shut, a visitor sees a few stones
+// and no more; when the sleeper stirs it parts for whoever is in the ring and
+// still, and they see where they are.
 // ===========================================================================
-
-const FOG_SEEN = new THREE.Color().copy(FOG).convertLinearToSRGB();     // the fog's colour as it reaches the screen, for shaders that mix it in themselves
-const fogNow = { value: FOG_DENSITY };                                    // the fog's density this frame, shared with those shaders
-let skyMat;
 
 function buildSky() {
-  skyMat = new THREE.ShaderMaterial({
-    uniforms: { uFog: { value: FOG_SEEN }, uSun: { value: SUN }, uClose: { value: 0 } },
-    side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
+  const mat = new THREE.ShaderMaterial({ uniforms: U, side: THREE.BackSide, depthWrite: false, depthTest: false,
     vertexShader: /* glsl */`
       varying vec3 vDir;
       void main() {
@@ -22,26 +15,36 @@ function buildSky() {
         gl_Position = projectionMatrix * vec4(mv.xyz, 1.0);
         gl_Position.z = gl_Position.w;                     // and always at the far plane
       }`,
-    fragmentShader: /* glsl */`
-      uniform vec3 uFog; uniform vec3 uSun; uniform float uClose; varying vec3 vDir;
-      void main() {
-        vec3 d = normalize(vDir);
-        vec3 col = mix(uFog, vec3(0.80, 0.83, 0.84), smoothstep(0.04, 0.85, d.y) * 0.75);       // thinner overhead
-        col += vec3(0.11, 0.10, 0.07) * pow(max(dot(d, uSun), 0.0), 5.0);                           // a brightness, not a sun
-        gl_FragColor = vec4(mix(col, uFog, uClose), 1.0);                                           // already as the screen wants it: the fog's own colour at the horizon, exactly
-      }`,
-  });
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), skyMat); dome.frustumCulled = false; dome.renderOrder = -1000; scene.add(dome);
-
-  scene.add(new THREE.HemisphereLight(0xe2e8ea, 0x59604c, 2.1));
-  const sun = new THREE.DirectionalLight(0xfff1dd, 0.75); sun.position.copy(SUN).multiplyScalar(100); scene.add(sun);
+    fragmentShader: /* glsl */`precision highp float; varying vec3 vDir; ${COMMON} void main() { gl_FragColor = vec4(paper(normalize(vDir)), 1.0); }` });
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), mat); dome.frustumCulled = false; dome.renderOrder = -1000; scene.add(dome);
 }
 
-// Called every frame once the camera is placed. The fog breathes a little; and past the ring of small stones it closes in, until
-// at the edge of the place there is nothing to see but the grass underfoot. That, not a wall, is what turns a visitor back.
-function fogFrame() {
-  const r = Math.hypot(camera.position.x, camera.position.z), close = smoothstep(RING - 1, EDGE, r);
-  const breath = REDUCED ? 1 : 1 + 0.09 * Math.sin(clock * 0.23) + 0.05 * Math.sin(clock * 0.091 + 2);
-  scene.fog.density = fogNow.value = FOG_DENSITY * breath + close * close * 0.17;
-  skyMat.uniforms.uClose.value = close;
+// --- the stirring: the clock's, and so everybody's ---------------------------------------
+// Time is cut into turns of three minutes. In each, from a seed made of the turn's number, the sleeper stirs once, for
+// between 60 and 90 seconds. How much it stirs at clock time t, from 0 to 1: it comes on over six seconds and goes over eight.
+const TURN = 180;
+function stirring(t) {
+  const k = Math.floor(t / TURN), r = mulberry32(k * 7919 + 17), long = 60 + r() * 30, from = 8 + r() * (TURN - long - 16), at = t - k * TURN - from;
+  return at <= 0 || at >= long ? 0 : Math.min(1, at / 6, (long - at) / 8);
+}
+
+// --- the parting: a visitor's own ----------------------------------------------------------
+// While the sleeper stirs, the fog parts for a visitor who is inside the low ring and has not moved for ten seconds. It
+// takes about fifteen seconds to open. Once open it stays while they are in the ring, and shuts when the stirring ends, or
+// when they walk out: over eighteen seconds then, which is time enough to reach the door that was seen from the stone, at
+// a walk and not dawdling (75-portals.js). fog.held: a test, or a picture, holds it at a value.
+const fog = { part: 0, stir: 0, still: 0, held: null, x: 0, z: 0, eased: 0 };
+function fogFrame(dt) {
+  fog.stir = fog.held !== null ? fog.held : stirring(wallClock());
+  if (Math.hypot(P.x - fog.x, P.z - fog.z) > 0.25) { fog.x = P.x; fog.z = P.z; fog.still = 0; } else fog.still += dt;
+  const inside = walker.mode === 'walk' && Math.hypot(P.x, P.z) < LOW + 0.8 && P.gy > BY - 5, want = fog.stir > 0 && inside && (fog.part > 0.02 || fog.still > 10) ? 1 : 0;
+  if (fog.held !== null) fog.part = fog.held;
+  else fog.part = clamp(fog.part + (want ? dt / 15 : -dt / (fog.stir > 0 && !inside ? 18 : 8)), 0, 1);
+  const p = fog.eased = fog.part * fog.part * (3 - 2 * fog.part);
+  const r = Math.hypot(camera.position.x, camera.position.z), close = smoothstep(THICK, EDGE, r);                // past the tall stones the fog closes in: that, not a wall, is what turns a visitor back
+  const breath = REDUCED ? 1 : 1 + 0.07 * Math.sin(clock * 0.23) + 0.04 * Math.sin(clock * 0.091 + 2);
+  const under = camera.position.x > BARROW.face && camera.position.y < BY + 2.6 && Math.abs(camera.position.z - BARROW.cz) < 3 ? clamp((camera.position.x - BARROW.face + 0.5) / 2.5, 0, 1) : 0;       // under the mound there is no fog
+  U.uPart.value = p; U.uDens.value = (lerp(SHUT, PARTED, p) * breath + close * close * 0.25) * (1 - 0.85 * under);
+  U.uEye.value.copy(camera.position); U.uTime.value = REDUCED ? 0 : clock; U.uStir.value = REDUCED ? 0 : fog.stir;
+  if (forestMesh) forestMesh.visible = p > 0.003;
 }

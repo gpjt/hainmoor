@@ -1,26 +1,34 @@
 // ===========================================================================
 // Walking. The body, the input and the controls round the view are the shared
 // code in wwwad-walk.js, from the wwwad-walk repository; this file tells it about the moor, and
-// runs the frame loop. There is land everywhere; floors lie under the barrow; and there is an edge in the fog.
+// runs the frame loop. There is land everywhere; a floor lies under the barrow and another on the middle stone; and there is
+// an edge in the fog.
 // ===========================================================================
 
 const $ = (id) => document.getElementById(id);
 
 // --- places -------------------------------------------------------------------------
+const CHAMBER = [30.9, BARROW.cz, 90, 0, BY + 1];       // in the chamber with the dream's doorway behind
 const PLACES = [   // name, x, z, heading (0 = north, 90 = west, 180 = south, 270 = east), pitch, and for a spot under a roof the height to find the floor below
-  ['The moor', 0, 40, 0, 3], ['Henge', 0, 9, 0, 9], ['Barrow', 38.5, -17.2, 272, 1], ['Ring stones', -44, 49, 118, 0],
-  ['Interstice gate', 0, -3.7, 180, 2],                     // inside the horseshoe with the great trilithon behind, as if having stepped out of its arch
-  ['Barrow chamber', 56.2, -18, 90, 0, BY + 1],            // in the chamber with the street's doorway behind. Not in the menu: see OFF_MENU
-  ['Nerathis gate', -3.9, -2.8, 234, 2],                   // inside the horseshoe with the lesser trilithon behind
-  ['Amagasa gate', 56.2, -18, 90, 0, BY + 1],              // where the street's portal sends people: the same spot as 'Barrow chamber', under a name of its own
+  ['The moor', 1, 39, 0, 2],                                // where a visitor begins: lost, with a faint path and nothing else in view
+  ['The ring', 0.4, 11.5, 0, 3], ['The barrow', BARROW.face - 5.5, BARROW.cz + 0.4, 268, 1],
+  ['Interstice gate', -2.6, 28.4, 331, 2],                  // three metres in front of the gate, as if having stepped out of it and turned to the path: looking along it toward the ring
+  ['Barrow chamber', ...CHAMBER],                           // kept so that old links to it still lead there
+  ['Amagasa gate', ...CHAMBER], ['Nerathis gate', ...CHAMBER], ['Palazzo gate', ...CHAMBER], ['Tallowwick gate', ...CHAMBER],       // where each dream's site sends people, when that dream is in the barrow
 ];
-// Places by portals are left out of the Places menu, so that portals are found by walking. They are still places: the site at
-// the other end of each portal asks for its one by name, and place.json lists them all.
-const OFF_MENU = ['Interstice gate', 'Nerathis gate', 'Amagasa gate', 'Barrow chamber'];      // the chamber is where the street's portal is; it stays a place so that old links to it still lead there
+// Places by doors are left out of the Places menu, so that doors are found by walking. They are still places: the site at
+// the other end of each asks for its one by name, and place.json lists them all.
+const OFF_MENU = PLACES.slice(3).map((p) => p[0]);
+// The place a name leads to just now. A visitor who asks for the gate of a dream that is not in the barrow at this hour, or for
+// a place that is not here at all, begins lost in the mist (docs/BRIEF.md, "The portals").
+function placeFor(slug) {
+  const i = PLACES.findIndex((p) => wwwadSlug(p[0]) === slug), dream = DREAMS.find((d) => wwwadSlug(d.back) === slug);
+  return i < 0 || (dream && dreamsAt(wallClock()).barrow !== dream) ? 0 : i;
+}
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
-  body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 0, z: 40, yaw: 0 },
+  body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 1, z: 39, yaw: 0 },
   ground: (x, z, y) => groundAt(x, z, y),
   refuse: (x, z) => { const out = x * x + z * z; return out > EDGE * EDGE && out > P.x * P.x + P.z * P.z; },       // far out in the fog there is no going further, only back
   places: PLACES, offMenu: OFF_MENU,
@@ -36,7 +44,20 @@ function groundAt(x, z, y) {                             // highest ground or fl
   return best === -Infinity ? land : best;
 }
 
-// --- sound: wind, made from noise; off until asked for, and shut out inside the barrow --------------------
+// --- lost in the mist -------------------------------------------------------------------
+// Out where the fog thickens, somebody walking is turned, a little at each step and more the further out they are, until
+// the stones are in front of them again. Only their heading is changed, never where they are, and only as they walk: a
+// visitor who stands and looks about is left alone. Not for a visitor who has asked for less motion: the view turning by
+// itself is motion, and the edge stops them instead.
+const strayed = { x: 1, z: 39 };
+function mistTurns(dt) {
+  const mx = P.x - strayed.x, mz = P.z - strayed.z, m = Math.hypot(mx, mz), r = Math.hypot(P.x, P.z); strayed.x = P.x; strayed.z = P.z;
+  if (REDUCED || r < THICK || m < 1e-5 || m > 1) return;        // not out there, not walking, or just put somewhere
+  const outward = (mx * P.x + mz * P.z) / (m * r), side = mx * P.z - mz * P.x >= 0 ? 1 : -1;       // how far from walking toward the middle, and which way round is the shorter
+  P.yaw += side * 0.42 * smoothstep(THICK, EDGE - 6, r) * smoothstep(-0.998, -0.93, outward) * m;      // by the metre, so that running out is turned as surely as walking out
+}
+
+// --- sound: wind, made from noise; off until asked for, shut out inside the barrow, and dropping when the sleeper stirs --------------------
 let audio = null;
 function toggleSound() {
   const btn = $('soundBtn');
@@ -61,7 +82,7 @@ function soundFollows() {                                  // the wind comes and
   if (!audio || !audio.on) return;
   const t = audio.ctx.currentTime, blow = 0.5 + 0.3 * Math.sin(clock * 0.31) + 0.2 * Math.sin(clock * 0.83 + 1.7) * Math.sin(clock * 0.13);
   const inside = walker.mode === 'walk' && P.x > BARROW.face && P.gy < BY + 1 && Math.abs(P.z - BARROW.cz) < 3, deep = inside ? clamp((P.x - BARROW.face) / 6, 0, 1) : 0;
-  audio.out.gain.setTargetAtTime((0.5 + 0.9 * blow) * (1 - 0.8 * deep), t, 0.3);
+  audio.out.gain.setTargetAtTime((0.5 + 0.9 * blow) * (1 - 0.8 * deep) * (1 - 0.8 * fog.stir), t, 0.3);
   audio.gust.frequency.setTargetAtTime((260 + 420 * blow) * (1 - 0.6 * deep), t, 0.3);
   audio.whistle.frequency.setTargetAtTime(620 + 420 * blow, t, 0.5); audio.thin.gain.setTargetAtTime(0.5 * blow * (1 - deep), t, 0.3);
 }
@@ -81,23 +102,23 @@ function update(dt) {
   for (const fn of animated) fn(clock, dt);
   soundFollows();
 
-  if (walker.mode === 'intro') {                                  // an overview nobody reaches by walking: the test hooks use it, to remake the picture in another scene's portal. a slow walk round the henge at the edge of sight, looking in
-    const a = REDUCED ? 0.5 : clock * 0.028 + 0.5, far = camera.aspect >= 1.2 ? 33 : 40;
-    camera.position.set(Math.sin(a) * far, HY + 3.2 + Math.sin(a * 0.7) * 0.8, Math.cos(a) * far);
-    camera.lookAt(0, HY + (camera.aspect >= 1.2 ? 4.2 : 2), 0);
-    fogFrame();
+  if (walker.mode === 'intro') {                                  // an overview nobody reaches by walking: the test hooks use it, to remake the picture in another scene's portal. a slow walk round the stones at the edge of sight, looking in
+    const a = REDUCED ? 0.5 : clock * 0.028 + 0.5, far = camera.aspect >= 1.2 ? 25 : 30, y = terrainHeight(0, 0);
+    camera.position.set(Math.sin(a) * far, y + 2.6 + Math.sin(a * 0.7) * 0.6, Math.cos(a) * far);
+    camera.lookAt(0, y + (camera.aspect >= 1.2 ? 4.5 : 3), 0);
+    fogFrame(dt);
     return;
   }
   if (walker.mode !== 'walk') return;
-  walker.step(dt);
-  fogFrame();
+  walker.step(dt); mistTurns(dt);
+  fogFrame(dt);
   net.frame(dt);
   portalFrame();
 }
 function frame_(t) {
   const dt = Math.min(0.1, (t - lastT) / 1000 || 0.016); lastT = t;
   update(dt);
-  renderer.render(scene, camera);
+  draw();
   // Trade resolution for smoothness on slower GPUs, and take it back when there is headroom.
   fpsEMA += (dt * 1000 - fpsEMA) * 0.05;
   if (tune.on) {
@@ -109,8 +130,10 @@ function frame_(t) {
       let next = pixelRatio;
       if (fpsEMA > 25 && pixelRatio > min) {
         tune.noGain = tune.lastDrop && fpsEMA > tune.lastDrop - 1.5 ? tune.noGain + 1 : 0;
-        if (tune.noGain >= 2) { tune.on = false; next = max; }          // fewer pixels did not help: the frame rate is capped elsewhere
+        if (tune.noGain >= 2 && Q.paper > 0 && !TEST) { tune.paper ??= Q.paper; Q.paper--; tune.noGain = 0; tune.lastDrop = 0; }       // fewer pixels did not help: do less of the paper pass (10-paint.js)
+        else if (tune.noGain >= 2) { tune.on = false; next = max; Q.paper = tune.paper ?? Q.paper; }      // nor did that: the frame rate is capped elsewhere, so all of it is given back
         else { next = Math.max(min, pixelRatio * 0.85); tune.ceil = next; tune.ceilT = 0; tune.lastDrop = fpsEMA; }
+      } else if (fpsEMA > 25 && Q.paper > 0 && !TEST) { Q.paper--;       // as few pixels as there may be, and still slow: do less of the paper pass
       } else {
         tune.lastDrop = 0; tune.noGain = 0;
         if (fpsEMA < 18 && pixelRatio < Math.min(max, tune.ceil)) next = Math.min(max, tune.ceil, pixelRatio * 1.08);
@@ -132,17 +155,16 @@ async function main() {
   const pause = () => new Promise((r) => (TEST ? r() : requestAnimationFrame(() => setTimeout(r, 0))));
   const stage = async (label, fn) => { window.__boot(label.toLowerCase() + ' ...'); await pause(); fn(); };
   resize();
-  await stage('Quarrying', () => { buildTextures(); buildMaterials(); });
-  await stage('Letting the grass grow', () => { buildTerrain(); buildSky(); });
-  await stage('Raising the stones', () => { buildHenge(); buildRing(); });
-  await stage('Heaping the barrow', () => { buildBarrow(); buildPortals(); });
-  await stage('Waiting for the fog', () => { flushBatches(); buildVisitors(); });
+  await stage('Stretching the paper', () => { buildPaper(); buildTerrain(); buildSky(); });
+  await stage('Raising the stones', () => { buildRing(); buildTall(); buildGate(); });
+  await stage('Heaping the barrow', () => { buildBarrow(); buildThorn(); buildForest(); });
+  await stage('Waiting for the fog', () => { buildPortals(); flushBatches(); buildVisitors(); });
   scene.updateMatrixWorld(true);
   $('soundBtn').addEventListener('click', toggleSound); walker.bind(); net.bind();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are? (wwwad-links.js in wwwad-core)
-  walker.startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
+  walker.startPlace = placeFor(arrival.arrive);            // a place that is not here, or a door that is not here just now: lost in the mist
   net.arrive(arrival);
   window.__boot('ready'); document.body.dataset.ready = '1';
   walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card (decision 20 in the design note)
@@ -155,21 +177,31 @@ async function main() {
 
 function installDebug() {                                  // hooks for the headless render harness; never set on the published page
   window.__dbg = {
+    // A picture. Besides where to stand: part holds the fog at a value (0 shut, 1 parted; null lets it go by the clock again),
+    // and clock sets this visitor's clock, in seconds.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
+      if (s.part !== undefined) fog.held = s.part;
+      if (s.clock !== undefined) clockShift = s.clock - Date.now() / 1000;
+      if (s.t !== undefined) clock = s.t;
       if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]); walker.setMode('walk'); update(0.016); }
       else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
       else if (s.intro !== undefined) { walker.setMode('intro'); clock = s.intro; update(0); }
-      else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); if (s.t !== undefined) clock = s.t; for (const fn of animated) fn(clock, 0); fogFrame(); }
+      else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); for (const fn of animated) fn(clock, 0); fogFrame(0); }
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else { resize(); if (walker.mode === 'intro') update(0); }
-      renderer.render(scene, camera);
-      const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
+      for (const fn of animated) fn(clock, 0);            // once more, now that the fog is as asked: what shows in the parting goes by it
+      draw();
+      return { calls: drawn.calls, tris: drawn.tris, cam: camera.position.toArray().map((v) => +v.toFixed(1)), part: +fog.eased.toFixed(2) };
     },
     loaded: () => Promise.all(arriving),                                             // settles when every picture has come or been given up, and says which came
-    portals: () => Object.fromEntries(Object.entries(PORTAL_SHEET).map(([key, mat]) => [key, mat.uniforms.uHas.value === 1])),       // which portals are showing their pictures
+    portals: () => Object.fromEntries(PORTALS.map((p) => [p.key, pictures[p.key].has])),       // which doors have their pictures
+    dreams: (t) => { const d = dreamsAt(t ?? wallClock()); return { barrow: d.barrow.key, parting: d.parting.key }; },       // which dreams are here at a time
+    stirring: (t) => +stirring(t ?? wallClock()).toFixed(3), fog,
+    setClock(n) { clockShift = n - Date.now() / 1000; }, wallClock, placeFor,
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
+    frames(n, dt = 0.1) { for (let i = 0; i < n; i++) update(dt); return { part: +fog.part.toFixed(3), still: +fog.still.toFixed(1), yaw: +P.yaw.toFixed(3) }; },       // run the place on for a while, as the frame loop would
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
-    P, PLACES, THREE, scene, camera, renderer, net, keys, portalLeaving: () => portalWays.leaving, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
+    P, PLACES, THREE, scene, camera, renderer, net, keys, Q, portalLeaving: () => portalWays.leaving, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
   };
 }

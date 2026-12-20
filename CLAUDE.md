@@ -18,27 +18,38 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   `build.mjs` joins wwwad-core's client files, wwwad-walk and the scene
   into `dist/index.html`. `place.json` is what the server is told about
   the place. `npm run serve` runs wwwad-core's server (its `scripts/serve.cjs`).
-- `static/pictures/`: the views through the three portals. They are
+- `static/pictures/`: the views through the portals (five in the
+  remade place, `docs/REMAKE.md`). They are
   files served beside the page, not part of it (since 17 December 2026;
   wwwad-core's `docs/STATIC.md`). `place.json` lists the folder under
   `static`, and `docs/DESIGN.md` ("The views through the portals") says
   how the portals use them. A portal whose picture has not come shows
   nothing, or in the barrow a dark glow: the place must start and work
   without them.
-- The three portals lead to the Interstice, Amagasa Street and
-  Nerathis. The gate in the great trilithon led to the Palazzo
+- (Of the old place, still deployed:) the three portals lead to the
+  Interstice, Amagasa Street and Nerathis. The gate in the great trilithon led to the Palazzo
   Lariano until 18 December 2026, when Giles had it given to the
   Interstice (the hub: decision 31 in `world-wide-wad`'s design note);
   its place is "Interstice gate", and "Lariano gate" is gone
   (`docs/DESIGN.md`, "The gate to the Interstice").
-- **The place is to be remade.** `docs/BRIEF.md` (agreed by Giles on
-  20 December 2026) says what it is to be: read it before designing
-  or building any of that. Nothing in it is built, and
-  `docs/DESIGN.md` is still the account of the place as it stands.
-  `docs/study/look.html` is the study its look starts from, one still
+- **The place is being remade, and the source here is the remade
+  one.** `docs/BRIEF.md` (agreed by Giles on 20 December 2026) says
+  what it is to be, and `docs/REMAKE.md` is its design: what he
+  agreed, what was built on 20 December 2026 at his asking, what
+  building it changed, and what is not built. Read both before
+  changing the scene. **He has seen stills of the build ("a good
+  start"), not the place itself moving, and it is not deployed**: `hainmoor.gpjt.dev` is still the old place, and
+  `docs/DESIGN.md` is still the account of that one (its parts on
+  how the site is built, tested and deployed mostly still hold; its
+  account of the stones, the fog and the portals does not).
+  `docs/study/look.html` is the study the look starts from, one still
   page that is no part of the site; `npm run study` draws it into
   `shots/`. Change the study by copying it, so that what was agreed
   can still be drawn.
+- The sleeper's stirring and the dreams in the doors go by the clock.
+  `#clock=N` in the address sets a visitor's clock to N seconds (the
+  tests set theirs in `test/site.cjs`), and `__dbg.view` takes
+  `part` (0 to 1, to hold the fog) and `clock` for a picture.
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.
@@ -63,7 +74,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:page, test:walk, test:pictures, test:presence, test:portal
+npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:presence, test:portal
 npm run serve       # http://127.0.0.1:8767/
 npm run shot -- '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
 ```
