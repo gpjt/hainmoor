@@ -23,11 +23,11 @@ const SHUT = 0.115, PARTED = 0.024;                               // how thick t
 // is, where the eye is, the time, how far the wind has carried the fog (in metres, east and south), how much the sleeper
 // stirs, how far its breath has drawn the fog in (uBreath, 1 in to -1 out), the furrow of what keeps pace with a walker (uPace, uTrail), where the dimming that passes over is and how deep (uShade: east, south, depth), and the colour of the dream at the
 // end of the barrow.
-const U = { uNoise: { value: noiseTex }, uPart: { value: 0 }, uDens: { value: SHUT }, uEye: { value: new THREE.Vector3() }, uGlow: { value: GLOW }, uTime: { value: 0 }, uBlown: { value: new THREE.Vector2() }, uShade: { value: new THREE.Vector3() }, uBreath: { value: 0 }, uLean: { value: 0 },
+const U = { uNoise: { value: noiseTex }, uPart: { value: 0 }, uDens: { value: SHUT }, uEye: { value: new THREE.Vector3() }, uHollowA: { value: new THREE.Vector3() }, uHollowB: { value: new THREE.Vector3() }, uGlow: { value: GLOW }, uTime: { value: 0 }, uBlown: { value: new THREE.Vector2() }, uShade: { value: new THREE.Vector3() }, uBreath: { value: 0 }, uLean: { value: 0 },
   uPace: { value: 0 }, uTrail: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uStir: { value: 0 }, uDream: { value: new THREE.Color(0.9, 0.2, 0.6) } };
 
 const COMMON = /* glsl */`
-uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir, uBreath, uPace; uniform vec3 uTrail[6]; uniform vec3 uEye, uGlow, uShade; uniform vec2 uBlown;
+uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir, uBreath, uPace; uniform vec3 uTrail[6]; uniform vec3 uEye, uGlow, uShade, uHollowA, uHollowB; uniform vec2 uBlown;
 vec4 cell(vec2 p) { return texture2D(uNoise, (floor(p) + 0.5) / 256.0); }
 vec4 soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(uNoise, (i + f + 0.5) / 256.0); }
 float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * soft(p).r; p = p * 2.03 + vec2(17.1, 9.2); a *= 0.5; } return s / 0.9375; }
@@ -76,17 +76,29 @@ float thick(vec3 q) {
 }
 // How much of the paper has come through between the eye and a point: the fog that lies along the way there, taken at
 // four distances from the eye. So a bank that passes between the eye and a stone takes the stone, and the ground behind it.
+// Under the mound there is no fog: none between an eye in there and the way out, and none between the mouth and what is
+// seen in there from outside. So the fog is reckoned along the part of the way from the eye to a point that is under the
+// sky, and not by where the eye is: somebody looking out from the chamber sees the moor in as much fog as lies between the
+// doorway and what they look at. The hollow is a box (uHollowA, uHollowB: two corners of the passage and chamber).
+// way(): for a point, where the fog between the eye and it begins (xyz) and how many metres of fog there are (w).
+vec4 way(vec3 p) {
+  vec3 v = p - uEye; float d = length(v);
+  vec3 inv = 1.0 / (v + (sign(v) + 1.0 - abs(sign(v))) * 0.00001), a = (uHollowA - uEye) * inv, b = (uHollowB - uEye) * inv, lo = min(a, b), hi = max(a, b);
+  float t0 = max(max(lo.x, lo.y), max(lo.z, 0.0)), t1 = min(min(hi.x, hi.y), min(hi.z, 1.0));       // the part of the way that is in the hollow: from t0 to t1 of it, if t1 is the greater
+  if (t1 <= t0) return vec4(uEye, d);
+  return t0 > 0.0 ? vec4(uEye, d * t0) : vec4(uEye + v * t1, d * (1.0 - t1));                        // looking in: the fog ends at the mouth. Looking out: it begins there
+}
 float washed(vec3 p) {
-  vec3 v = p - uEye; float d = length(v); vec3 by = v / max(d, 0.001);
-  float t = thick(uEye + by * min(d, 2.5)) * min(d, 5.0) + thick(uEye + by * min(d, 8.0)) * clamp(d - 5.0, 0.0, 6.5)
-          + thick(uEye + by * min(d, 16.0)) * clamp(d - 11.5, 0.0, 10.5) + thick(uEye + by * min(d, 30.0)) * max(d - 22.0, 0.0);
+  vec4 from = way(p); float d = from.w; vec3 by = (p - uEye) / max(length(p - uEye), 0.001);
+  float t = thick(from.xyz + by * min(d, 2.5)) * min(d, 5.0) + thick(from.xyz + by * min(d, 8.0)) * clamp(d - 5.0, 0.0, 6.5)
+          + thick(from.xyz + by * min(d, 16.0)) * clamp(d - 11.5, 0.0, 10.5) + thick(from.xyz + by * min(d, 30.0)) * max(d - 22.0, 0.0);
   return 1.0 - exp(-max(t, 0.0) * uDens);
 }
 // The mist that lies on the ground, knee deep: tongues of it drawn out along the wind and going with it, which take the
 // grass and the feet of the stones as they pass. up: how far above the ground the point is. Seen from a standing height,
 // the further off the ground is the more of the mist lies along the way to it.
 float lying(vec3 p, float up) {
-  vec2 q = drawn(p.xz) - uBlown * 1.4; float along = dot(q, vec2(0.97, 0.24)), across = dot(q, vec2(-0.24, 0.97)), d = length(p - uEye);
+  vec2 q = drawn(p.xz) - uBlown * 1.4; float along = dot(q, vec2(0.97, 0.24)), across = dot(q, vec2(-0.24, 0.97)), d = way(p).w;
   float n = soft(vec2(along * 0.07, across * 0.20) + 80.0).a * 0.6 + soft(vec2(along * 0.17, across * 0.45) + 15.0).r * 0.4;
   vec2 f = furrow(p.xz);
   return max(smoothstep(0.42, 0.72, n) * (1.0 - f.x), 0.9 * f.y) * exp(-max(up, 0.0) * 1.6) * smoothstep(1.5, 6.0, d) * min(d * 0.10, 1.6) * mix(1.0, 0.35, uPart);
@@ -134,7 +146,7 @@ function groundMaterial(mound, path) {
         float worn = texture2D(uPath, vP.xz / 96.0 + 0.5).r * (0.5 + 0.5 * fbm(vP.xz * 1.3 + 9.0));
         col = mix(col, vec3(0.40, 0.33, 0.26), worn * 0.85);
         // The mist lies on the ground: far land goes to paper sooner than what stands on it, so no colour ends in a line.
-        float far = length(vP - uEye), w = washed(vP); w = 1.0 - (1.0 - w) * exp(-max(far - 9.0, 0.0) * 0.075 * (1.0 - furrow(vP.xz).x) * (0.7 + 0.6 * fbm((drawn(vP.xz) - uBlown * 1.4) * 0.11 + 33.0))) * exp(-lying(vP, 0.0));
+        float far = way(vP).w, w = washed(vP); w = 1.0 - (1.0 - w) * exp(-max(far - 9.0, 0.0) * 0.075 * (1.0 - furrow(vP.xz).x) * (0.7 + 0.6 * fbm((drawn(vP.xz) - uBlown * 1.4) * 0.11 + 33.0))) * exp(-lying(vP, 0.0));
         vec2 gone = furrow(vP.xz); w = mix(w * (1.0 - 0.8 * gone.x), 1.0, 0.45 * gone.y * (1.0 - gone.x));       // where something has just gone the ground is bare of fog, however thick it hangs, and the fog is heaped pale to either side
         vec3 d = normalize(vP - uEye);
         gl_FragColor = vec4(dimmed(mix(col, paper(vec3(d.x, 0.02, d.z)), w), vP), w);
@@ -178,7 +190,7 @@ const standMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
       col = mix(col, col * 0.5, cut * vGrow.y * smoothstep(0.2, 0.5, fbm(vL.xy * 0.9 + 3.0)));
       // Distance, as layers of wash; and at the foot it comes apart into the paper.
       float w = max(washed(vP), vWash.z);
-      float off = length(vP - uEye);
+      float off = way(vP).w;
       float foot = (1.0 - smoothstep(0.0, vWash.y * (0.6 + 0.9 * fbm((vP.xz - uBlown) * 0.35 + vP.y * 0.2)), vP.y - vWash.x)) * smoothstep(5.0, 20.0, off);       // far off: close to, a thing stands on the ground
       w = 1.0 - (1.0 - w) * exp(-lying(vP, vP.y - vWash.x));
       w = clamp(w + foot * (0.25 + 0.75 * w) * 0.9, 0.0, 1.0) * mix(vGrow.z, vGrow.w, uPart);

@@ -193,6 +193,8 @@ function installDebug() {                                  // hooks for the head
       draw();
       return { calls: drawn.calls, tris: drawn.tris, cam: camera.position.toArray().map((v) => +v.toFixed(1)), part: +fog.eased.toFixed(2) };
     },
+    // What is painted at a spot of the picture, drawn afresh: across and down it from 0 to 1. Red, green and blue, 0 to 255.
+    look(fx, fy) { draw(); const gl = renderer.getContext(), px = new Uint8Array(4); gl.readPixels(Math.floor(fx * gl.drawingBufferWidth), Math.floor((1 - fy) * gl.drawingBufferHeight), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return [px[0], px[1], px[2]]; },
     loaded: () => Promise.all(arriving),                                             // settles when every picture has come or been given up, and says which came
     portals: () => Object.fromEntries(PORTALS.map((p) => [p.key, pictures[p.key].has])),       // which doors have their pictures
     dreams: (t) => { const d = dreamsAt(t ?? wallClock()); return { barrow: d.barrow.key, parting: d.parting.key }; },       // which dreams are here at a time

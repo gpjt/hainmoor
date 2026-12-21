@@ -114,6 +114,8 @@ const fog = { part: 0, stir: 0, still: 0, held: null, x: 0, z: 0, eased: 0, blow
 const WIND = [0.97, 0.24], CALM = 0.85;
 const gust = (t) => 0.5 + 0.3 * Math.sin(t * 0.31) + 0.2 * Math.sin(t * 0.83 + 1.7) * Math.sin(t * 0.13);       // 0 to 1
 const windSpeed = (t, stir) => (0.8 + 1.6 * gust(t)) * (1 - CALM * stir) * WIND_TRIED;                                         // metres a second
+// The hollow under the mound, where there is no fog: the passage and the chamber, as a box (way() in 10-paint.js).
+U.uHollowA.value.set(BARROW.face, BY - 0.5, BARROW.cz - 2.1); U.uHollowB.value.set(BARROW.end + 0.6, BY + 2.9, BARROW.cz + 2.1);
 function fogFrame(dt) {
   fog.stir = fog.held !== null ? fog.held : stirring(wallClock());
   if (Math.hypot(P.x - fog.x, P.z - fog.z) > 0.25) { fog.x = P.x; fog.z = P.z; fog.still = 0; } else fog.still += dt;
@@ -123,8 +125,7 @@ function fogFrame(dt) {
   const p = fog.eased = fog.part * fog.part * (3 - 2 * fog.part);
   const r = Math.hypot(camera.position.x, camera.position.z), close = smoothstep(THICK, EDGE, r);                // past the tall stones the fog closes in: that, not a wall, is what turns a visitor back
   const breath = REDUCED ? 1 : 1 + 0.07 * Math.sin(clock * 0.23) + 0.04 * Math.sin(clock * 0.091 + 2);
-  const under = camera.position.x > BARROW.face && camera.position.y < BY + 2.6 && Math.abs(camera.position.z - BARROW.cz) < 3 ? clamp((camera.position.x - BARROW.face + 0.5) / 2.5, 0, 1) : 0;       // under the mound there is no fog
-  U.uPart.value = p; U.uDens.value = (lerp(SHUT, PARTED, p) * breath + close * close * 0.25) * (1 - 0.85 * under);
+  U.uPart.value = p; U.uDens.value = lerp(SHUT, PARTED, p) * breath + close * close * 0.25;       // (under the mound there is no fog: way() in 10-paint.js leaves out what of a line of sight is in there)
   if (!REDUCED) fog.blown += windSpeed(clock, fog.stir) * dt;                                                    // for somebody who has asked for less motion the fog stands
   U.uBlown.value.set(WIND[0] * fog.blown, WIND[1] * fog.blown);
   shadeFrame(dt); paceFrame(dt);

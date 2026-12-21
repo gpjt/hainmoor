@@ -557,6 +557,22 @@ the visitor's heading to read and to set (`P.yaw`, read in
 at a run, and is among the tall stones within forty seconds without
 having reached the edge.
 
+**Under the mound there is no fog, and from in there the moor is
+still in fog.** As first built the fog's thickness was one number for
+the whole picture, and it was turned down by five sixths whenever
+the eye was in the barrow: so a visitor in the chamber, looking out
+of the passage, saw the moor with almost no fog on it. Giles found
+this on the deployed place on 21 December 2026, and guessed the
+cause. Now the fog is reckoned along each line of sight, leaving out
+whatever part of it is inside the passage and chamber (`way()` in
+`src/10-paint.js`; the hollow is a box, `uHollowA` and `uHollowB`).
+Looking out, the fog begins at the doorway; looking in from the
+moor, it ends there. Seen in stills from the chamber, from the
+passage, from outside and looking in. Shown by a test
+(`test/fog.json`) that reads the picture: from the chamber, a stone
+outside is pale with fog and the chamber's wall is dark. The test
+fails on the code as it was.
+
 ## The portals
 
 - **The gate, to the Interstice, always.** The space between the two
