@@ -109,10 +109,12 @@ function buildBarrow() {
   collideBox(end, end + 0.6, cz - CW - 0.7, cz + CW + 0.7, BY - 1, BY + 1.9);
 }
 
-// One thorn by the ring, bent by the wind, that nobody has dared to cut: a black tangle.
+const THORN = { x: 0, y: 0, z: 0, tips: [] };              // where it stands and where its twigs end, in its own metres: rags are tied to them (65-signs.js)
+// One thorn outside the tall stones, bent by the wind, that nobody has dared to cut: a black tangle.
 function buildThorn() {
-  const x = -10.5, z = 3.5, y = terrainHeight(x, z) - 0.1;
-  stand(tree(4.6, 7, 77, { wind: new THREE.Vector3(0.5, -0.12, 0.12), spread: 1.5, trunk: 0.22, rad: 0.15 }), { x, y, z, pig: [0.06, 0.06, 0.07], mist: 0.25 });
+  const x = -17.7, z = -2, y = terrainHeight(x, z) - 0.1;       // outside the tall stones, to the west: where Giles stood and said to put it (21 December 2026). It was between the two rings
+  stand(tree(4.6, 7, 77, { wind: new THREE.Vector3(0.5, -0.12, 0.12), spread: 1.5, trunk: 0.22, rad: 0.15, tips: THORN.tips }), { x, y, z, pig: [0.06, 0.06, 0.07], mist: 0.25 });
+  Object.assign(THORN, { x, y, z });
   collideCircle(x, z, 0.3, y - 1, y + 3);
 }
 // And when the fog parts, the forest that was: three ranks of it, each a paler wash than the one in front, thickest to the

@@ -16,6 +16,22 @@
 const VISITOR_MAX = 32;                                    // how many visitors from the network are drawn at once
 const COATS = [[0.15, 0.13, 0.115], [0.1, 0.125, 0.14], [0.16, 0.11, 0.1], [0.11, 0.14, 0.105], [0.13, 0.12, 0.16], [0.08, 0.085, 0.1], [0.19, 0.175, 0.15]];       // dark wools
 const LAMP_AT = [0.27, 0.9, 0.4];                          // where the lantern hangs, on a figure standing at the origin facing +z
+// The bloom. On pale paper a light cannot be brighter than the paper, so it is a warm stain in it, strongest at the lantern.
+// steady: a light that neither gutters nor leans when the sleeper stirs, because nobody carries it (65-signs.js). With no
+// figure under it to catch the eye it is wider and stronger than a lantern's.
+const bloomMaterial = (steady) => new THREE.ShaderMaterial({ uniforms: { ...U, uScale: { value: 1 }, uSteady: { value: steady ? 1 : 0 }, uWide: { value: steady ? 3.6 : 1.7 }, uGain: { value: steady ? 1.8 : 1 } }, transparent: true, depthWrite: false, vertexColors: true,
+  vertexShader: /* glsl */`
+    uniform float uScale, uDens, uStir, uTime, uLean, uSteady, uWide, uGain; uniform sampler2D uNoise; varying vec3 vC; varying float vA;
+    void main() {
+      vec3 at = position; float held = 1.0 - uSteady; at.xz -= normalize(at.xz + 0.0001) * 0.32 * uLean * held; at.y += 0.05 * uLean * held;       // when the sleeper stirs the flame is drawn toward the middle stone
+      vec4 mv = modelViewMatrix * vec4(at, 1.0); gl_Position = projectionMatrix * mv;
+      gl_PointSize = min(uScale * uWide / max(0.5, -mv.z), 240.0);            // a metre and three quarters of light round a lantern
+      float gutter = 1.0 - 0.6 * uStir * held * texture2D(uNoise, vec2(uTime * 0.031 + position.x * 0.37, position.z * 0.41 + uTime * 0.017)).r;       // each in its own time
+      vC = color; vA = min(exp(mv.z * uDens * 0.3) * gutter * uGain, 1.0);                    // the fog takes it far more slowly than it takes the figure
+    }`,
+  fragmentShader: /* glsl */`
+    varying vec3 vC; varying float vA;
+    void main() { float d = length(gl_PointCoord - 0.5) * 2.0, g = max(0.0, 1.0 - d); gl_FragColor = vec4(mix(vec3(1.0, 0.80, 0.42), vC, 0.45), g * g * (0.35 + 0.6 * g * g) * vA); }` });
 let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
 function buildVisitors() {
   const paint = (g, c) => { g.deleteAttribute('uv'); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).map((_, i) => c[i % 3]), 3)); return g; };
@@ -43,26 +59,14 @@ function buildVisitors() {
     precision highp float; varying vec3 vP, vN, vC; ${COMMON}
     void main() {
       vec3 col = vC * (0.8 + 0.45 * fbm(vP.xy * 3.0 + vP.z * 2.0)); col = mix(col, col * 1.7 + 0.06, smoothstep(0.3, 0.95, normalize(vN).y) * 0.5);
-      float w = washed(vP); gl_FragColor = vec4(mix(col, paper(normalize(vP - uEye)), w), w);
+      float w = washed(vP); gl_FragColor = vec4(dimmed(mix(col, paper(normalize(vP - uEye)), w), vP), w);
     }` }), VISITOR_MAX);
   const lamps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.15, 0.09).translate(lx, ly, lz), new THREE.ShaderMaterial({ uniforms: U, vertexShader: figureVert(false), fragmentShader: /* glsl */`
     precision highp float; varying vec3 vP, vN, vC; ${COMMON}
     void main() { float w = washed(vP) * 0.4; gl_FragColor = vec4(mix(vC, paper(normalize(vP - uEye)), w), 0.0); }` }), VISITOR_MAX);
   const glowGeo = new THREE.BufferGeometry();
   glowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(VISITOR_MAX * 3), 3)); glowGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(VISITOR_MAX * 3), 3));
-  // The bloom. On pale paper a light cannot be brighter than the paper, so it is a warm stain in it, strongest at the lantern.
-  const glowMat = new THREE.ShaderMaterial({ uniforms: { ...U, uScale: { value: 1 } }, transparent: true, depthWrite: false, vertexColors: true,
-    vertexShader: /* glsl */`
-      uniform float uScale, uDens, uStir, uTime; uniform sampler2D uNoise; varying vec3 vC; varying float vA;
-      void main() {
-        vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;
-        gl_PointSize = min(uScale * 1.7 / max(0.5, -mv.z), 240.0);            // a metre and three quarters of light round the lantern
-        float gutter = 1.0 - 0.6 * uStir * texture2D(uNoise, vec2(uTime * 0.031 + position.x * 0.37, position.z * 0.41 + uTime * 0.017)).r;       // each in its own time
-        vC = color; vA = exp(mv.z * uDens * 0.3) * gutter;                    // the fog takes it far more slowly than it takes the figure
-      }`,
-    fragmentShader: /* glsl */`
-      varying vec3 vC; varying float vA;
-      void main() { float d = length(gl_PointCoord - 0.5) * 2.0, g = max(0.0, 1.0 - d); gl_FragColor = vec4(mix(vec3(1.0, 0.80, 0.42), vC, 0.45), g * g * (0.35 + 0.6 * g * g) * vA); }` });
+  const glowMat = bloomMaterial(false);
   const glows = new THREE.Points(glowGeo, glowMat); glows.renderOrder = 4;
   const M4 = new THREE.Matrix4(), R = new THREE.Quaternion(), S = new THREE.Vector3(), at = new THREE.Vector3(), C = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0);
   for (const mesh of [figures, lamps]) { mesh.setColorAt(0, C.setRGB(1, 1, 1)); mesh.count = 0; }

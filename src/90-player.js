@@ -111,7 +111,7 @@ function update(dt) {
   }
   if (walker.mode !== 'walk') return;
   walker.step(dt); mistTurns(dt);
-  fogFrame(dt);
+  fogFrame(dt); lightsFrame(dt);
   net.frame(dt);
   portalFrame();
 }
@@ -158,7 +158,7 @@ async function main() {
   await stage('Stretching the paper', () => { buildPaper(); buildTerrain(); buildSky(); });
   await stage('Raising the stones', () => { buildRing(); buildTall(); buildGate(); });
   await stage('Heaping the barrow', () => { buildBarrow(); buildThorn(); buildForest(); });
-  await stage('Waiting for the fog', () => { buildPortals(); flushBatches(); buildVisitors(); });
+  await stage('Waiting for the fog', () => { buildPortals(); buildLeft(); flushBatches(); buildVisitors(); buildLights(); });
   scene.updateMatrixWorld(true);
   $('soundBtn').addEventListener('click', toggleSound); walker.bind(); net.bind();
   addEventListener('resize', resize);
@@ -196,8 +196,8 @@ function installDebug() {                                  // hooks for the head
     loaded: () => Promise.all(arriving),                                             // settles when every picture has come or been given up, and says which came
     portals: () => Object.fromEntries(PORTALS.map((p) => [p.key, pictures[p.key].has])),       // which doors have their pictures
     dreams: (t) => { const d = dreamsAt(t ?? wallClock()); return { barrow: d.barrow.key, parting: d.parting.key }; },       // which dreams are here at a time
-    stirring: (t) => +stirring(t ?? wallClock()).toFixed(3), fog, draw, windSpeed,
-    setClock(n) { clockShift = n - Date.now() / 1000; }, wallClock, placeFor,
+    stirring: (t) => +stirring(t ?? wallClock()).toFixed(3), fog, draw, windSpeed, PACE, U, leftShown: () => !!leftMesh && leftMesh.visible, wisps, wisp, lightsAt, lightsShown: () => !!wispPoints && wispPoints.visible,
+    setClock(n) { clockShift = n - Date.now() / 1000; }, turn: (t) => turn(t ?? wallClock()), wallClock, placeFor,
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     frames(n, dt = 0.1) { for (let i = 0; i < n; i++) update(dt); return { part: +fog.part.toFixed(3), still: +fog.still.toFixed(1), yaw: +P.yaw.toFixed(3) }; },       // run the place on for a while, as the frame loop would
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),

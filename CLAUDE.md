@@ -51,7 +51,13 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - The sleeper's stirring and the dreams in the doors go by the clock.
   `#clock=N` in the address sets a visitor's clock to N seconds (the
   tests set theirs in `test/site.cjs`), `#wind=N` makes the wind that
-  carries the fog N times what it is, and `__dbg.view` takes
+  carries the fog N times what it is. On 20 and 21 December 2026 ten
+  things that might make the place threatening were tried behind
+  flags; Giles kept six, which are now on for everybody, and dropped
+  four, and the flags are gone (`docs/REMAKE.md`, "Trials", has each
+  verdict in his words: read it before adding anything of the kind,
+  and note that he withdrew carvings and words). What he kept is in
+  `src/50-sky.js` and `src/65-signs.js`. Also, and `__dbg.view` takes
   `part` (0 to 1, to hold the fog) and `clock` for a picture.
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
@@ -77,7 +83,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:presence, test:portal
+npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:signs, test:presence, test:portal
 npm run serve       # http://127.0.0.1:8767/
 npm run shot -- '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
 ```

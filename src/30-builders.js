@@ -10,12 +10,14 @@ const collideBox = (x0, x1, z0, z1, y0, y1) => colliders.push({ x0, x1, z0, z1, 
 const collideCircle = (cx, cz, r, y0, y1) => colliders.push({ cx, cz, r, y0, y1 });
 const floorRect = (x0, x1, z0, z1, y) => floors.push({ x0, x1, z0, z1, y });
 
-const batches = { stand: [], forest: [], cave: [], dark: [] };
+const batches = { stand: [], forest: [], cave: [], dark: [], left: [] };
 const _mx = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _n3 = new THREE.Matrix3();
 
 // Stand a shape in the world. The shape is in its own metres with y up from its foot. o: where (x, y, z); yaw; lean { x, z, by }
 // (tipped by so many radians toward that direction on the ground); roll; and what the paint needs to know of it, which is
 // written into its corners (standMaterial in 10-paint.js): pig, mist, layer, moss, vein, keep [shut, parted], forest.
+// kind: 2 a rag, which the wind moves.
+// batch: the mesh it is to be part of, if not the one everything stands in.
 function stand(geo, o) {
   let g = geo.index ? geo.toNonIndexed() : geo;
   for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
@@ -25,8 +27,8 @@ function stand(geo, o) {
   if (o.lean) _q.premultiply(_q2.setFromAxisAngle(_v.set(o.lean.z, 0, -o.lean.x).normalize(), o.lean.by));       // about the line on the ground that lies across the way it leans
   g.applyMatrix4(_mx.compose(_v.set(o.x, o.y, o.z), _q, _s.set(1, 1, 1)));
   const keep = o.keep || [1, 1];
-  g.setAttribute('aPig', fill(3, o.pig)); g.setAttribute('aWash', fill(4, [o.foot ?? o.y, o.mist ?? 0.3, o.layer || 0, o.forest ? 1 : 0])); g.setAttribute('aGrow', fill(4, [o.moss || 0, o.vein || 0, keep[0], keep[1]]));
-  batches[o.forest ? 'forest' : 'stand'].push(g); return g;
+  g.setAttribute('aPig', fill(3, o.pig)); g.setAttribute('aWash', fill(4, [o.foot ?? o.y, o.mist ?? 0.3, o.layer || 0, o.forest ? 1 : o.kind || 0])); g.setAttribute('aGrow', fill(4, [o.moss || 0, o.vein || 0, keep[0], keep[1]]));
+  batches[o.batch || (o.forest ? 'forest' : 'stand')].push(g); return g;
 }
 // The same for what is under the mound: already where it belongs, and lit once here. earth: trodden earth, not stone.
 function cave(g, earth) {
@@ -38,10 +40,11 @@ function cave(g, earth) {
 }
 function dark(x0, x1, y0, y1, z0, z1) { const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).toNonIndexed(); g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); g.deleteAttribute('uv'); batches.dark.push(g); }
 
-let forestMesh = null;
+let forestMesh = null, standMesh = null, leftMesh = null;
 function flushBatches() {
   const make = (list, mat) => { if (!list.length) return null; const g = mergeGeometries(list, false); list.forEach((x) => x.dispose()); list.length = 0; const m = new THREE.Mesh(g, mat); m.matrixAutoUpdate = false; m.frustumCulled = false; scene.add(m); return m; };
-  make(batches.stand, standMaterial()); forestMesh = make(batches.forest, standMaterial());
+  standMesh = make(batches.stand, standMaterial()); forestMesh = make(batches.forest, standMaterial());
+  leftMesh = make(batches.left, standMaterial()); if (leftMesh) leftMesh.material.side = THREE.DoubleSide;       // rags are seen from both sides
   make(batches.cave, caveMaterial()); make(batches.dark, darkMaterial());
 }
 
@@ -91,13 +94,14 @@ function megalith(w, h, d, seed, o = {}) {
   }
   g.computeVertexNormals(); return g;
 }
-// A tree: a stem that forks, and forks again. o.wind bends it; o.spread is how wide it forks.
+// A tree: a stem that forks, and forks again. o.wind bends it; o.spread is how wide it forks. o.tips, if given, is filled
+// with where its twigs end.
 function tree(h, depth, seed, o = {}) {
   const r = mulberry32(seed), parts = [], wind = o.wind || new THREE.Vector3(), spread = o.spread ?? 1.1;
   const grow = (p, dir, len, rad, n) => {
     const q = p.clone().addScaledVector(dir, len), g = new THREE.CylinderGeometry(rad * 0.68, rad, len, n > 2 ? 5 : 3, 1, true);
     g.translate(0, len / 2, 0); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(_up, dir)); g.translate(p.x, p.y, p.z); parts.push(g);
-    if (n === 0) return;
+    if (n === 0) { if (o.tips) o.tips.push(q); return; }
     const kids = n > depth - 2 ? 2 : 2 + (r() < 0.45 ? 1 : 0);
     for (let i = 0; i < kids; i++) grow(q, dir.clone().add(new THREE.Vector3((r() - 0.5) * spread + wind.x, (r() - 0.25) * spread * 0.7 + wind.y, (r() - 0.5) * spread + wind.z)).normalize(), len * (0.6 + r() * 0.22), rad * 0.64, n - 1);
   };

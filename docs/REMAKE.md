@@ -155,8 +155,10 @@ middle stone. A visitor's own east is +x and south is +z, as now.
   middle and facing it, a passage 7 m long, a chamber 4.4 m long at
   the end. Smaller than the one there now, and the same idea. The
   mound can be walked over; its front cannot be stepped off.
-- **The thorn**, bent by the wind, just outside the low ring to the
-  west.
+- **The thorn**, bent by the wind, outside the tall stones to the
+  west, 18 m from the middle stone (17.7 m west, 2 m north). It was
+  first built just outside the low ring; Giles stood where it is now
+  on 21 December 2026 and said to put it there, "outside the circle".
 - **The pool**: a hollow with standing water, 26 m out to the
   north-west. It can be waded into.
 - **The way in**: a faint path from where a visitor begins, 39 m
@@ -176,6 +178,325 @@ middle stone. A visitor's own east is +x and south is +z, as now.
   86 m (`refuse`, read in `src/90-player.js`).
 - **The far light** has no place on the plan. It is drawn at a fixed
   bearing, as the sky is.
+
+## Trials
+
+Ten things that might make the place threatening were built on 20
+and 21 December 2026, each behind a flag in the address, for Giles
+to try in his own browser and keep or throw out. He went through all
+ten. **Six are kept and are now on for every visitor; four are
+dropped and their code is gone. The flags are gone too** (`#trials=1`,
+`#breath=1` and the rest now do nothing; `#clock=N` and `#wind=N`
+remain). None of the six is ever a shape of the sleeper, and none
+can stop or hurt a visitor.
+
+| What | When | Giles | Where it is told of |
+|---|---|---|---|
+| the fog is drawn in toward the middle stone and let out | at a stirring | **kept**, four times as deep as first built: "setting it to 4 gets about the right effect", confirmed 21 December | "The fog breathes" |
+| a furrow in the fog keeps pace with a walker | at a stirring | **kept**: "That works. Let's keep it." | "Something keeps pace" |
+| a dimming goes over the visitor's head, fast | once in a stirring | **kept**, in the form he asked for: "Yes, that's good. Unshelved and we'll keep it like that." | "Something goes over" |
+| what people left: rags, white stones, a bowl | always | **kept**: "Left stuff confirmed OK." | "The others" |
+| rags and lantern flames lean to the middle stone | at a stirring | **kept**: "Lean is good" | "The others" |
+| a light in the fog that is not a visitor | once in five minutes | **kept**: "Lights are good, but too frequent", made rarer; then "The light setup is good" | "The light that is not a visitor" |
+| the green spreads outward at a stirring | | **dropped**: "Let's pull the green option" | "The others" |
+| carvings that are not as they were | | **dropped** | "The others" |
+| a stone that is not on the plan | | **dropped** | "The others" |
+| a carving that becomes words | | **dropped**, though it was his idea | "The others" |
+
+**What the trying showed**, for whoever builds the next thing here:
+of the first five he looked at, four could not be seen at all as
+first built (the breath, the furrow, the dimming, the carvings), and
+each had passed its test and been looked at in stills. Stills taken
+by somebody who knows where to look, and tests of numbers, do not
+show whether a thing is noticed. What did: taking the picture from
+where a walker stands and looks, and measuring on the page as a
+visitor has it how much the picture changes.
+
+Shown by tests (`test/fog.json` for the breath, the furrow and the
+dimming; `test/signs.json` for what was left, the leaning and the
+light). The sections below are the record of each as it was tried:
+where one says a thing shows "with `#pace=1`" or the like, that was
+while it was a trial.
+
+### The others
+
+- **The green spreads** (`#green=1`): **dropped, and its code is
+  gone.** While the sleeper stirred, the green round the ring went
+  eleven metres further out into the straw over half a minute, and
+  went back. Giles, 21 December 2026: "Let's pull the green option."
+- **What people left** (`#left=1`). Rags tied in the thorn, sixteen
+  of them, faded and two new; they move in the wind and hang when it
+  drops. A line of fifteen white stones across the gap at the south
+  of the ring, where the way in goes, two of them strayed. On the
+  middle stone a shallow dark bowl, a bundle of twigs tied with red
+  and a green sprig. Small heaps of stones at the feet of three of
+  the tall stones. None of it stops a walker. Seen: the rags, the
+  line and the stone's top; the heaps were not looked at.
+  **Kept**: Giles looked on 20 December 2026, "Left stuff confirmed
+  OK." On for everybody.
+- **Leaning to the middle** (`#lean=1`). While the sleeper stirs,
+  the rags lift toward the middle stone, against where the wind had
+  them, and each visitor's lantern bloom is drawn a third of a metre
+  that way. Without `#left=1` there are no rags, and alone on the
+  moor there are no lanterns to see. Not for a visitor who has asked
+  for less motion. Seen: the rags. The lanterns were not looked at.
+  **Kept**: Giles looked on 21 December 2026, "Lean is good", and
+  asked for the thorn to be moved outside the circle (done: "The
+  plan", above).
+- **Carvings that are not as they were** (`#carve=1`): **dropped,
+  and its code is gone.** It moved the lines on a low stone a little
+  whenever the stone had been seen and was then out of view. Giles,
+  21 December 2026: "With carve=1 I don't see any carvings on any of
+  the rocks. Indeed, I never have." He was right: all there is on
+  the low stones are a few thin wandering lines that read as cracks.
+  Cups with rings round them were then cut in the low stones so that
+  there were carvings to see, and he looked at those: "Not a big
+  fan. I think we drop those... The carvings on the stones look too
+  much." So the rings are gone too, and the stones are as they were
+  first built, with their thin lines. **No carvings are to be added
+  without his asking.**
+- **A stone that is not on the plan** (`#stone=1`): **dropped, and
+  its code is gone.** With the fog shut, a dark standing stone was
+  put down out past the tall ones, behind the visitor, and was
+  nearer each time it had been seen and then lost to view; walked up
+  to, it was gone. It was the nearest of the ten to "a shape in the
+  mist". Giles, 21 December 2026: "Having thought about it, the
+  stone is probably not going to work either."
+- **The carving that becomes words** (`#words=1`): **dropped, and
+  its code is gone.** It was Giles's idea and is in the brief
+  (`docs/BRIEF.md`, "Carvings"); built, a visitor who looked at a
+  low stone for a minute or two saw its lines become a few words for
+  ten seconds. On 21 December 2026 he dropped it: "I think that the
+  words appearing was the wrong direction, on reconsideration." So
+  that point of the brief is withdrawn by him, and the place says
+  nothing in words. The pieces that were drafted for it were never
+  committed and are gone.
+
+### The light that is not a visitor
+
+`#lights=1`. The brief: "Some lights in the fog are not visitors."
+**As it is now**, after Giles looked on 21 December 2026: "Lights
+are good, but too frequent. I think they should only appear ~every 5
+minutes."
+
+- **When**: once in every five minutes, for fifty seconds: it comes
+  over five seconds and goes over seven. The moment is worked out
+  from the clock, so everybody on the moor has it at once. From
+  `#clock=0` the first three begin 173, 406 and 628 seconds after
+  the page opens (`#clock=165&lights=1` has one eight seconds in).
+- **What**: one light, out past the tall stones about thirty metres
+  from the middle stone, 0.95 m off the ground (a visitor's lantern
+  hangs at 0.9 m), rising and falling 3.5 cm as a step would, going
+  slowly about as somebody walking might, with nobody under it. A
+  visitor's lantern gutters when the sleeper stirs; this does not.
+- **Where**: at one of three haunts, and which is each visitor's
+  own: the one most nearly in front of them when it comes, so that
+  something this rare is not spent behind their back. The builder's
+  guess, put to Giles: "The light setup is good."
+- **Gone toward**, it draws back, away and further out, faster than
+  a visitor can run (6.5 metres a second to their 5.6), so it is
+  never come up with and leads them out to where the mist turns them
+  round. Left alone, with nobody within twenty-four metres, it goes
+  home at a walk.
+- It is drawn with the lanterns' own bloom, made about twice as wide
+  and nearly twice as strong, since there is no figure under it to
+  catch the eye; and there is some green in its colour. For a
+  visitor who has asked for less motion it stays where it is, but
+  still draws back.
+- **Shown by a test** (`test/trials.json`). **Seen** in stills, when
+  there were three and they were always there: a soft yellow light
+  in the mist at twenty-three metres and at thirteen. Giles has seen
+  them moving, and that they are good. Not seen: one beside a real
+  visitor's lantern.
+
+### The fog breathes
+
+One of nine ideas for making the place threatening that were put to
+Giles on 20 December 2026; he asked for this one to be tried. Built
+that day. A film of it on his phone did not show him enough to
+judge, and he asked for it to be behind a flag, as the dimming
+below is, until he has looked at them on a desktop: **it shows only
+with `#breath=1` in the address**. Those that work
+are then to be deployed and looked at full screen on a phone.
+
+- **What it is**: while the sleeper stirs, the wind has dropped and
+  the fog hangs. It is then drawn in toward the middle stone and let
+  out again, as slowly as something very large breathes asleep: once
+  in eleven seconds, in for five, held for one, out for five.
+- **What is seen**: the fog and the mist on the ground slide toward
+  the stone and back, most at twelve metres from it, where they come
+  and go three and a half metres; and drawn in there is more fog
+  about the stone, so that the ring goes into it and comes out again
+  with each breath.
+- **It goes by the clock**, so two visitors see it together, and it
+  comes to everybody on the moor: it is one of the lesser signs, and
+  plainest to somebody who is not in the parting, where the fog is
+  thin.
+- **Not for a visitor who has asked for less motion.**
+- **Shown by a test** (`test/fog.json`): off unless asked for; and
+  asked for, none while the sleeper sleeps, and in and out once in
+  eleven seconds while it stirs. **Seen**
+  as a sheet of stills from one film, from just outside the low
+  ring: the stones of the ring fade and come back with each breath.
+  Whether the fog is seen to go in and out, and not only to thicken
+  and thin, cannot be told from stills.
+- **Every number is a first guess.** The sound does not breathe:
+  the wind's sound only drops, as before.
+
+**As first built it is too faint.** Giles looked on 20 December 2026
+(`#breath=1&clock=0`) and saw no breath the first time and something
+"very subtle" the second. Measured on the page as he had it, from
+where a visitor arrives: half a breath changed the picture only a
+little more than the fog's own leftover drift did. So the number in
+the address now sets how deep the breath is, as `#wind=N` did for the
+wind: `#breath=3` is three times the first guess (at most 6). In
+stills at 3, from twelve metres south of the middle stone, the ring
+is nearly clear with the breath let out and the tall stones are lost
+with it drawn in. **His choice is 4**: "setting it to 4 gets about
+the right effect." On 21 December he confirmed it ("confirm the
+breath=4"), and 4 is built in: `BREATH_DEEP` in `src/50-sky.js`.
+
+### Something keeps pace
+
+From the brief ("something keeping pace just beyond the light"), and
+the next of the ideas put to Giles on 20 December 2026; he asked for
+it behind a flag, to be judged on a desktop with the other two.
+**It shows only with `#pace=1` in the address.**
+
+- **What it is**: while the sleeper stirs, something goes beside a
+  visitor who walks: ahead of them and to one side, about ten
+  metres off, some two thirds of the way from the middle of their
+  picture to its side, on a wide screen or an upright phone. It is
+  never seen. What
+  is seen is a furrow in the fog and in the mist on the ground,
+  along the way it has just gone: parted in the middle, heaped pale
+  to either side, ragged, a couple of metres wide and some six long,
+  closing over about five seconds.
+- **How it goes**: as the visitor goes. If they turn toward it, it
+  gives way and comes round to their side again. When they stop it
+  goes on for a moment (0.9 s) and stops, and the furrow closes.
+  After a long stop it may take the other side. Come within a few
+  metres, it is not there.
+- **It is a visitor's own**: two visitors do not see each other's.
+- **Not for a visitor who has asked for less motion.**
+- **Shown by a test** (`test/fog.json`): off unless asked for; and
+  asked for, that it keeps its distance, stops a moment after the
+  visitor, and closes. **Seen** in one pair of stills, the same
+  moment with it and without: a pale band across the ground at the
+  left of the picture, with a darker line in it, and nothing where
+  it is switched off (those stills were taken turned toward it, and
+  are superseded: see the last point). Whether it is noticed moving, and whether it
+  reads as something keeping pace, cannot be told from stills.
+- **What it costs**: with the flag, five more sums for each of the
+  six places a painted point asks about the fog. Without it,
+  nothing but one comparison.
+- **Every number is a first guess.**
+- **As first built it could not be seen**, and Giles said so on
+  20 December 2026 (`#pace=1&clock=0`). Two causes, both found by
+  taking the picture a walker has, where the first stills were taken
+  turned toward it. It was six metres ahead and five aside, which is
+  just past the side of a desktop's picture and well past a phone's.
+  And the ground within nine metres of a visitor has almost no fog
+  on it to part, while further off the thick of the fog was not
+  parted at all. Now it is placed by the width of the picture, and
+  where it has gone the ground is bare of fog however thick the fog
+  hangs. Seen in stills from a walker's eye, walking north at a
+  stirring: a strip of bare brown ground in the pale fog, ahead and
+  to the left, and nothing with it off. Not seen moving. It also now
+  goes faster than a visitor runs (7 metres a second), where before
+  a runner left it behind.
+- **Kept.** Giles saw it so on 20 December 2026: "That works. Let's
+  keep it." It is on for everybody.
+
+### Something goes over (was "Something passes over")
+
+**As it is now**, at Giles's asking on 20 December 2026, when the
+slow circling described below could not be seen at all: "I think we
+should try making it much faster. The impact we want to get is of
+something swooping fast over the viewer's head. So just once,
+lasting less than a second."
+
+- **What it is**: once in each stirring, the same formless dimming,
+  now going fast and straight. It begins 25 m behind the visitor,
+  goes over their head and on the way they are looking (up to 26
+  degrees to one side), and is gone into the fog 42 m ahead: 75
+  metres a second, so nine tenths of a second in all and about a
+  quarter of a second overhead. It is more than twice as deep as the
+  circling was, since it has so little time to be noticed in.
+- **When**: at one moment in each stirring, at least twelve seconds
+  from either end of it, worked out from the clock as the stirring
+  is; so everybody on the moor has it at the same moment, each over
+  their own head. From `#clock=0` the first is 66 seconds after the
+  page opens. A page that is not being drawn at that moment misses
+  it.
+- **Not for a visitor who has asked for less motion.**
+- **Shown by a test** (`test/fog.json`): off unless asked for;
+  nothing before its moment; at its moment it goes over the visitor,
+  deep, in under a second; it does not come again in that stirring;
+  and the moment is always inside a stirring. **Seen** as six stills
+  through one pass, from a walker's eye: the ground at the visitor's
+  feet goes dark, the dark runs away ahead and greys the fog and the
+  stones it crosses, and it is gone. In the last still there is a
+  soft grey patch in the fog ahead, between two tall stones, as it
+  fades: the nearest it comes to being a thing. Not seen moving.
+- **Every number is a first guess.**
+- **Kept, and no longer shelved.** Giles saw it so on 20 December
+  2026: "Yes, that's good. Unshelved and we'll keep it like that."
+  It is on for everybody.
+
+What follows is the first form, the slow circling, kept as the
+record of what was tried. Its code is gone.
+
+
+Giles's idea, 20 December 2026: "a circling flying predator is
+inherently unnerving. So perhaps a moving shadow, as if cast by a
+large bird or dragon or something overhead?" The brief's first rule
+is that it is never seen, "not a shape, not a shadow in the mist",
+and that was put to him. What he agreed: "a formless dimming that
+passes over", "definitely not something clear". Built as a trial
+the same day, and two films of it sent to him. **He then shelved
+it** ("let's shelve that for a bit"), without saying what he made of
+it. It is in the source and switched off: it shows only with
+`#shade=1` in the address (with the clock, `#clock=0&shade=1`).
+What follows is the trial as it was built.
+
+- **What it is**: while the sleeper stirs, a patch some eighteen
+  metres across where the day is taken out of the ground, of
+  whatever stands, and of the fog between. It has no edge and no
+  outline, and its extent wavers. Nothing says what casts it, and
+  everything else in the place points under the hill.
+- **Nothing is lit**, here or anywhere in the place: the dimming is
+  painted by the same shaders as the rest, and the lanterns and the
+  dreams in the doors are not dimmed.
+- **How it moves**: round and round, once in about twenty seconds,
+  wide and then close (from 26 m out to 2 m, over about fifty
+  seconds), and slowest when it is closest. It goes by the clock, so
+  two visitors see it turn together. What it goes round is a spot
+  half way between the middle stone and the visitor, which follows
+  them slowly: so sooner or later it is over them.
+- **When** (if it is switched on): only while the sleeper stirs.
+  Not at all for a visitor who has asked for less motion.
+- **Shown by a test** (`test/fog.json`): off unless asked for; and
+  asked for, none while the sleeper sleeps; while it stirs, within a minute it is within five metres
+  of a visitor by the middle stone. **Seen**, as sheets of stills
+  from two films: in shut fog it is plain, as the light going from
+  the ground and the stones and coming back; with the fog parted it
+  is faint. Whether it reads as something passing over, and not as
+  the weather, is for Giles to say from the films.
+- **Every number is a first guess**: its size, how deep it is, how
+  fast it turns, and that it comes only at a stirring.
+
+**Looked at again, and too faint to see.** On 20 December 2026 Giles
+tried it on the page (`#shade=1&clock=0`) and saw nothing. It was
+there: measured on the page as he had it, the lower half of the
+picture went darker by up to a twelfth, over five to eight seconds,
+three times in three quarters of a minute. That is a change too slow
+and too slight for an eye to catch without something beside it to
+compare. So the number in the address now sets how deep it is, as
+for the breath: `#shade=3` is three times the first guess (at most
+4). Seen in stills at 2 and 3, over the visitor and ahead of them:
+plainly darker than at 1. Not seen moving. It is still shelved until
+he says otherwise.
 
 ## The fog
 
@@ -341,7 +662,9 @@ seen in the pictures the two-browser test takes.)
 Each of these is small, comes after the fog works, and is shown to
 Giles as a picture before it is kept.
 
-- **Carvings** on the middle stone and on two of the tall ones:
+- (**Withdrawn by Giles on 21 December 2026**: no carvings are to
+  be added and nothing is to become words. "Trials", above, says
+  why. What was planned:) **Carvings** on the middle stone and on two of the tall ones:
   lines that branch like roots, and one worn head with leaves. The
   one that becomes words does so after a visitor has stood close and
   looked at it for between one and two minutes, for a few seconds,
@@ -381,7 +704,7 @@ to the public before the last. **Steps 1 to 5 were built together on
 4. **The portals**: the gate, the barrow, the one in the parting;
    arriving; the pictures.
 5. **The people**: cloaks and lanterns in this hand.
-6. **The rest**: carvings, what people left, the far light.
+6. **The rest**: what people left, the far light. (Carvings were to be here; Giles withdrew them on 21 December 2026.)
 7. **The sound.**
 8. **Finishing**: less motion; phones again; `docs/DESIGN.md`
    written again as the account of the place; the other sites'

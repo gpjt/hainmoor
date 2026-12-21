@@ -21,11 +21,13 @@ const GLOW = new THREE.Vector3(-0.25, 0, -1).normalize();        // where the ha
 const SHUT = 0.115, PARTED = 0.024;                               // how thick the fog is, shut and parted
 // What every shader is told each frame (fogFrame in 50-sky.js): how far the fog has parted (0 shut, 1 parted), how thick it
 // is, where the eye is, the time, how far the wind has carried the fog (in metres, east and south), how much the sleeper
-// stirs, and the colour of the dream at the end of the barrow.
-const U = { uNoise: { value: noiseTex }, uPart: { value: 0 }, uDens: { value: SHUT }, uEye: { value: new THREE.Vector3() }, uGlow: { value: GLOW }, uTime: { value: 0 }, uBlown: { value: new THREE.Vector2() }, uStir: { value: 0 }, uDream: { value: new THREE.Color(0.9, 0.2, 0.6) } };
+// stirs, how far its breath has drawn the fog in (uBreath, 1 in to -1 out), the furrow of what keeps pace with a walker (uPace, uTrail), where the dimming that passes over is and how deep (uShade: east, south, depth), and the colour of the dream at the
+// end of the barrow.
+const U = { uNoise: { value: noiseTex }, uPart: { value: 0 }, uDens: { value: SHUT }, uEye: { value: new THREE.Vector3() }, uGlow: { value: GLOW }, uTime: { value: 0 }, uBlown: { value: new THREE.Vector2() }, uShade: { value: new THREE.Vector3() }, uBreath: { value: 0 }, uLean: { value: 0 },
+  uPace: { value: 0 }, uTrail: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uStir: { value: 0 }, uDream: { value: new THREE.Color(0.9, 0.2, 0.6) } };
 
 const COMMON = /* glsl */`
-uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir; uniform vec3 uEye, uGlow; uniform vec2 uBlown;
+uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir, uBreath, uPace; uniform vec3 uTrail[6]; uniform vec3 uEye, uGlow, uShade; uniform vec2 uBlown;
 vec4 cell(vec2 p) { return texture2D(uNoise, (floor(p) + 0.5) / 256.0); }
 vec4 soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(uNoise, (i + f + 0.5) / 256.0); }
 float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * soft(p).r; p = p * 2.03 + vec2(17.1, 9.2); a *= 0.5; } return s / 0.9375; }
@@ -44,14 +46,33 @@ vec3 paper(vec3 d) {
   col = mix(col, vec3(0.50, 0.58, 0.24), clamp(vein, 0.0, 1.0) * uPart * (0.06 + 0.42 * toward) * smoothstep(0.05, 0.35, d.y));
   return col;
 }
+// What keeps pace with a walker is never seen. What is seen is the fog and the mist on the ground parted along the way it
+// has just gone, heaped to either side, and closing again behind it: a furrow, ragged, a couple of metres wide. uTrail:
+// where it is now and five spots it has been, each with how far the fog there is still parted. furrow(): over a spot, how
+// far the fog is parted (x) and how much of it is heaped there (y), each 0 to 1.
+vec2 furrow(vec2 p) {
+  if (uPace < 0.002) return vec2(0.0);
+  vec2 g = vec2(0.0); float ragged = 0.75 + 0.6 * soft(p * 0.45 + 11.0).g;
+  for (int i = 0; i < 5; i++) {
+    vec2 a = uTrail[i].xy, ab = uTrail[i + 1].xy - a; float h = clamp(dot(p - a, ab) / max(dot(ab, ab), 0.0001), 0.0, 1.0), d = length(p - a - ab * h) / (1.1 * ragged);
+    g = max(g, mix(uTrail[i].z, uTrail[i + 1].z, h) * vec2(exp(-d * d), exp(-(d - 1.7) * (d - 1.7) * 2.5)));
+  }
+  return g * uPace;
+}
+// The sleeper's breath. While it stirs the fog is drawn in toward the middle stone and let out again: the fog that is seen
+// at a spot is the fog from further out, or from further in. Most at twelve metres from the stone, where it comes and goes
+// three and a half metres; nothing far out. drawn(): where the fog now at a spot would be lying, had nothing breathed.
+vec2 drawn(vec2 p) { return p * (1.0 + max(uBreath * 0.29 * exp(1.0 - length(p) / 12.0), -0.85)); }       // (held, so that a deep breath cannot fold the fog through the stone)
 // How thick the fog is at a point in the air: about 1, taking one place with another. It lies in banks some twenty-five
 // metres across, and in them are wisps: thin layers one above another, drawn out along the wind. All of it goes with the
 // wind (uBlown), the wisps faster than the banks, so that no shape lasts.
 float thick(vec3 q) {
+  float gathered = max(1.0 + 0.3 * uBreath * exp(-dot(q.xz, q.xz) / 400.0), 0.15) * (1.0 - 0.85 * furrow(q.xz).x);          // drawn in, there is more of it about the stone; and less where something has just gone through it
+  q.xz = drawn(q.xz);
   float bank = soft((q.xz - uBlown) * 0.040 + vec2(3.0, 7.0)).r * 0.65 + soft((q.xz - uBlown * 1.3) * 0.095 + vec2(31.0, 5.0)).g * 0.35;
   float along = dot(q.xz - uBlown * 1.7, vec2(0.97, 0.24)), across = dot(q.xz, vec2(-0.24, 0.97));
   float wisp = soft(vec2(along * 0.19 + across * 0.05, q.y * 0.5 + across * 0.17 + bank * 2.2) + vec2(60.0, 22.0)).b;       // the layers rise and dip with the banks
-  return 0.30 + 1.2 * smoothstep(0.30, 0.70, bank) + 1.1 * (wisp - 0.5);
+  return (0.30 + 1.2 * smoothstep(0.30, 0.70, bank) + 1.1 * (wisp - 0.5)) * gathered;
 }
 // How much of the paper has come through between the eye and a point: the fog that lies along the way there, taken at
 // four distances from the eye. So a bank that passes between the eye and a stone takes the stone, and the ground behind it.
@@ -65,9 +86,24 @@ float washed(vec3 p) {
 // grass and the feet of the stones as they pass. up: how far above the ground the point is. Seen from a standing height,
 // the further off the ground is the more of the mist lies along the way to it.
 float lying(vec3 p, float up) {
-  vec2 q = p.xz - uBlown * 1.4; float along = dot(q, vec2(0.97, 0.24)), across = dot(q, vec2(-0.24, 0.97)), d = length(p - uEye);
+  vec2 q = drawn(p.xz) - uBlown * 1.4; float along = dot(q, vec2(0.97, 0.24)), across = dot(q, vec2(-0.24, 0.97)), d = length(p - uEye);
   float n = soft(vec2(along * 0.07, across * 0.20) + 80.0).a * 0.6 + soft(vec2(along * 0.17, across * 0.45) + 15.0).r * 0.4;
-  return smoothstep(0.42, 0.72, n) * exp(-max(up, 0.0) * 1.6) * smoothstep(1.5, 6.0, d) * min(d * 0.10, 1.6) * mix(1.0, 0.35, uPart);
+  vec2 f = furrow(p.xz);
+  return max(smoothstep(0.42, 0.72, n) * (1.0 - f.x), 0.9 * f.y) * exp(-max(up, 0.0) * 1.6) * smoothstep(1.5, 6.0, d) * min(d * 0.10, 1.6) * mix(1.0, 0.35, uPart);
+}
+// The dimming that passes over while the sleeper stirs, as if something large had come between the moor and the day. It is
+// never a shape: a patch some eighteen metres across with no edge to it, never the same from one moment to the next. Nothing
+// here is lit, so it is painted: the day is taken out of the ground, of whatever stands, and of the fog that lies along the
+// way from the eye. over(): how deep it is above a spot. dimmed(): a colour at a point, seen through it.
+float over(vec2 p) {
+  vec2 v = p - uShade.xy; float r = length(v) / (9.0 * (0.7 + 0.6 * soft(v * 0.11 + vec2(uTime * 0.07, 5.0)).r));
+  return uShade.z * exp(-r * r * 0.9);
+}
+vec3 dimmed(vec3 c, vec3 p) {
+  if (uShade.z < 0.002) return c;
+  vec3 v = p - uEye; float d = length(v); vec2 by = v.xz / max(d, 0.001);
+  float s = 0.45 * over(p.xz) + 0.30 * over(uEye.xz + by * min(d, 9.0)) + 0.25 * over(uEye.xz + by * min(d, 22.0));
+  return c * mix(vec3(1.0), vec3(0.60, 0.63, 0.70), min(s, 1.0)) * (1.0 - 0.3 * clamp(s - 1.0, 0.0, 1.0));       // (it is deeper than the tint alone goes: SHADE.deep in 50-sky.js)
 }
 `;
 
@@ -98,9 +134,10 @@ function groundMaterial(mound, path) {
         float worn = texture2D(uPath, vP.xz / 96.0 + 0.5).r * (0.5 + 0.5 * fbm(vP.xz * 1.3 + 9.0));
         col = mix(col, vec3(0.40, 0.33, 0.26), worn * 0.85);
         // The mist lies on the ground: far land goes to paper sooner than what stands on it, so no colour ends in a line.
-        float far = length(vP - uEye), w = washed(vP); w = 1.0 - (1.0 - w) * exp(-max(far - 9.0, 0.0) * 0.075 * (0.7 + 0.6 * fbm((vP.xz - uBlown * 1.4) * 0.11 + 33.0))) * exp(-lying(vP, 0.0));
+        float far = length(vP - uEye), w = washed(vP); w = 1.0 - (1.0 - w) * exp(-max(far - 9.0, 0.0) * 0.075 * (1.0 - furrow(vP.xz).x) * (0.7 + 0.6 * fbm((drawn(vP.xz) - uBlown * 1.4) * 0.11 + 33.0))) * exp(-lying(vP, 0.0));
+        vec2 gone = furrow(vP.xz); w = mix(w * (1.0 - 0.8 * gone.x), 1.0, 0.45 * gone.y * (1.0 - gone.x));       // where something has just gone the ground is bare of fog, however thick it hangs, and the fog is heaped pale to either side
         vec3 d = normalize(vP - uEye);
-        gl_FragColor = vec4(mix(col, paper(vec3(d.x, 0.02, d.z)), w), w);
+        gl_FragColor = vec4(dimmed(mix(col, paper(vec3(d.x, 0.02, d.z)), w), vP), w);
       }` });
 }
 
@@ -116,11 +153,16 @@ function groundMaterial(mound, path) {
 const standMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
   vertexShader: /* glsl */`
     attribute vec3 aLocal, aPig; attribute vec4 aWash, aGrow; varying vec3 vP, vN, vL, vPig; varying vec4 vWash, vGrow;
-    uniform vec3 uEye;
+    uniform vec3 uEye; uniform float uLean, uTime, uStir;
     void main() {
-      vec4 w = modelMatrix * vec4(position, 1.0);
-      if (aWash.w > 0.5) { vec2 d = w.xz - uEye.xz; float l = max(length(d), 0.001); w.xz = uEye.xz + d * (sqrt(l * l + 256.0) / l); }       // the forest that was is never reached: it draws back from whoever walks toward it, and is never nearer than sixteen metres
-      vP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vL = aLocal; vPig = aPig; vWash = aWash; vGrow = aGrow; gl_Position = projectionMatrix * viewMatrix * w;
+      vec4 w = modelMatrix * vec4(position, 1.0); vWash = aWash;
+      if (aWash.w > 0.5 && aWash.w < 1.5) { vec2 d = w.xz - uEye.xz; float l = max(length(d), 0.001); w.xz = uEye.xz + d * (sqrt(l * l + 256.0) / l); }       // the forest that was is never reached: it draws back from whoever walks toward it, and is never nearer than sixteen metres
+      else if (aWash.w < 2.5 && aWash.w > 1.5) {            // a rag: it hangs from where it is tied (aLocal.y is how far below that), and the wind has it. When the sleeper stirs the wind drops, and it hangs; or, if that is being tried, it lifts toward the middle stone
+        float hang = -aLocal.y, blow = 1.0 - 0.85 * uStir, phase = w.x * 3.1 + w.z * 2.3;
+        w.xz += vec2(0.97, 0.24) * hang * blow * (0.30 + 0.20 * sin(uTime * 2.6 + phase) + 0.09 * sin(uTime * 5.3 + phase * 1.7)); w.y += hang * blow * 0.12;
+        w.xz -= normalize(w.xz) * (0.3 * hang + 0.7 * hang * hang) * uLean; w.y += 0.55 * hang * hang * uLean;       // lifting more toward its free end, as cloth does
+      }
+      vP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vL = aLocal; vPig = aPig; vGrow = aGrow; gl_Position = projectionMatrix * viewMatrix * w;
     }`,
   fragmentShader: /* glsl */`
     precision highp float; varying vec3 vP, vN, vL, vPig; varying vec4 vWash, vGrow; ${COMMON}
@@ -140,8 +182,8 @@ const standMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
       float foot = (1.0 - smoothstep(0.0, vWash.y * (0.6 + 0.9 * fbm((vP.xz - uBlown) * 0.35 + vP.y * 0.2)), vP.y - vWash.x)) * smoothstep(5.0, 20.0, off);       // far off: close to, a thing stands on the ground
       w = 1.0 - (1.0 - w) * exp(-lying(vP, vP.y - vWash.x));
       w = clamp(w + foot * (0.25 + 0.75 * w) * 0.9, 0.0, 1.0) * mix(vGrow.z, vGrow.w, uPart);
-      if (vWash.w > 0.5) w = mix(1.0, w, smoothstep(0.0, 1.0, uPart));                                   // the forest that was: not there at all until the fog parts
-      gl_FragColor = vec4(mix(col, paper(d), w), w);
+      if (vWash.w > 0.5 && vWash.w < 1.5) w = mix(1.0, w, smoothstep(0.0, 1.0, uPart));                // the forest that was: not there at all until the fog parts
+      gl_FragColor = vec4(dimmed(mix(col, paper(d), w), vP), w);
     }` });
 
 // --- under the mound -------------------------------------------------------------------

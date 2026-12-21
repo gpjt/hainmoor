@@ -15,7 +15,7 @@ function buildSky() {
         gl_Position = projectionMatrix * vec4(mv.xyz, 1.0);
         gl_Position.z = gl_Position.w;                     // and always at the far plane
       }`,
-    fragmentShader: /* glsl */`precision highp float; varying vec3 vDir; ${COMMON} void main() { gl_FragColor = vec4(paper(normalize(vDir)), 1.0); }` });
+    fragmentShader: /* glsl */`precision highp float; varying vec3 vDir; ${COMMON} void main() { vec3 d = normalize(vDir); gl_FragColor = vec4(dimmed(paper(d), uEye + d * 40.0), 1.0); }` });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), mat); dome.frustumCulled = false; dome.renderOrder = -1000; scene.add(dome);
 }
 
@@ -23,9 +23,82 @@ function buildSky() {
 // Time is cut into turns of three minutes. In each, from a seed made of the turn's number, the sleeper stirs once, for
 // between 60 and 90 seconds. How much it stirs at clock time t, from 0 to 1: it comes on over six seconds and goes over eight.
 const TURN = 180;
-function stirring(t) {
-  const k = Math.floor(t / TURN), r = mulberry32(k * 7919 + 17), long = 60 + r() * 30, from = 8 + r() * (TURN - long - 16), at = t - k * TURN - from;
-  return at <= 0 || at >= long ? 0 : Math.min(1, at / 6, (long - at) / 8);
+// turn(t): the turn that clock time t is in: its number, when its stirring begins, how long that lasts, and the one moment
+// in it, not near either end, when something goes over (the dimming, below).
+function turn(t) {
+  const k = Math.floor(t / TURN), r = mulberry32(k * 7919 + 17), long = 60 + r() * 30, from = k * TURN + 8 + r() * (TURN - long - 16);
+  return { k, long, from, swoop: from + 12 + r() * (long - 24) };
+}
+function stirring(t) { const u = turn(t), at = t - u.from; return at <= 0 || at >= u.long ? 0 : Math.min(1, at / 6, (u.long - at) / 8); }
+
+// --- the breath ---------------------------------------------------------------------------
+// While the sleeper stirs the wind has dropped, and the fog that hangs is drawn in toward the middle stone and let out
+// again, as slowly as something very large breathes asleep: once in eleven seconds, in for five, held for one, out for
+// five. It goes by the clock, so two visitors see it together. breathing(t): 1 drawn in, -1 let out.
+// deep: how far, against the first build of it, which was too faint to see: Giles tried depths in his own browser and chose
+// four (docs/REMAKE.md, "The fog breathes").
+const BREATH = 11, BREATH_DEEP = 4;
+function breathing(t) { const f = (((t % BREATH) + BREATH) % BREATH) / BREATH; return f < 0.45 ? -Math.cos(PI * f / 0.45) : f < 0.55 ? 1 : Math.cos(PI * (f - 0.55) / 0.45); }
+
+// --- what keeps pace ------------------------------------------------------------------------
+// While the sleeper stirs, something goes beside a visitor who walks: ahead of them and to one side, about ten metres off,
+// toward the edge of what they see. It is never seen. What is seen is the furrow it leaves in the fog (furrow() in 10-paint.js).
+// It goes as they go and gives way if they turn toward it; when they stop it goes on for a moment and stops too, and the
+// furrow closes. It is a visitor's own: nobody else sees it. Not for a visitor who has asked for less motion.
+// Where it goes is worked out from how wide the visitor's picture is. As first built it was six metres ahead and five aside,
+// which on a desktop is just past the side of the picture and on a phone held upright is well past it: Giles could not see
+// it. It is now ten metres off and about two thirds of the way from the middle of the picture to its side; and it goes
+// faster than a visitor runs, where before a runner left it behind.
+const PACE = { far: 10, out: 0.62, speed: 7, lag: 0.9, opens: 1, closes: 4, lasts: 5, drop: 1.3 };
+function paceFrame(dt) {
+  const k = fog.pace, T = U.uTrail.value;
+  if (dt > 0) {
+    const mx = P.x - k.px, mz = P.z - k.pz, m = Math.hypot(mx, mz); k.px = P.x; k.pz = P.z; k.t += dt;
+    if (m > 1.5) { k.placed = false; k.idle = 99; }                                 // the visitor was put somewhere else: begin again
+    else if (m > 0.3 * dt) {                                                        // walking: it takes the visitor's way, and after a long stop it may take the other side
+      if (k.idle > 6) k.side = Math.sin(wallClock() * 1.7) > 0 ? 1 : -1;
+      k.idle = 0; const f = Math.min(1, dt * 4), dx = k.dx + (mx / m - k.dx) * f, dz = k.dz + (mz / m - k.dz) * f, l = Math.hypot(dx, dz) || 1; k.dx = dx / l; k.dz = dz / l;
+    } else k.idle += dt;
+    const bear = PACE.out * Math.atan(Math.tan(camera.fov * PI / 360) * camera.aspect), ahead = PACE.far * Math.cos(bear), aside = PACE.far * Math.sin(bear);
+    const tx = P.x + k.dx * ahead - k.dz * k.side * aside, tz = P.z + k.dz * ahead + k.dx * k.side * aside;
+    let ex = tx - k.x, ez = tz - k.z, e = Math.hypot(ex, ez);
+    if (!k.placed || e > 25) { k.x = tx; k.z = tz; k.s = 0; k.trail.length = 0; k.placed = true; e = 0; }
+    const step = k.idle < PACE.lag ? Math.min(e, Math.min(PACE.speed, e / 0.6) * dt) : 0;       // it stops a beat after they do
+    if (e > 1e-4) { k.x += ex / e * step; k.z += ez / e * step; }
+    k.going = step / dt;
+    k.s = clamp(k.s + (k.going > 0.6 ? dt / PACE.opens : -dt / PACE.closes), 0, 1);
+    const h = k.trail[0];
+    if (!h || Math.hypot(k.x - h.x, k.z - h.z) > PACE.drop) { k.trail.unshift({ x: k.x, z: k.z, t: k.t, s: k.s }); if (k.trail.length > 5) k.trail.length = 5; }
+  }
+  T[0].set(k.x, k.z, k.s);
+  for (let i = 1; i < 6; i++) { const p = k.trail[i - 1]; if (p) T[i].set(p.x, p.z, p.s * clamp(1 - (k.t - p.t) / PACE.lasts, 0, 1)); else T[i].set(T[i - 1].x, T[i - 1].y, 0); }
+  k.shown = REDUCED ? 0 : fog.stir * smoothstep(2.5, 5.5, Math.hypot(k.x - P.x, k.z - P.z));       // come too near, it is not there
+  U.uPace.value = k.shown;
+}
+
+// --- the dimming that passes over -----------------------------------------------------------
+// Once in each stirring something goes over a visitor's head, fast: a dimming with no shape (over() in 10-paint.js) that
+// comes from behind them, is on them, and is gone into the fog ahead, all in under a second. Its moment is the clock's, so
+// everybody has it at once; where it goes is each visitor's own, over their own head and the way they are looking, a
+// little to one side. It is never seen for what it is, and it is not there for a visitor who has asked for less motion.
+// As first built it went round and round slowly, and Giles could not see it at all; this is what he asked for instead
+// (docs/REMAKE.md).
+// speed: metres a second. from, to: how far behind the visitor it begins and how far ahead it ends. aside: how far off
+// the way they look it may go, in radians.
+const SHADE = { speed: 75, from: 25, to: 42, aside: 0.45, deep: 2.2 };
+function shadeFrame(dt) {
+  const s = fog.shade, u = turn(wallClock()), late = wallClock() - u.swoop;
+  if (!REDUCED && s.turn !== u.k && late >= 0 && late < 0.5) {             // its moment: once, and not at all if the page was not looking
+    const a = P.yaw + (mulberry32(u.k * 31 + 5)() - 0.5) * 2 * SHADE.aside;
+    Object.assign(s, { turn: u.k, going: true, age: 0, ox: P.x, oz: P.z, dx: -Math.sin(a), dz: -Math.cos(a) });
+  }
+  s.deep = 0;
+  if (s.going) {
+    s.age += dt; const d = s.age * SHADE.speed - SHADE.from; s.x = s.ox + s.dx * d; s.z = s.oz + s.dz * d;
+    if (d > SHADE.to) s.going = false;
+    else s.deep = SHADE.deep * smoothstep(-SHADE.from, 8 - SHADE.from, d) * (1 - smoothstep(SHADE.to - 12, SHADE.to, d)) * fog.stir * fog.stir * (3 - 2 * fog.stir);
+  }
+  U.uShade.value.set(s.x, s.z, s.deep);
 }
 
 // --- the parting: a visitor's own ----------------------------------------------------------
@@ -33,7 +106,8 @@ function stirring(t) {
 // takes about fifteen seconds to open. Once open it stays while they are in the ring, and shuts when the stirring ends, or
 // when they walk out: over eighteen seconds then, which is time enough to reach the door that was seen from the stone, at
 // a walk and not dawdling (75-portals.js). fog.held: a test, or a picture, holds it at a value.
-const fog = { part: 0, stir: 0, still: 0, held: null, x: 0, z: 0, eased: 0, blown: 0 };
+const fog = { part: 0, stir: 0, still: 0, held: null, x: 0, z: 0, eased: 0, blown: 0, breath: 0,
+  pace: { x: 0, z: 0, s: 0, px: 0, pz: 0, dx: 0, dz: -1, side: 1, idle: 99, t: 0, going: 0, shown: 0, placed: false, trail: [] }, shade: { x: 0, z: 0, deep: 0, going: false, age: 0, turn: null } };
 // The wind: from the west and a little north, as the thorn is bent. It comes in gusts (the sound of it goes by the same
 // gusts, 90-player.js), it carries the fog, and it drops when the sleeper stirs: the fog then hangs. fog.blown: how far the
 // wind has carried the fog, in metres.
@@ -53,6 +127,11 @@ function fogFrame(dt) {
   U.uPart.value = p; U.uDens.value = (lerp(SHUT, PARTED, p) * breath + close * close * 0.25) * (1 - 0.85 * under);
   if (!REDUCED) fog.blown += windSpeed(clock, fog.stir) * dt;                                                    // for somebody who has asked for less motion the fog stands
   U.uBlown.value.set(WIND[0] * fog.blown, WIND[1] * fog.blown);
+  shadeFrame(dt); paceFrame(dt);
+  // While the sleeper stirs, what hangs or burns leans toward the middle stone; and the fog breathes. Neither for a visitor
+  // who has asked for less motion.
+  U.uLean.value = REDUCED ? 0 : fog.stir * fog.stir * (3 - 2 * fog.stir);
+  fog.breath = REDUCED ? 0 : breathing(wallClock()) * fog.stir * fog.stir * (3 - 2 * fog.stir); U.uBreath.value = fog.breath * BREATH_DEEP;
   U.uEye.value.copy(camera.position); U.uTime.value = REDUCED ? 0 : clock; U.uStir.value = REDUCED ? 0 : fog.stir;
   if (forestMesh) forestMesh.visible = p > 0.003;
 }
