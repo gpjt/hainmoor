@@ -61,7 +61,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   verdict in his words: read it before adding anything of the kind,
   and note that he withdrew carvings and words). What he kept is in
   `src/50-sky.js` and `src/65-signs.js`. Also, and `__dbg.view` takes
-  `part` (0 to 1, to hold the fog) and `clock` for a picture.
+  `part` (0 to 1, to hold the fog) and `clock` for a picture. Since
+  then, the same day: under the mound there is no fog, but the moor
+  seen from in there is still in fog; and in the parting there is a
+  far house with a lit window, to the south (`docs/REMAKE.md`, "The
+  far light", which also says why nothing painted may claim to be
+  less fog than lies on it).
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.

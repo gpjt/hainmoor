@@ -80,8 +80,8 @@ const SHEET_FRAG = /* glsl */`
       float flick = 1.0 - 0.12 * uStir * soft(vec2(uTime * 9.0, 3.0)).r;
       float rim = exp(-max(min(uSize.x * 0.5 - abs(d.x), min(d.y, uSize.y - d.y)), 0.0) * 9.0);
       vec3 col = mix(uTint * (0.25 + 0.2 * fbm(d * 1.3 + uTime * 0.1)), mix(pic, uTint, 0.12) * 1.2, uHas) * (0.8 + 0.4 * fbm(d * 2.0 + uTime * 0.2)) * flick + uTint * rim * 0.5;
-      float f = w * mix(mix(0.6, 0.3, uPart), 1.0, smoothstep(14.0, 32.0, length(vP - uEye)));       // from out on the moor the fog takes it as it takes the mouth it is seen through
-      gl_FragColor = vec4(mix(col, pap, f), 0.4);
+      float f = w * mix(mix(0.6, 0.3, uPart), 1.0, smoothstep(10.0, 22.0, length(vP - uEye)));       // from out on the moor the fog takes it as it takes the mouth it is seen through
+      gl_FragColor = vec4(mix(col, pap, f), mix(0.4, 1.0, f));       // as the fog takes it, it is paper as the rest is: a dream that kept itself sharp in the fog had its edge drawn where nothing else could be seen
     } else {
       // A dream in the haze: a stain of another place's colours, there only while the fog is parted.
       vec3 col = mix(pap, pic * 1.05, 0.78) + uTint * 0.05;

@@ -15,7 +15,7 @@ function buildSky() {
         gl_Position = projectionMatrix * vec4(mv.xyz, 1.0);
         gl_Position.z = gl_Position.w;                     // and always at the far plane
       }`,
-    fragmentShader: /* glsl */`precision highp float; varying vec3 vDir; ${COMMON} void main() { vec3 d = normalize(vDir); gl_FragColor = vec4(dimmed(paper(d), uEye + d * 40.0), 1.0); }` });
+    fragmentShader: /* glsl */`precision highp float; varying vec3 vDir; ${COMMON} void main() { vec3 d = normalize(vDir); gl_FragColor = vec4(dimmed(paper(d), uEye + d * 40.0), 1.0 - 0.9 * farLight(d).y); }` });       // (the far window is not let run as the rest of the sky is: it stays sharp)
   const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), mat); dome.frustumCulled = false; dome.renderOrder = -1000; scene.add(dome);
 }
 

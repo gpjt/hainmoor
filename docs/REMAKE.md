@@ -39,7 +39,11 @@ Agreed by Giles on 20 December 2026:
 Still asked, and built as proposed or not built:
 
 - **The safe place as a far light**, warm, low in the fog to the
-  south-east, seen only in the parting. Not answered, and not built.
+  south-east, seen only in the parting. Giles asked for it on 21
+  December 2026 ("Let's add on the far light"), and it is built
+  ("The far light", below): as a house with a lit window, since a
+  light alone he could not tell from a lantern. He has seen it in
+  his own browser: "That is exactly right, I think."
 - **A portal keeps its label**, as the shared code draws it. Not
   answered; it is as the shared code draws it.
 - **The sound is made in the page and comes late.** Not answered.
@@ -184,7 +188,8 @@ middle stone. A visitor's own east is +x and south is +z, as now.
   library is told to refuse any step further out, as it is now at
   86 m (`refuse`, read in `src/90-player.js`).
 - **The far light** has no place on the plan. It is drawn at a fixed
-  bearing, as the sky is.
+  bearing, as the sky is: 166 degrees round from north by east,
+  in the gap where the sixth of the tall stones is gone.
 
 ## Trials
 
@@ -573,6 +578,94 @@ passage, from outside and looking in. Shown by a test
 outside is pale with fog and the chamber's wall is dark. The test
 fails on the code as it was.
 
+**The far light.** The one kindly thing (`docs/BRIEF.md`, "A safe
+place that cannot be reached"): a lit window a long way off. Built on
+21 December 2026 at Giles's asking, and changed three times that day
+by what he saw. Of the last, in his own browser: "That is exactly
+right, I think", and he had it committed and deployed.
+
+- **It is a house, because a light alone is a lantern.** It was
+  first built as a small warm light with a glow round it. Giles, of
+  the stills: "it's not distinguishable from a yellow lantern. And
+  I'm not sure that tweaking the colour would help. Visitors will not
+  know the specific set of colours we use". So what tells it from a
+  lantern is its shape. Of three studies (a gabled house with one
+  window; a long low house with a window and an open door; the first
+  with smoke from its chimney) he chose the third: "Let's try 3".
+- **The window is not painted as the rest is.** Of the study: "the
+  light is wrong, because it fits the current aesthetic so it's not
+  clearly out of place. Maybe a bit hotter, candlelight rather than
+  firelighters?" And, having seen a candle yellow in his own
+  browser: "I think it can be even hotter yet." So it is close to
+  white, with only a little yellow in it, where the study had a flat
+  orange; it is sharp where everything else far off is let run (the
+  sky's shader gives it less paper: `src/50-sky.js`); its light
+  falls warm on the wall round it; and it is never quite steady.
+- **Outlines showing through the fog.** In his browser, as he ran
+  toward the house, "essentially four black squares appeared and
+  expanded then disappeared". That was not made to happen here, in
+  four tries (the tests' browser at three sizes, and system Chrome
+  drawing through Mesa). What found it was his own guess: "it might
+  be a case of outlines showing through the fog", because he had
+  just seen part of the outline of the barrow's doorway from across
+  the ring when the barrow itself could not be seen. That was made
+  to happen here at once, and it is in the deployed place too.
+  - **The cause, read in the source and shown by drawing the
+    doorway with and without the paper.** The paper pass draws a
+    dark edge where one thing ends and the next begins, and holds it
+    back only where the paint says a place is mostly paper. The
+    dream in the barrow said it was 40% paper however much fog lay
+    on it, so its edge was drawn when nothing else of the barrow
+    was. The far window said it was 10% paper, to stay sharp: so the
+    edge of any tree the fog had taken in front of it was drawn
+    across the panes. One such line through the window was seen in a
+    still.
+  - **What was done.** The dream in the barrow goes to paper as the
+    fog takes it (`src/75-portals.js`). The trees that were are not
+    drawn in front of the house (`farClear` in `src/10-paint.js`).
+    No edge is drawn on the sky, which the window is part of
+    (`paperMaterial`): an edge is the nearer thing's, and is still
+    drawn on it. The barrow's lining takes the fog sooner and has
+    the mist that lies on the ground, as its stones have.
+  - **Seen in stills**: the doorway from 30, 24, 18 and 13 m with no
+    stray line, and the window from the standpoint that had the
+    line, without it. The black squares themselves were never seen
+    here; he looked again after the change and said of the whole
+    "That is exactly right, I think".
+  - Also put right, with no evidence that it mattered: the house's
+    edges were written with `smoothstep`'s first edge the greater,
+    which GLSL leaves undefined.
+- **Where**: at a bearing and a height, not at a place (`FAR` in
+  `src/10-paint.js`): 166 degrees round from north, its foot two
+  degrees above the level, in the gap where a tall stone is gone.
+  Nobody comes nearer to it by walking, and a tall stone can stand in
+  front of it. It is about five and a half degrees wide: some 55
+  pixels on a desktop and 45 across a phone held upright, where the
+  window is a few pixels and its bars cannot be made out. Of its
+  size in his browser: "it was a decent size".
+- **When**: only in the parting. It comes with the square of how far
+  the fog has parted, so it is the last thing to show and the first
+  to go.
+- **How it is painted** (`farLight` in `src/10-paint.js`): the house
+  is a pale grey wash, as the trees that were are, with its foot in
+  the mist. It is in `paper()`, the colour that whatever the fog
+  takes goes to, so a tree wholly taken by the fog in front of it
+  does not cut a piece out of it. The ground takes `bare()`, the
+  paper without the house: it borrows the colour of the sky's edge at
+  its bearing, and the first build's glow showed on it in blocks
+  between the trees. (Found by looking closely at a still.)
+- **For a visitor who has asked for less motion** the candle is
+  steady and the smoke stands: both go by `uTime`, which stands.
+- **Seen in stills**: from the middle stone, wide and close, parted,
+  half parted and shut, and in a phone's shape.
+- **Shown by a test** (`test/fog.json`): looking closely, a pane of
+  the window is much brighter than the wall beside it with the fog
+  parted, there is neither with it shut, and it is the same from
+  three metres nearer.
+- **A thing to know**: a house with a chimney and a window of four
+  panes is plainly much later than the stones. The brief asks for
+  nothing of the modern world, and names "a lit window" itself.
+
 ## The portals
 
 - **The gate, to the Interstice, always.** The space between the two
@@ -728,6 +821,7 @@ to the public before the last. **Steps 1 to 5 were built together on
    arriving; the pictures.
 5. **The people**: cloaks and lanterns in this hand.
 6. **The rest**: what people left, the far light. (Carvings were to be here; Giles withdrew them on 21 December 2026.)
+   Both are built, and he has seen both.
 7. **The sound.**
 8. **Finishing**: less motion; phones again; `docs/DESIGN.md`
    written again as the account of the place; the other sites'
