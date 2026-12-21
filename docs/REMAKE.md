@@ -353,7 +353,9 @@ are then to be deployed and looked at full screen on a phone.
   Whether the fog is seen to go in and out, and not only to thicken
   and thin, cannot be told from stills.
 - **Every number is a first guess.** The sound does not breathe:
-  the wind's sound only drops, as before.
+  the wind's sound only drops, as before. (Since 21 December 2026
+  the warning has a breath of its own, which is not this one: "The
+  sound".)
 
 **As first built it is too faint.** Giles looked on 20 December 2026
 (`#breath=1&clock=0`) and saw no breath the first time and something
@@ -794,12 +796,289 @@ Giles as a picture before it is kept.
 
 ## The sound
 
-Made in the page from oscillators and noise, as the wind is now, with
-no recording. Shut: wind, and something low under it. At a stirring
-the wind drops. In the parting it opens into something brighter, and
-there are the sounds of a forest. Nobody who writes it can hear it,
-so it is built last, with its numbers gathered where Giles can change
-them from the address bar and say what is right.
+Made in the page from oscillators and noise, as the wind is, with no
+recording. Nobody who writes it can hear it: it is measured as it is
+built (levels, which notes, whether a thing happens at all), and Giles
+says what is right.
+
+**What it means (Giles, 21 December 2026).** The two voices disagree,
+and the sound has the reason the brief did not. The fog is the
+builders' work, and so is the dark sound in it: "the containment
+system telling us to run away". The parting is the sleeper getting
+through, and what is heard there is "the entity trying to coax us":
+lighter, and lovely, while what is seen (the rags leaning in, the
+thing overhead) is not. Neither explains the other. Three things he
+settled:
+
+- The lure "should have something subtly wrong with it": "occasional
+  slight but sudden surprising wobbles (mostly downwards) in pitch
+  while maintaining good relative intonation ... Think wobbly tape
+  drive."
+- The warning breathes in slow waves and never stops outside a
+  stirring.
+- For later, not now: "maybe the safe haven appears when the entity
+  is weaker -- outside the stirring." (The far house shows in the
+  parting, which by this reading is when the sleeper is strongest.)
+
+**A first pass was built and he has heard it as two files** (one
+stirring, with and without the wind), not yet in the place. His
+verdict, 21 December 2026: "the chord needs to be deeper, more
+brooding. Let's drop it an octave"; "both sounds are too synth-y";
+the sag "is a bit too subtle, I think we might even be able to handle
+a semitone"; and "apart from the pitch I think the returning chord
+lands well."
+
+**What is built now** (`src/88-sound.js`; he has not said which of
+the three ways is right, and none may be):
+
+- *The warning*, while the fog is shut: one minor chord (F minor), an
+  octave lower than the first and spread wide, dull, that breathes
+  and is struck again every 7 to 16 seconds, over a quiet muddle of
+  notes that belong to nothing and are out of tune with each other.
+- *At a stirring* the wind drops (as before) and the warning falters;
+  as the fog parts its bass (the Fs) goes from under it first.
+- *The lure*, in the parting: a choir on A flat major, which is what
+  is left of the chord without its bass, with E flat; and the birds
+  of the forest, far off and never in time. Every pitch in the lure
+  hangs from one control, so the sag moves all of it together and it stays in tune with
+  itself. The sag as Giles settled it by ear on 21 December 2026,
+  over three clips: 55 to 100 cents down; an eighth to six tenths of
+  a second falling and 1.6 to 3.3 seconds coming back, each anywhere
+  between the least and the most in the clip he approved ("That
+  works, both the timing, amount and the double-catch"); one in four
+  catches a second time; they come "at random intervals, mean 15s,
+  SD 3s". One in three goes up instead, by less (it was one in
+  five; he heard one and asked for more). And it does not come back
+  right: "We make the point it recovers to also follow a gaussian,
+  with the original note being the mean, but an SD of maybe 7 cents,
+  so that it never quite gets it right and sometimes underrecovers
+  and sometimes goes too far. I want the sleeping entity to be having
+  slight problems with the concept of objective time." It rests off
+  true until it next slips, and off true is measured from the note,
+  not from where it last rested, so it never wanders away. (Measured
+  in a clip: resting at 7, -9, 1, 2 and -3 cents where 5.8, -9.9,
+  1.5, 1.4 and -4.2 were asked for.) Seven cents was thought too
+  slight to hear beside the voices' own waver, and at his word it is
+  now 14. He chose the choir made the first way, `a`.
+- *The drums* (21 December 2026; Giles has heard them alone, not in
+  the place): "some very subtle, just at the edge of hearing, rhythm
+  under that. For some reason polyrhythm Tom Toms sounds plausible
+  for an entity whose preferred humans are hunter gatherers." They
+  are "the entity's thing, only audible during the stirring", and
+  fade in. Three skins struck by hand (E flat, A flat, C, low), each
+  on its own pulse: four, three and two and a half to a bar of 2.4
+  seconds, the last two a little out, so they never fall together
+  the same way twice; some strokes are left out. Each skin is a few
+  ringing parts set going by one push, with the slap of the hand.
+  They begin with the stirring, before the choir.
+- *The tape goes by the clock, and the drums are on it.* The sags
+  were each listener's own; they are now made from the number of the
+  stirring's turn, so two people at the stone hear the same slip at
+  the same moment. A slip drags the drumming as it drags the pitch:
+  the strokes are placed by how much tape has gone by. (Measured:
+  the drums rest at -15, 14 and -1 cents where the tape rests at
+  -12, 17 and 2; a beat after a slip is about a twentieth longer.)
+- *When the stirring ends* the chord comes back in one step, struck
+  hard.
+- It follows each visitor's own fog, so somebody who has not stood
+  still in the ring hears the warning falter and a little of the
+  choir, and no more.
+
+**The warning is now horns, not a chord** (21 December 2026).
+Giles: "I like the idea of using a carnyx", and then, of a recording
+he gave as a model: "it is just using single notes where we have
+chords. That actually works well! That sets an unsettling ground.
+Then there are others coming in with much higher pitched totally
+discordant notes ... The closer we can get to this, the better." The
+recordings are not ours and are not in the repository; what was
+taken from them is measurements of how such a horn sounds and the
+manner of the arrangement. No note of theirs is copied: ours are
+drawn at random each time, on tubes of our own choosing.
+
+- *The horn.* A bronze horn with no holes, made from a plain tone for
+  its note and, over it, every harmonic through a bell: the brass
+  grows faster than the note as it is blown harder, the bell and head
+  ring at their own places, noise shakes its loudness and pitch and
+  moves its colour. He heard a single one against a recording: "That
+  sounds good, right up to the slide up to the last note, which
+  sounds artificial." That slide was a quick break; a slow glide
+  (about 0.4 s) was tried next and was no better (below, "Fourth"
+  and "Fifth").
+- *The ground:* one long horn on one low note (69 Hz), blown in long
+  breaths of five to eight seconds that swell and die, every 10 to 18
+  seconds. A growl: there is more in its harmonics around 550 Hz than
+  in the note. It is one note, but never quite the same one, and it
+  does not hold still (below, "Third").
+- *Over it:* two shorter horns, high and seldom. Each can sound only
+  the notes of its own tube, and their tubes are not tuned to the
+  ground's or to each other's (4.6 and 7.3 semitones above), so the
+  discord is nobody's choice. They hold a note, waver on it by up to
+  a quarter-tone, and take a new breath for the next (below,
+  "Fifth").
+- *The returning chord is the ground blown as hard as it can be*:
+  full in a quarter of a second, and brassy with it.
+- `#chord=h` is this, and what there is with no flag. `#ground=`
+  moves all three horns (12 is where they are; 10 is two semitones
+  lower). `#highs=` is how much of the two high horns (1 as they
+  are, 0 none). The three chords below are still there to compare
+  (`#chord=a`, `b`, `c`).
+
+What he heard of the horns alone, and what each turned out to be
+(all 21 December 2026; the measurements are of rendered files, since
+nothing here can be heard by the one building it):
+
+- First: "That's sounding quite close. Both horns sound muffled,
+  though, and perhaps we're clipping? Theres also an artificial
+  sounding slide at about 1m". *Muffled:* the ground horn was also
+  going out through the old chord's dulling filter, four times as
+  loud as by its own way, and the high horns had almost no brass
+  unless blown hard. *Clipping:* nothing was cut off, but the horn's
+  wave was one tall spike a turn and the thing that holds the music's
+  loudest moments down was clamping it by up to 20 dB. *The slide:* a
+  high horn sliding over two notes of its tube at once, a sixth in
+  under half a second. A high horn now slides only to the next note
+  of its tube, and only high on it where they are close; to anything
+  else it takes a new breath.
+- Second: "Still sounding a bit muffled. Is there also a quiet
+  underlying hiss?", and then: "the last recording sounded a bit like
+  a very old much played vinyl of what we want". The hiss was the
+  murmur left from the first pass (noise in drifting bands and faint
+  notes out of tune, under the chord): "drop the hiss and keep the
+  breath", so under the horns there is none (it is still under the
+  chords). The rest, by measuring ours note for note against notes of
+  such horns: the high horns were ten decibels quieter than the
+  ground where in the model they are as loud or louder, and had
+  nothing above their fifth harmonic; a note began with no burst of
+  air; the ground's loudness and pitch shook more than a horn's do
+  (the pitch flutter was a mistake carried over from a damaged file);
+  and with its harmonics begun at scattered points the ground had
+  lost its buzz. All five were changed.
+- Third: "The burst of air should go, I think, and the high horn is
+  too bright. The muffled feeling is gone, though, and the bass
+  sounds right. But maybe it needs more pitch variation?" The burst
+  is gone. The high horns have less in their upper harmonics and a
+  narrower ring (one, at 1,200 Hz), which by measurement puts them
+  about where the horns measured are, where before they were above.
+  "It" was taken to be the bass, which had kept within a tenth of a
+  semitone: now each call is pitched a little differently (from 70
+  cents under to 30 over), comes up to its note from below, drifts
+  as the breath goes, wanders by 20 cents either way and falls away
+  at the end, and one in three sags by 50 to 110 cents in the middle
+  and is pulled back. The high horns' wavering is as it was.
+- Fourth: "The bass is perfect. The higher horn has a hiss above it,
+  which we should lose, but we're getting there! Tonewise the only
+  thing that didn't sound right was the slide at around 16s in, which
+  felt artificial". **The ground horn is settled**: do not change it
+  without his asking. The hiss was the high horns' breath, which had
+  been raised twice; it is now an eighth of what it was. The slide
+  was a smooth line from one note to the next over 0.4 s, and that
+  is the second time he has heard it as artificial (the first slide,
+  a break of 0.06 s with nothing in it, was the other). Traced every
+  fiftieth of a second, a horn of this kind does neither: it holds
+  its note, and then for a tenth to a third of a second the pitch is
+  thrown about between the two, not always forward, and is unsure,
+  and then it is on the new note. That is what is built: a few
+  crooked steps across, with the pitch and the loudness shaken hard
+  for just that long. (So the "slow glide" said above, of the horn,
+  was a wrong reading of the same recordings at too coarse a grain.)
+- Fifth: "there is a hiss above the bass that I didn't notice before.
+  Breath noise there too? If so, let's remove it. The two new changes
+  at around 20s and 30s just sound like glitches, sadly". The ground
+  horn's breath is cut to what the high horns' is (a ninth of what it
+  was; what is left above 4 kHz is 15 dB less, by measurement), and
+  nothing else of the ground is touched. **A horn no longer goes from
+  note to note within a breath**: three ways were built (a cut of
+  0.06 s; a smooth slide of 0.4 s; a break of 0.1 to 0.3 s with the
+  pitch thrown about) and he heard each as false, the last although
+  it traced like the horns measured. Every note is now a new breath,
+  as most already were, which he had foreseen ("perhaps we don't need
+  to worry, as we won't be changing notes on each instrument"). If
+  notes are ever to be joined again, do not try a fourth kind of
+  slide of one voice: what is untried is the old note dying as the
+  new one starts, the two sounding together for a moment.
+- Sixth, of that: "That sounds just right. Let's put it all
+  together." **The horns are settled as they stand**, both the
+  instruments and how often they sound. He then asked to hear
+  everything with no wind: twenty seconds of the warning, a stirring
+  all the way through, and twenty seconds of the warning again. In
+  making that, one thing was changed: after the blow at a stirring's
+  end the ground horn now calls again three to seven seconds after
+  the blow has died (it could be eighteen). What he makes of the
+  whole (the drums' rhythm and slap, when the choir comes in, the
+  balance) is not yet heard as this is written.
+- Of the whole, as a file: "That worked really well! My one worry is
+  if the choir and drums are too loud, but I think I need to hear it
+  while in the space now." For that he asked for temporary sliders,
+  shut and of another colour while the sound was changing "so that I
+  only change them when we're in a steady state": wind, horns, high
+  horns, choir, drums and birds, each a multiplier of what was built.
+  **What he set, in the place, is now what is built**: "Horns ...
+  can go to 1.25, high horns down to 0.6. Choir 0.7, drums 0.85.
+  Birds and wind stay at 1.0." (He took the horns slider to be the
+  deep horn alone; it was all three, so the ground horn is 1.25 of
+  what it was and the high ones 0.75. What is built is what he
+  heard.) The sliders are gone again. A render of the whole as built
+  measures the same, stretch for stretch, as one with his numbers
+  given as flags to the build before. Left from the sliders: how loud
+  each part is to be is a gain of its own after the part's own
+  (`level` in `src/88-sound.js`), which the flags `#warn=`, `#lure=`,
+  `#drums=`, `#birds=` and `#highs=` move at once. With the horns
+  louder, the thing that holds the music's loudest moments down now
+  works on the ground horn's calls a little (about 3 dB at their
+  loudest) and on the blow at a stirring's end by about 7 dB: that is
+  how he heard it and set it.
+- *There is next to no reverberation*, though one is built: by the
+  arithmetic of how a browser sizes one, what comes back from it is
+  about 20 dB under the sound itself (worked out, not measured; what
+  is measured is that a call is 40 dB down a second and a half after
+  it ends). Giles heard none: "I'm not getting a reverb and was
+  actually going to suggest adding it later! ... I think we might
+  want different reverbs for different sounds. At the very least,
+  tons for the warnings and then much less during a stirring. But
+  yes, let's come back to that." Not done. The choir, the birds and
+  the drums go through the same one, so what he passed of them he
+  passed dry.
+
+**Three ways of making the chord and the choir**, because plain
+oscillators were what he heard as a synthesiser (`#chord=a`, `b` or
+`c`; `#choir=a`, `b` or `c`; `a` is what there is with no flag):
+
+- `a`: from noise, through a narrow filter on each harmonic of each
+  note. Each harmonic rings on as a string's does (the chord) or is
+  breathed (the choir), and none is ever steady.
+- `b`: from oscillators, but four to a note (the chord) or three
+  singers (the choir), each drifting in pitch and loudness its own
+  way, the singers each wavering at their own speed, with bow noise
+  or breath.
+- `c`: both together.
+
+Two things found in building them. The chord in `a` was first made
+with one delay to a note, noise going round it, which is the same
+sound from seven parts and not sixty; but a browser adds a delay of
+its own to such a loop (Chrome 128 samples) and they do not agree on
+it, so every note was flat by a different amount. And the cost: a
+second of sound takes this machine 93 ms (`a`), 124 ms (`b`) or
+173 ms (`c`) to make, on its own thread. A phone is several times
+slower, so whichever is chosen will want making cheaper, and has not
+been tried on one.
+
+From the address bar: `#warn=`, `#lure=`, `#birds=`, `#drums=` and `#wow=`
+multiply each part (0 to 8); `#solo=warn`, `lure`, `birds`, `drums` or `wind`
+is that part alone at full strength whatever the fog is doing.
+`#clock=0` puts a stirring at 24 to 104 seconds.
+
+**The wind was being cut off.** Measured while building this: at the
+top of its gusts the wind has always gone past the loudest a browser
+can play (by up to 6 dB) and been cut off flat, about one sample in
+twenty. In noise that is hardly heard; with tones sounding at the same
+time it would have roughened them. So the wind is now cut off by
+itself, which leaves it sounding as it did, and then everything is
+turned down together by 4.4 dB (`MASTER` in `src/90-player.js`) so
+that the wind and the rest fit. **The wind is therefore quieter than
+the one Giles set by ear**, and whether that is right is his to say.
+
+Not built: any sound for the thing that passes overhead, for the far
+house, or for the dreams in the doors.
 
 ## The order of the work
 
@@ -823,7 +1102,8 @@ to the public before the last. **Steps 1 to 5 were built together on
 5. **The people**: cloaks and lanterns in this hand.
 6. **The rest**: what people left, the far light. (Carvings were to be here; Giles withdrew them on 21 December 2026.)
    Both are built, and he has seen both.
-7. **The sound.**
+7. **The sound.** A first pass is built (21 December 2026) and Giles has not
+   heard it in the place ("The sound", above).
 8. **Finishing**: less motion; phones again; `docs/DESIGN.md`
    written again as the account of the place; the other sites'
    pictures of the moor remade; deployed.

@@ -69,6 +69,19 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   far house with a lit window, to the south (`docs/REMAKE.md`, "The
   far light", which also says why nothing painted may claim to be
   less fog than lies on it).
+- **The sound is built and not yet deployed** (21 December 2026;
+  step 7 of the remake): `src/88-sound.js`, started by the Sound
+  button, all of it made in the page from oscillators and noise, with
+  no recordings. Horns warn in the fog; in a stirring a choir, hand
+  drums and birds lure, on a tape that slips. `docs/REMAKE.md`, "The
+  sound", has what it means, every verdict Giles gave by ear, what is
+  settled (the choir and its slipping, the horns, the levels: do not
+  change them without his asking), what was tried and refused, and
+  the address flags (`#warn=`, `#lure=`, `#drums=`, `#birds=`,
+  `#highs=`, `#solo=`). It was worked out by rendering files,
+  measuring them and sending them to him: nothing here can hear, so
+  a change to the sound is his to judge. No test checks it beyond
+  that pressing Sound raises no error.
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.

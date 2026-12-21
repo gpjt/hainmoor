@@ -59,6 +59,7 @@ function mistTurns(dt) {
 
 // --- sound: wind, made from noise; off until asked for, shut out inside the barrow, and dropping when the sleeper stirs --------------------
 let audio = null;
+const MASTER = 0.6;
 function toggleSound() {
   const btn = $('soundBtn');
   if (!audio) {
@@ -70,19 +71,26 @@ function toggleSound() {
     const src = ctx.createBufferSource(), gust = ctx.createBiquadFilter(), whistle = ctx.createBiquadFilter(), thin = ctx.createGain(), out = ctx.createGain();
     src.buffer = buf; src.loop = true;
     gust.type = 'lowpass'; gust.frequency.value = 420; gust.Q.value = 0.6; whistle.type = 'bandpass'; whistle.frequency.value = 780; whistle.Q.value = 5; thin.gain.value = 0.5; out.gain.value = 0;
-    src.connect(gust); gust.connect(out); src.connect(whistle); whistle.connect(thin); thin.connect(out); out.connect(ctx.destination); src.start();
-    audio = { ctx, gust, whistle, thin, out, on: false };
+    src.connect(gust); gust.connect(out); src.connect(whistle); whistle.connect(thin); thin.connect(out); src.start();
+    // In its gusts the wind has always gone past the loudest that can be played, and been cut off flat there. With tones sounding at the same time that would spoil them, so the wind is cut off
+    // by itself first (cut: it sounds as it did), and then everything is turned down together (master) by enough that the wind and the rest (88-sound.js) fit. The rest has its loudest moments held down.
+    const cut = ctx.createWaveShaper(), master = ctx.createGain(); cut.curve = new Float32Array([-1, 1]); master.gain.value = MASTER; out.connect(cut); cut.connect(master); master.connect(ctx.destination);
+    const all = ctx.createGain(), hold = ctx.createDynamicsCompressor(), trim = ctx.createGain(); all.gain.value = 0; hold.threshold.value = -8; hold.knee.value = 4; hold.ratio.value = 12; hold.attack.value = 0.003; hold.release.value = 0.25; trim.gain.value = 0.7;
+    all.connect(hold); hold.connect(trim); trim.connect(master);
+    audio = { ctx, gust, whistle, thin, out, all, music: buildMusic(ctx, all, 7, TURN), on: false };
   }
   audio.on = !audio.on;
   if (audio.on && audio.ctx.state !== 'running') { const r = audio.ctx.resume(); if (r && r.catch) r.catch(() => {}); }
   if (!audio.on) audio.out.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.25);
+  audio.all.gain.setTargetAtTime(audio.on ? 1 : 0, audio.ctx.currentTime, 0.25);
   btn.textContent = audio.on ? 'Sound on' : 'Sound off'; btn.setAttribute('aria-pressed', String(audio.on));
 }
 function soundFollows() {                                  // the wind comes and goes in gusts; under the mound it is a murmur from the door
   if (!audio || !audio.on) return;
   const t = audio.ctx.currentTime, blow = gust(clock);
   const inside = walker.mode === 'walk' && P.x > BARROW.face && P.gy < BY + 1 && Math.abs(P.z - BARROW.cz) < 3, deep = inside ? clamp((P.x - BARROW.face) / 6, 0, 1) : 0;
-  audio.out.gain.setTargetAtTime((0.5 + 0.9 * blow) * (1 - 0.8 * deep) * (1 - 0.8 * fog.stir), t, 0.3);
+  audio.out.gain.setTargetAtTime((0.5 + 0.9 * blow) * (1 - 0.8 * deep) * (1 - 0.8 * fog.stir) * (SOUND.solo && SOUND.solo !== 'wind' ? 0 : 1), t, 0.3);
+  audio.music.plan(t + 2); audio.music.follow({ stir: fog.stir, part: fog.eased, under: deep, clock: wallClock() }, t);
   audio.gust.frequency.setTargetAtTime((260 + 420 * blow) * (1 - 0.6 * deep), t, 0.3);
   audio.whistle.frequency.setTargetAtTime(620 + 420 * blow, t, 0.5); audio.thin.gain.setTargetAtTime(0.5 * blow * (1 - deep), t, 0.3);
 }
