@@ -36,7 +36,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   (21 December 2026, commit `b00dd71`: Giles ran the update and
   reports "All done -- looks great!", and that the other visitors
   "look excellent"; asked from outside the same day, the public page
-  was that build byte for byte). `docs/BRIEF.md` (agreed by Giles on 20 December 2026) says
+  was that build byte for byte; updated the same day to `df8d0ec`,
+  the far light, which he says "looks exactly right on prod too").
+  `docs/BRIEF.md` (agreed by Giles on 20 December 2026) says
   what it is to be, and `docs/REMAKE.md` is its design: what he
   agreed, what was built on 20 December 2026 at his asking, what
   building it changed, and what is not built. Read both before

@@ -18,7 +18,11 @@ since 21 December 2026, at commit `b00dd71`: Giles followed
 and reports that it looks great. Asked from another machine the same
 day, by Claude: the public page is that build byte for byte, and
 wwwad-core's `check` says `ok` with nginx sending the pictures. The
-last commit of the old place is `499a7e6`. This note still says
+last commit of the old place is `499a7e6`. Updated twice more that
+day by the shorter way (only the page had changed, so no restart): to
+`23d0140`, and then to `df8d0ec`, of which Giles says it "looks
+exactly right on prod too" and of which the public page, asked for
+from another machine, is the build byte for byte. This note still says
 "three portals" in places; the remade place has five, and five
 pictures, in the same folder.
 

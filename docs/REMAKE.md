@@ -582,7 +582,8 @@ fails on the code as it was.
 place that cannot be reached"): a lit window a long way off. Built on
 21 December 2026 at Giles's asking, and changed three times that day
 by what he saw. Of the last, in his own browser: "That is exactly
-right, I think", and he had it committed and deployed.
+right, I think", and he had it committed and deployed (commit
+`df8d0ec`): "That looks exactly right on prod too."
 
 - **It is a house, because a light alone is a lantern.** It was
   first built as a small warm light with a glow round it. Giles, of
