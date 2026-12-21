@@ -1027,6 +1027,34 @@ nothing here can be heard by the one building it):
   works on the ground horn's calls a little (about 3 dB at their
   loudest) and on the blow at a stirring's end by about 7 dB: that is
   how he heard it and set it.
+- All of the above was committed and pushed at his asking (`532ba23`).
+  Then: "Next I want to play with reverb on the horns, both high and
+  low (they should have the same settings) ... add on sliders for
+  that, and we can get it sorted." **The horns now have a
+  reverberation of their own** (`hall` in `src/88-sound.js`), and no
+  longer go by the one the choir, drums and birds share. It has five
+  settings, each a slider while he finds them (only with `#mix` in
+  the address; TEMPORARY, as the level sliders were, and shut while
+  the sound is changing) and each a flag: how much of the horns comes
+  straight (`#halldry=`, 1), how much by the reverberation
+  (`#hallwet=`; 1 is as loud as straight, by measurement), how long
+  it takes to die away by 60 dB (`#halllong=`, seconds), above what
+  it gives nothing back (`#halltone=`, kHz), and how long before it
+  answers (`#hallwait=`, seconds). **What he set, in the place, is
+  what is built**: "Direct 1.0, reverb 3.0, length 3.5s, tone 5.5kHz,
+  delay 0.05s", and then "Actually, sorry, direct should be 0.5". So:
+  straight 0.5, by the reverberation 3, 3.5 s, 5.5 kHz, 0.05 s. The
+  sliders are gone again. (Three was as far as the reverb's slider
+  went, so he may have wanted more: asked.) Two things this does that
+  he set in the fog and may not have weighed: the warning is now
+  about 7 dB louder than it was, so about 7 dB louder than a
+  stirring, where they were level; and the thing that holds the
+  loudest moments down now works on the horns by 2 to 6 dB in their
+  calls and by up to 11 dB at the blow when a stirring ends and the
+  call after it (measured with and without it). Told to him.
+  Committed and pushed at his asking, "so that I can test it on
+  mobile": nothing of the sound had been heard on a phone in the
+  place before that.
 - *There is next to no reverberation*, though one is built: by the
   arithmetic of how a browser sizes one, what comes back from it is
   about 20 dB under the sound itself (worked out, not measured; what
@@ -1079,6 +1107,32 @@ the one Giles set by ear**, and whether that is right is his to say.
 
 Not built: any sound for the thing that passes overhead, for the far
 house, or for the dreams in the doors.
+
+**Left here on 21 December 2026**, to be taken up "tomorrow with
+fresh ears". The horns' reverberation is built with his settings but
+he has not heard it through a whole stirring, nor any of it on a
+phone: he means to deploy it and try, and to say what he finds
+before the next things are begun. He listed three things to look
+at next, "just listing for now, we can discuss later": none is
+decided, and none is to be built before it has been talked through.
+
+- "The onset of the stirring. I'd like to talk through this in
+  detail."
+- "The ID tags above denizens' heads don't fit in with our
+  aesthetic". (The names over other visitors' heads are drawn by
+  `wwwad-visitors.js` in wwwad-core; this page gives them only their
+  colours, in `src/page.html`. How far they can be changed from here,
+  and what would be a change to the shared code, is to be found out
+  before anything is proposed.)
+- "I think we need at least one more discoverable thing."
+
+Still open from before, for the same time: the drums' rhythm and
+their slap, which he put off until the whole could be heard; whether
+the choir should come in earlier; reverberation for the choir, drums
+and birds ("much less during a stirring"); the safe haven outside a
+stirring; whether the wind is right at its quieter level; the old
+chords `#chord=a`, `b`, `c`, which are still in the code; and what
+all this costs a phone, which has not been measured on one.
 
 ## The order of the work
 
