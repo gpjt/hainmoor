@@ -47,7 +47,14 @@ Still asked, and built as proposed or not built:
 - **The work is done on `main`**, and the public site stays as it was
   last deployed until the remade one is ready. Not answered in
   words; he had the first build committed and pushed to `main` on 20
-  December 2026, and it is not deployed.
+  December 2026. **Deployed on 21 December 2026**, at commit
+  `b00dd71`, by Giles, once he had been through the trials: "All
+  done -- looks great! And now I've seen the denizens, which look
+  excellent." So the other visitors, drawn as stains with lanterns,
+  have been seen by him with people in them and are as he wants.
+  Asked from outside that day, the public page was that build byte
+  for byte, and wwwad-core's `check` said `ok` for the pictures,
+  sent by nginx.
 
 ## The first build
 

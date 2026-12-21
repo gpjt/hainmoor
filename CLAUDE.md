@@ -26,22 +26,25 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   how the portals use them. A portal whose picture has not come shows
   nothing, or in the barrow a dark glow: the place must start and work
   without them.
-- (Of the old place, still deployed:) the three portals lead to the
+- (Of the old place, which was deployed until 21 December 2026:) the three portals led to the
   Interstice, Amagasa Street and Nerathis. The gate in the great trilithon led to the Palazzo
   Lariano until 18 December 2026, when Giles had it given to the
   Interstice (the hub: decision 31 in `world-wide-wad`'s design note);
   its place is "Interstice gate", and "Lariano gate" is gone
   (`docs/DESIGN.md`, "The gate to the Interstice").
-- **The place is being remade, and the source here is the remade
-  one.** `docs/BRIEF.md` (agreed by Giles on 20 December 2026) says
+- **The place has been remade, and the remade one is deployed**
+  (21 December 2026, commit `b00dd71`: Giles ran the update and
+  reports "All done -- looks great!", and that the other visitors
+  "look excellent"; asked from outside the same day, the public page
+  was that build byte for byte). `docs/BRIEF.md` (agreed by Giles on 20 December 2026) says
   what it is to be, and `docs/REMAKE.md` is its design: what he
   agreed, what was built on 20 December 2026 at his asking, what
   building it changed, and what is not built. Read both before
   changing the scene. **He has seen stills of the build ("a good
   start"), asked for the fog to move, and has seen that in his own
   browser and chosen its speed (`docs/REMAKE.md`, "The fog moves");
-  it is not deployed**: `hainmoor.gpjt.dev` is still the old place, and
-  `docs/DESIGN.md` is still the account of that one (its parts on
+  then tried ten more things and kept six (below)**. `docs/DESIGN.md`
+  is still the account of the old place (its parts on
   how the site is built, tested and deployed mostly still hold; its
   account of the stones, the fog and the portals does not).
   `docs/study/look.html` is the study the look starts from, one still

@@ -12,6 +12,16 @@ repository's build took over by 13 December 2026, when Giles reported
 that he had carried out the swap by an earlier form of this note and
 that all looked good. Which checks he ran is not recorded.
 
+**The remade moor** (`docs/REMAKE.md`) has been the deployed place
+since 21 December 2026, at commit `b00dd71`: Giles followed
+"Updating" below, with the restart, since `place.json` had changed,
+and reports that it looks great. Asked from another machine the same
+day, by Claude: the public page is that build byte for byte, and
+wwwad-core's `check` says `ok` with nginx sending the pictures. The
+last commit of the old place is `499a7e6`. This note still says
+"three portals" in places; the remade place has five, and five
+pictures, in the same folder.
+
 The note was rewritten on 14 December 2026 as how the site is deployed,
 not how it was moved. **In this form it has not been followed from
 nothing.** Its commands are the ones that were run. Step 4 is new: until
