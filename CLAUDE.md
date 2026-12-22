@@ -110,11 +110,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   "the sound is, I think, just right on Hainmoor", which closed
   every open question about the sound and the mix,
   `docs/REMAKE.md`, "The list"). It is
-  `wwwad-core`'s shared code (pinned at `2d7a06a` since later the
-  same day, with `wwwad-walk` at `d1e4746`), joined by the
+  `wwwad-core`'s shared code (pinned at `97a417a` since that
+  night, with `wwwad-walk` at `ebac33f`), joined by the
   steps in the site template's `CHANGES.md`
-  (`gpjt/wwwad-site-template` at `b4129c7`, and brought up to its
-  `38cd362`, "the owner's mix", the same day), and
+  (`gpjt/wwwad-site-template` at `b4129c7`, brought up to its
+  `38cd362`, "the owner's mix", the same day, and to its `ff94314`
+  that night: below), and
   `node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The
   page's side" before changing anything of it. What this site holds:
   - `place.json`: `"voice": {"radius": 12}` turns it on and says how
@@ -227,6 +228,18 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   build of `23f188c`).
   `test/signs.json` checks the collider, the facing, the lane and
   the hush.
+- **A click on the view no longer takes hold of the mouse** (22
+  December 2026, wwwad-walk `ebac33f`, by the template's entry "the
+  view no longer takes hold of the mouse"): the mouse looks around
+  only while a button is held, and the hint no longer says "(or
+  click to hold the view)". Giles had only ever set the hold off by
+  accident. The two calls that let the mouse go, on leaving by a
+  portal and on opening the chat, are out of this site's code:
+  nothing holds it. The same move of the pins brought wwwad-core
+  `97a417a`: a sound setting in `SOUND_SETTINGS` that does not fit
+  its range is now named in a console warning, on which the voice
+  test fails, and that test prints the moor's share of the mix
+  beside the voices'.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has

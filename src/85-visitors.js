@@ -102,7 +102,7 @@ const net = wwwadVisitors({
   dress(v, n) { v.coat = COATS[n % COATS.length]; if (v.el) v.el.style.setProperty('--lean', -((n * 5 + 3) % 8) + 'deg'); },       // and how far the box round their name leans, 0 to 7 degrees, theirs for this stay (the rules for .wwwad-tag in page.html)
   ...((el) => ({ labels: el('labels'), who: el('who'), nameBox: el('name'), swatchRow: el('swatches'), chat: el('chat') }))((id) => document.getElementById(id)),       // the page's elements
   chatOptions: { buttonClass: 'chip',
-    onOpen() { keys.clear(); closePlaces(); if (document.pointerLockElement) document.exitPointerLock(); },      // stop walking and free the mouse while typing
+    onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing
     onClose(byUser) { if (byUser) canvas.focus({ preventScroll: true }); } },                                      // and hand the keys back to walking afterwards
   onJoin() { standAside(); },
   onStatus() { walker.refreshHint(); },                    // while there is a server, the hint says how to chat
