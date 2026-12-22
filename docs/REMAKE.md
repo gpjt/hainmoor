@@ -1121,20 +1121,8 @@ before the next things are begun. He listed three things to look
 at next, "just listing for now, we can discuss later": none is
 decided, and none is to be built before it has been talked through.
 
-- "The onset of the stirring. I'd like to talk through this in
-  detail."
-- "The ID tags above denizens' heads don't fit in with our
-  aesthetic". (The names over other visitors' heads are drawn by
-  `wwwad-visitors.js` in wwwad-core; this page gives them only their
-  colours, in `src/page.html`. How far they can be changed from here,
-  and what would be a change to the shared code, is to be found out
-  before anything is proposed.)
-- "I think we need at least one more discoverable thing."
-- Added after he had tried it deployed on a phone ("It worked
-  really well!"): "there are some mix changes we'll need, but
-  that can wait a bit -- I'm doing some work on voice chat in another
-  session that may interact". So the mix is not to be touched until
-  that is known.
+(The list itself is kept in one place now: "The list", near the end
+of this note. What follows it here is what came of working down it.)
 
 **Under the mound the horns go as the wind goes** (21 December 2026).
 Giles, of the tunnel: "The wind dies off as we walk into the tunnel,
@@ -1265,6 +1253,95 @@ and birds ("much less during a stirring"); the safe haven outside a
 stirring; whether the wind is right at its quieter level; the old
 chords `#chord=a`, `b`, `c`, which are still in the code; and what
 all this costs a phone, which has not been measured on one.
+
+## The list
+
+What Giles has said he wants looked at and has not yet been done,
+kept in one place (since 22 December 2026; before that it was in the
+middle of "The sound"). Nothing on it is decided, and nothing on it
+is to be built before he has talked it through. When something is
+taken up, say so here and say where its account is.
+
+1. **The far house is the builders', and should show between
+   stirrings and not in them** (22 December 2026). Giles: "The
+   'safe haven' that appears during stirrings, I think, is actually a
+   message from those who are trying to protect you from the
+   sleepers. The carnyxes ... are trying to drive you away, the warm
+   farmhouse is trying to draw you away. Therefore it should *not*
+   be visible during stirrings. Instead, it should be visible at
+   random intervals during the period between stirrings. That will
+   also stop it from competing with the circle to draw people away."
+   Talked over and agreed in outline ("Agreed. Let's shelve it for
+   now, including your questions -- I can answer them when we get
+   into it"). It is the "related modification" he spoke of when the
+   clearing was kept. As built it shows only in the parting ("The far
+   light", above). What was said to him, and the questions that
+   wait for him:
+   - It gives the builders a stick and a carrot, and the two lights
+     (the gold stain where the ring is, the hot sharp window) then
+     take turns and pull opposite ways. The house is at a fixed
+     bearing, 166 degrees, so between stirrings it would be a point
+     of reference; the Interstice gate is at about 191 degrees from
+     the middle stone, so it lies roughly beyond the way in.
+   - The difficulty: between stirrings a visitor sees some 20 m. The
+     house is painted in the paper and would show through any fog,
+     but would probably look stuck on. Proposed, and not tried: the
+     fog opens for a short while in that one direction, a rift, and
+     closes over it again. To be tried in pictures first.
+   - Asked, not answered: is the glimpse by the clock, the same for
+     everybody (assumed yes)? How often and how long (offered: one
+     in each gap between stirrings, sometimes two, each about 15
+     seconds, none in the last seconds before a stirring; the gap
+     is 90 to 120 seconds)? Is it all right that the gap to the
+     south where a tall stone is gone is then empty in the parting?
+     And that walking toward the house still ends in the mist
+     turning the walker back to the stones, so that the builders
+     call a visitor away and their own fog returns them (as is
+     already so of the horns)?
+   - The brief's line ("One far-off, kindly thing, for contrast")
+     does not say whose the house is, and would change; so would
+     the test of the far window in `test/fog.json`.
+2. **"The ID tags above denizens' heads don't fit in with our
+   aesthetic"** (21 December 2026). Found since, by reading
+   `wwwad-visitors.js` in wwwad-core: the names are elements of the
+   page that the shared code styles with rules this site's own
+   stylesheet overrides freely (`.wwwad-tag .wwwad-name` and the
+   rest; `tagMetres` and `headHeight` are options this site
+   passes). So their lettering, shape, colours, border, size and
+   height can all be changed in `src/page.html` with no change to
+   the shared code. What cannot be changed from here: they are
+   drawn over the picture, so fog and stones never hide them, and
+   they show out to 45 m. Nothing proposed yet.
+3. **"I think we need at least one more discoverable thing."** (21
+   December 2026.)
+4. **The mix.** After trying it deployed on a phone ("It worked
+   really well!"): "there are some mix changes we'll need, but that
+   can wait a bit -- I'm doing some work on voice chat in another
+   session that may interact". So the mix is not to be touched until
+   that is known, beyond what he asks for himself (as he did with
+   the clearing).
+
+Closed, or never a thing of its own:
+
+- **"The onset of the stirring. I'd like to talk through this in
+  detail."** (21 December 2026.) Taken up on 22 December 2026, and
+  "The clearing" (under "The sound") came of it. Asked then whether
+  more was meant, Giles: "I think random times (that are the same
+  for everyone) is enough, and then we can close that." That is how
+  a stirring begins already: at a moment in each turn of three
+  minutes that the turn's seed chooses, worked out from the clock by
+  every visitor's page ("The fog", above). So nothing more is to be
+  done for it. (Read here as said of the stirring's onset, the item
+  he named; it is also the answer he would give of the far house's
+  glimpses, where the same was asked.) Told to him and left: nothing
+  marks the moment a stirring begins, where its end is marked by the
+  ground horn's blast.
+- **"A related modification"**, which he said on 22 December 2026 he
+  would propose after the clearing: "it was how I expressed" the far
+  house, item 1, "earlier". Not a separate thing.
+
+Smaller things still open are at the end of "The sound" ("Still
+open from before").
 
 ## The order of the work
 
