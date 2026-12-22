@@ -205,10 +205,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   of that page, and one line in `dress` (`src/85-visitors.js`); the
   shared code still makes and places the names. `docs/REMAKE.md`,
   "The names" (under "The people"), has what Giles asked for in his
-  words and what is not known. He chose it from stills as "a good
-  starting point" and expects to have more to say once he has tried
-  it, so it is not settled. No test checks how it looks: look at the
-  pictures `npm run test:voice` and `npm run test:presence` take.
+  words and what is not known. He chose it from stills, and with
+  it deployed (commit `5220b91`) said: "That looks great! I think we
+  can treat this as done for now." No test checks how it looks: look
+  at the pictures `npm run test:presence` takes.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has

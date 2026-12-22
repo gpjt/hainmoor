@@ -922,8 +922,12 @@ what he said:
   it's a part of the watercolour that was never painted on."
 - Of the whole: "I think this is a good starting point. I suspect
   I'll have more thoughts after trying it, though." He had it built
-  in and committed on that. **He has seen stills only**, not the
-  names moving with people, and not on a phone of his own.
+  in and committed on that, having seen stills only.
+- Deployed by him the same day (commit `5220b91`: asked from
+  outside, the public page was that build byte for byte), and then:
+  "That looks great! I think we can treat this as done for now." So
+  it is kept, and closed on the list. What he looked at it with (a
+  phone, which browser, other people there or not) he did not say.
 
 What is built:
 
@@ -1514,30 +1518,24 @@ middle of "The sound"). Nothing on it is decided, and nothing on it
 is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
-1. **"The ID tags above denizens' heads don't fit in with our
-   aesthetic"** (21 December 2026). Found since, by reading
-   `wwwad-visitors.js` in wwwad-core: the names are elements of the
-   page that the shared code styles with rules this site's own
-   stylesheet overrides freely (`.wwwad-tag .wwwad-name` and the
-   rest; `tagMetres` and `headHeight` are options this site
-   passes). So their lettering, shape, colours, border, size and
-   height can all be changed in `src/page.html` with no change to
-   the shared code. What cannot be changed from here: they are
-   drawn over the picture, so fog and stones never hide them, and
-   they show out to 45 m. **Taken up on 22 December 2026 and
-   built**: names in roughly drawn boxes in the lantern's colour,
-   and what is said on a patch of unpainted paper. Its account,
-   with his words, is "The names" under "The people". Not closed:
-   "I think this is a good starting point. I suspect I'll have more
-   thoughts after trying it, though."
-2. **"I think we need at least one more discoverable thing."** (21
+1. **"I think we need at least one more discoverable thing."** (21
    December 2026.)
 
-(These two were numbered 2 and 3 until 22 December 2026, when the
-two items round them were closed.)
+(This was numbered 3 until 22 December 2026, and then 2: the items
+round it were closed one by one that day.)
 
 Closed, or never a thing of its own:
 
+- **"The ID tags above denizens' heads don't fit in with our
+  aesthetic"** (21 December 2026). Taken up on 22 December 2026:
+  names in roughly drawn boxes in the lantern's colour, and what is
+  said on a patch of unpainted paper, all in this site's own
+  stylesheet. Its account, with his words, is "The names" under
+  "The people". Deployed, and: "That looks great! I think we can
+  treat this as done for now." Left as they were, because they are
+  the shared code's and he said it was the pill's look that was
+  wrong: names show through fog and stone out to 45 m, and two
+  people standing close have names that lie across each other.
 - **The far house is the builders', and should show between
   stirrings and not in them** (22 December 2026). Taken up and built
   the same day: its account, with his words and his answers to what
