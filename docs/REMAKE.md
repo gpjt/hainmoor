@@ -1263,7 +1263,20 @@ somebody who has never been here still finds it off. Voices are
 played by the shared code on a sound path of its own, as loud as
 they arrive: the moor's limiter does not see them, and nothing here
 turns the moor down under a voice. **How voices sit against the
-horns has not been heard by anyone.**
+horns has not been heard by anyone.** (So it stood when this was
+written. The same day Giles deployed it, tried it with two devices,
+and gave "the sound settings that worked", copied from the menu:
+the moor at 75% beside voices at 100%, and for voices a little
+reverb, long and dull, that begins late and carries far (reverb
+0.1, 1.7 seconds, dulled above 3000 Hz, beginning after 70 ms,
+fading with distance at 0.2; the far ear as the shared code has it,
+0.3 and 1 ms). The reverb's numbers are `tune` in
+`src/89-voice.js`. The 75% is `MASTER` in `src/90-player.js`, 0.45
+where it was 0.6: the whole of the moor's sound, wind and all, 2.5
+dB lower, which is exactly what the slider did when he heard it.
+Nothing within the moor's own mix was changed. A browser that still
+remembers the slider at 75% turns the new level down again, until
+"Reset the mix" is pressed.)
 
 Still open from before, for the same time: the drums' rhythm and
 their slap, which he put off until the whole could be heard; whether
@@ -1340,10 +1353,11 @@ taken up, say so here and say where its account is.
    that is known, beyond what he asks for himself (as he did with
    the clearing). Voice chat was joined up here on 22 December 2026
    ("The sound is worked by the shared controls", in "The sound"),
-   so this can be taken up once he has heard the two together. With
-   it: how far a voice carries on the moor (`radius`, 12 m, the
-   template's number), and how a voice echoes here (`tune`), both
-   his.
+   and the same day he set the moor against voices (75%) and how a
+   voice echoes here, by ear with two devices: both are in the code.
+   Still his to say: whether anything *within* the moor's mix is to
+   change now, and how far a voice carries (`radius`, 12 m, the
+   template's number, which he has used and not remarked on).
 
 Closed, or never a thing of its own:
 

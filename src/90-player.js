@@ -64,7 +64,7 @@ function mistTurns(dt) {
 // call with play true, which comes at a press or a key: a browser starts no sound before one. (Until 22 December 2026 this
 // was a button of the page's own, "Sound off".)
 let audio = null;
-const MASTER = 0.6;
+const MASTER = 0.45;       // how loud the whole of the moor's sound is. 0.6 until 22 December 2026, when Giles, with voices to hear beside it, had it at 75% of that (the slider in the sound menu, on the deployed site)
 function moorSound(play, level) {
   if (!audio) {
     if (!play) return;

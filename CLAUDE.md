@@ -97,8 +97,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   side. Standing still no longer matters. Giles tried it behind a
   flag and kept it. `__dbg.view` takes `stir` (the stirring held, the
   fog by where the eye is) as well as `part` (both held).
-- **Voice chat is joined up, and has not been heard by anyone** (22
-  December 2026, not deployed as this is written). It is
+- **Voice chat is joined up, deployed, and tried by Giles with two
+  devices** (22 December 2026: he gave "the sound settings that
+  worked", which are in the code; what else he found he has not yet
+  said). It is
   `wwwad-core`'s shared code (pinned at `a73b154`), joined by the
   steps in the site template's `CHANGES.md`
   (`gpjt/wwwad-site-template` at `b4129c7`), and
@@ -113,9 +115,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     where the others are and which way is the visitor's right, and
     gives the moor's own sound to the controls (`background`, which
     calls `moorSound()` in `src/90-player.js`; the slider is called
-    "The moor"). No `tune` yet: how a voice echoes here is Giles's to
-    set by ear, in the sound menu under "Advanced" ("Copy settings as
-    JSON" gives what to write there).
+    "The moor"). `tune` there, how a voice echoes here and how much
+    the far ear hears, is Giles's, set by ear on the deployed site
+    with two devices on 22 December 2026 and copied from the sound
+    menu ("Advanced", "Copy settings as JSON"): change it only with
+    numbers he gives. With them he had the moor's sound at 75%, which
+    is now `MASTER` in `src/90-player.js` (0.45, where it was 0.6).
   - `src/page.html`: `#sound` in the row of buttons and `#soundBox`
     under it, which the shared code fills. `build.mjs` lists
     `wwwad-icons.js`, `wwwad-voice.js` and `wwwad-sound.js`, in that

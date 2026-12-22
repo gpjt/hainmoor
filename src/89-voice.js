@@ -27,9 +27,11 @@ function bindSound() {
     where: (id) => { const v = net.visitors.get(id); return v ? [v.x, v.y, v.z] : null; },       // where someone else is, as they are drawn
     // The way the right-hand side of the view points: what is on the right of the screen is heard in the right ear.
     right: () => { camera.updateMatrixWorld(); voiceRight.setFromMatrixColumn(camera.matrixWorld, 0); return [voiceRight.x, voiceRight.y, voiceRight.z]; },
-    // How the moor sounds to a voice: its reverb, and how much the far ear hears of someone to one side. No `tune` yet, so the
-    // shared code's own numbers are used, which are guesses for a small open space. They are Giles's to set, by ear, in the
-    // sound menu under "Advanced" ("Copy settings as JSON"): nothing here can hear.
+    // How the moor sounds to a voice: how much the far ear hears of someone to one side, and its reverb (a little of it, long
+    // and dull, beginning late, and carrying far). These are Giles's, set by ear on the deployed site with two devices on 22
+    // December 2026, in the sound menu under "Advanced", and copied from it ("Copy settings as JSON"): nothing here can hear,
+    // so they are his to change. With them he had the moor's own sound at 75% of what it was: that is MASTER, in 90-player.js.
+    tune: { farEar: 0.3, farDelay: true, farDelayMs: 1, reverb: 0.1, reverbSeconds: 1.7, reverbBright: 3000, reverbDelayMs: 70, reverbFar: 0.2 },
     changed: (what) => { if (sound) sound.voiceChanged(what); },
     notice: (text) => { if (sound) sound.note(text); },
   });
