@@ -1394,6 +1394,18 @@ stirring; whether the wind is right at its quieter level; the old
 chords `#chord=a`, `b`, `c`, which are still in the code; and what
 all this costs a phone, which has not been measured on one.
 
+**Closed by Giles on 22 December 2026**, with voice chat in and the
+mix beside voices set: "the sound is, I think, just right on
+Hainmoor". He was asked by name about the mix, how far a voice
+carries, the drums' rhythm and slap, the choir's coming in, the
+reverberation and the wind's level, and closed them all. The safe
+haven outside a stirring was built the same day ("The far light").
+So nothing of the sound is open, and nothing of it is to be changed
+without his asking. Two things in that list were not put to him and
+stand as they were, neither of them a question of how it sounds: the
+old chords' flags are still in the code, and what the sound costs a
+phone has not been measured on one.
+
 ## The list
 
 What Giles has said he wants looked at and has not yet been done,
@@ -1402,15 +1414,7 @@ middle of "The sound"). Nothing on it is decided, and nothing on it
 is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
-1. **The far house is the builders', and should show between
-   stirrings and not in them** (22 December 2026). **Taken up and
-   built the same day**: its account, with his words and his answers
-   to what was asked, is "The far light" under "The fog" ("Whose it
-   is, and when"). He watched it in his browser and kept it: "That
-   works well!" Not deployed when this was written. He was told
-   that a minute does not fit every gap between stirrings, and what
-   was built instead, and did not ask for a change.
-2. **"The ID tags above denizens' heads don't fit in with our
+1. **"The ID tags above denizens' heads don't fit in with our
    aesthetic"** (21 December 2026). Found since, by reading
    `wwwad-visitors.js` in wwwad-core: the names are elements of the
    page that the shared code styles with rules this site's own
@@ -1421,23 +1425,33 @@ taken up, say so here and say where its account is.
    the shared code. What cannot be changed from here: they are
    drawn over the picture, so fog and stones never hide them, and
    they show out to 45 m. Nothing proposed yet.
-3. **"I think we need at least one more discoverable thing."** (21
+2. **"I think we need at least one more discoverable thing."** (21
    December 2026.)
-4. **The mix.** After trying it deployed on a phone ("It worked
-   really well!"): "there are some mix changes we'll need, but that
-   can wait a bit -- I'm doing some work on voice chat in another
-   session that may interact". So the mix is not to be touched until
-   that is known, beyond what he asks for himself (as he did with
-   the clearing). Voice chat was joined up here on 22 December 2026
-   ("The sound is worked by the shared controls", in "The sound"),
-   and the same day he set the moor against voices (75%) and how a
-   voice echoes here, by ear with two devices: both are in the code.
-   Still his to say: whether anything *within* the moor's mix is to
-   change now, and how far a voice carries (`radius`, 12 m, the
-   template's number, which he has used and not remarked on).
+
+(These two were numbered 2 and 3 until 22 December 2026, when the
+two items round them were closed.)
 
 Closed, or never a thing of its own:
 
+- **The far house is the builders', and should show between
+  stirrings and not in them** (22 December 2026). Taken up and built
+  the same day: its account, with his words and his answers to what
+  was asked, is "The far light" under "The fog" ("Whose it is, and
+  when"). He watched it in his browser and kept it: "That works
+  well!" He was told that a minute does not fit every gap between
+  stirrings, and what was built instead, and did not ask for a
+  change. Deployed by him the same day: asked from outside, the
+  public page was the build of commit `2f0b58f` byte for byte.
+- **The mix.** After trying the sound deployed on a phone ("It
+  worked really well!") he had said: "there are some mix changes
+  we'll need, but that can wait a bit -- I'm doing some work on
+  voice chat in another session that may interact". Voice chat was
+  joined up on 22 December 2026, and the same day he set the moor
+  against voices (75%) and how a voice echoes here, by ear with two
+  devices. Asked afterwards what within the moor's mix was to
+  change, and whether twelve metres is how far a voice should carry:
+  "the sound is, I think, just right on Hainmoor". Closed, with the
+  smaller things at the end of "The sound".
 - **"The onset of the stirring. I'd like to talk through this in
   detail."** (21 December 2026.) Taken up on 22 December 2026, and
   "The clearing" (under "The sound") came of it. Asked then whether
@@ -1453,10 +1467,7 @@ Closed, or never a thing of its own:
   ground horn's blast.
 - **"A related modification"**, which he said on 22 December 2026 he
   would propose after the clearing: "it was how I expressed" the far
-  house, item 1, "earlier". Not a separate thing.
-
-Smaller things still open are at the end of "The sound" ("Still
-open from before").
+  house, the first item above, "earlier". Not a separate thing.
 
 ## The order of the work
 

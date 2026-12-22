@@ -106,8 +106,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   fog by where the eye is) as well as `part` (both held).
 - **Voice chat is joined up, deployed, and tried by Giles with two
   devices** (22 December 2026: he gave "the sound settings that
-  worked", which are in the code; what else he found he has not yet
-  said). It is
+  worked", which are in the code; and with them in, the same day:
+  "the sound is, I think, just right on Hainmoor", which closed
+  every open question about the sound and the mix,
+  `docs/REMAKE.md`, "The list"). It is
   `wwwad-core`'s shared code (pinned at `2d7a06a` since later the
   same day, with `wwwad-walk` at `d1e4746`), joined by the
   steps in the site template's `CHANGES.md`
@@ -116,8 +118,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   `node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The
   page's side" before changing anything of it. What this site holds:
   - `place.json`: `"voice": {"radius": 12}` turns it on and says how
-    many metres a voice carries (the template's number; Giles has not
-    chosen one for the moor). Take the entry out and there is no
+    many metres a voice carries (the template's number, which Giles
+    has used and found right with the rest of the sound). Take the
+    entry out and there is no
     voice and no microphone; the loudspeaker stays, for the moor's
     own sound.
   - `src/89-voice.js`: tells the shared code where the visitor is,
