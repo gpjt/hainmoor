@@ -99,7 +99,7 @@ const net = wwwadVisitors({
   camera, view: canvas, headHeight: 2.0,
   me: () => [P.x, P.gy, P.z, P.yaw],
   draw: (list) => drawVisitors(list),
-  dress(v, n) { v.coat = COATS[n % COATS.length]; },
+  dress(v, n) { v.coat = COATS[n % COATS.length]; if (v.el) v.el.style.setProperty('--lean', -((n * 5 + 3) % 8) + 'deg'); },       // and how far the box round their name leans, 0 to 7 degrees, theirs for this stay (the rules for .wwwad-tag in page.html)
   ...((el) => ({ labels: el('labels'), who: el('who'), nameBox: el('name'), swatchRow: el('swatches'), chat: el('chat') }))((id) => document.getElementById(id)),       // the page's elements
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); if (document.pointerLockElement) document.exitPointerLock(); },      // stop walking and free the mouse while typing

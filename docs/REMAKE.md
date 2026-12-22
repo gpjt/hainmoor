@@ -878,6 +878,106 @@ it stands does this already. In a stirring every lantern gutters.
 Names are drawn by the shared code and are cleaned by it. (Built;
 seen in the pictures the two-browser test takes.)
 
+### The names
+
+How the names over people's heads and what they say look, since 22
+December 2026. Giles, the day before: "The ID tags above denizens'
+heads don't fit in with our aesthetic". Asked what it was about
+them: "Yes, it's the pill's look." (Not, then, that names show
+through fog and stone, which is the shared code's and stands.) The
+shared code places each name and gives it a look of its own, a dark
+pill with a border in the visitor's colour; this site's stylesheet
+overrides the look (`src/page.html`, the rules for `.wwwad-tag`).
+
+What he was shown, as stills of trial styles laid over the page, and
+what he said:
+
+- Three directions first (lettering only with a dot of colour; a
+  soft stain of paper; a quieter pill), each in the lantern's own
+  colour at his asking: "I think it would also be good if we could
+  soften the colours; I think you've already done that in that the
+  lanterns that people carry are a softer version of their chosen
+  colour, so perhaps it could match those?" Of the three: "I like
+  using the font from the title, that's much more in keeping than
+  the sans. However, might it be possible to put the names inside
+  roughly-drawn boxes using the colour that matches the lantern?",
+  with a picture of hand-drawn frames to go by (boxes of separate
+  pen strokes that cross at the corners, one side gone over twice).
+- The boxes, with a thin wash of paper inside (without it a small
+  name over a dark hood or stone cannot be read): "A is good. Can we
+  have less overlap at the corners, and maybe make the verticals
+  slant slightly? For each bubble, they would slant the same way,
+  but different bubble would slant differently. Not too much,
+  between 0 and 10 degrees. I think that would make it more hand
+  drawn".
+- Built leaning either way, up to 10 degrees. He agreed that 10 was
+  too much and that 6 looked right, and: "Let's set the max to 7
+  degrees, and also have them only slant in the direction that
+  Ada's does (but by random amounts 0-7) -- having them slant in
+  different directions is a bit confusing." (Ada's: the top to the
+  right.)
+- What is said was first made a torn scrap of paper with a faint
+  line round it, which was not what he meant: "No outlines, and blur
+  the edges, but keep the roughness of the edges. The idea is that
+  it's a part of the watercolour that was never painted on."
+- Of the whole: "I think this is a good starting point. I suspect
+  I'll have more thoughts after trying it, though." He had it built
+  in and committed on that. **He has seen stills only**, not the
+  names moving with people, and not on a phone of his own.
+
+What is built:
+
+- **A name** is the title's lettering (`--display`) in ink, with a
+  pale halo, in a box of four strokes in the lantern's colour. The
+  strokes run about two pixels past the corners at a name's own
+  size, the right-hand one is drawn twice, the top and bottom are a
+  hair out of true with the sides, and a thin wash of paper lies
+  inside. They are two layers under the name (its `::before` and
+  `::after`), drawn as plain bars and roughened by a filter
+  (`#rough`, at the foot of `src/page.html`), so every box is
+  roughened alike.
+- **The lean.** Both layers are skewed by `--lean`, so the uprights
+  lean and the lettering does not: 0 to 7 whole degrees, always the
+  same way. `dress` in `src/85-visitors.js` sets it on a visitor's
+  name from the number the shared code gives them for their stay, so
+  it is theirs while they stay and may differ the next time, as
+  their height does.
+- **The colour** (`--soft`) is the lantern's, by the sum that paints
+  the lantern in `src/85-visitors.js`: 65% of the visitor's colour
+  and 35% of a warm white, mixed as light. If that sum changes
+  there, change it here. It needs a browser that can do arithmetic
+  on a colour's parts; one that cannot gets a plainer mix of the
+  two, and one older still the visitor's colour as it is.
+- **What is said** is a patch of paper under the words, with no
+  outline: uneven corners, an edge roughened by a second filter
+  (`#torn`) and then blurred. In the fog it is only a little paler
+  than what is round it; in the parting it shows plainly. The
+  lettering is the page's sans, as it was: he was shown it in the
+  title's lettering too and has not said which.
+- A program's "BOT" mark sits inside the box, as the shared code
+  makes it.
+
+What it rests on, and what is not known:
+
+- Seen in stills of the built page: fog shut, the parting, close, a
+  phone's shape, and without the web fonts (the names fall back to
+  another serif). The stills were made by a script of mine that
+  draws seven people and their names without a server, placing the
+  names by the shared code's own sum; it is not in the repository.
+  The two-browser tests' pictures show real ones.
+- `dress` reaches the name through `v.el`, which the shared code
+  hands over but does not document. If it is ever not there, the
+  boxes lean four degrees, all alike.
+- Only the tests' Chromium has drawn this. Whether Safari and
+  Firefox roughen the lines and the patch as it does is not known;
+  where a browser does not, the boxes are straight-edged and the
+  patch smooth. What the filters cost a phone with many people in
+  view has not been measured.
+- Not changed, because they are the shared code's: names are drawn
+  over the picture, so they show through fog and stone out to 45 m,
+  where no figure can be seen; and two people standing close have
+  names that lie across each other.
+
 ## The rest of what is in it
 
 Each of these is small, comes after the fog works, and is shown to
@@ -1424,7 +1524,12 @@ taken up, say so here and say where its account is.
    height can all be changed in `src/page.html` with no change to
    the shared code. What cannot be changed from here: they are
    drawn over the picture, so fog and stones never hide them, and
-   they show out to 45 m. Nothing proposed yet.
+   they show out to 45 m. **Taken up on 22 December 2026 and
+   built**: names in roughly drawn boxes in the lantern's colour,
+   and what is said on a patch of unpainted paper. Its account,
+   with his words, is "The names" under "The people". Not closed:
+   "I think this is a good starting point. I suspect I'll have more
+   thoughts after trying it, though."
 2. **"I think we need at least one more discoverable thing."** (21
    December 2026.)
 

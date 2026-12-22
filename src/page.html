@@ -74,9 +74,34 @@ body:not([data-mode="walk"]) #soundBox { display: none; }
 body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
 /* On a narrow screen the chat's newest lines sit where the hint was, and lay across it: the hint goes above them (the site template's rule, 22 December 2026). */
 @media (max-width: 700px) { body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 126px; } }
-/* Other visitors' names, placed over their heads by the script. */
-/* Names over heads come from wwwad-visitors.js in wwwad-core, which brings their layout. Here: the colours of what is said, and only while walking. */
-#labels { display: none; --wwwad-bubble: rgba(241, 240, 234, 0.94); --wwwad-bubble-text: var(--ink); }
+/* Other visitors' names, placed over their heads by the script: wwwad-visitors.js in wwwad-core, which brings their layout and a
+   look of its own (a dark pill; what is said in a white bubble). Here they are made part of the picture (docs/REMAKE.md, "The names"),
+   and shown only while walking.
+   A name: the title's lettering in ink, in a box drawn roughly by hand in the colour of its owner's lantern. The box is four strokes
+   that run a little past its corners, the right-hand one drawn twice, with a thin wash of paper inside so that the name can be read
+   over a dark stone. Its uprights lean, by 0 to 7 degrees and all the same way (--lean, set for each visitor in src/85-visitors.js).
+   The strokes are in two layers under the name, roughened by the #rough filter at the foot of this page.
+   --soft is the lantern's colour as src/85-visitors.js makes it: 65% of the visitor's colour and 35% of a warm white, mixed as light.
+   An older browser gets a plainer mix, and one older still the colour itself. */
+#labels { display: none; }
+.wwwad-tag { --soft: var(--c, var(--paper)); }
+@supports (color: color-mix(in srgb, red 50%, blue)) { .wwwad-tag { --soft: color-mix(in srgb, var(--c, var(--paper)) 65%, #ffeecb); } }
+@supports (color: rgb(from red calc(255 * pow(r / 255, 2.2)) g b)) { .wwwad-tag { --soft: rgb(from var(--c, var(--paper)) calc(255 * (0.65 * pow(r / 255, 2.2) + 0.35)) calc(255 * (0.65 * pow(g / 255, 2.2) + 0.301)) calc(255 * (0.65 * pow(b / 255, 2.2) + 0.21))); } }
+.wwwad-tag .wwwad-name { position: relative; isolation: isolate; background: none; border: 0; border-radius: 0; padding: 0 9px 1px; font: 600 15.5px/1.3 var(--display); letter-spacing: 0.03em; color: var(--ink);
+  text-shadow: 0 0 4px rgba(241, 240, 234, 0.95), 0 0 2px rgba(241, 240, 234, 0.95), 0 0 9px rgba(241, 240, 234, 0.8); }
+.wwwad-tag .wwwad-name::before, .wwwad-tag .wwwad-name::after { content: ''; position: absolute; z-index: -1; inset: -3px -5px; filter: url(#rough); }
+.wwwad-tag .wwwad-name::before { transform: skewX(var(--lean, -4deg)) rotate(-0.6deg); background:       /* the top and bottom strokes, and the wash */
+  linear-gradient(var(--soft), var(--soft)) 0 2px / 100% 1.5px no-repeat,
+  linear-gradient(var(--soft), var(--soft)) 0 calc(100% - 3.5px) / 100% 1.8px no-repeat,
+  linear-gradient(rgba(241, 240, 234, 0.55), rgba(241, 240, 234, 0.55)) 3.5px 3px / calc(100% - 7px) calc(100% - 6px) no-repeat; }
+.wwwad-tag .wwwad-name::after { transform: skewX(var(--lean, -4deg)) rotate(0.5deg); background:         /* the uprights */
+  linear-gradient(var(--soft), var(--soft)) 2.5px 0 / 2.2px 100% no-repeat,
+  linear-gradient(var(--soft), var(--soft)) calc(100% - 3.5px) 0 / 1.4px 100% no-repeat,
+  linear-gradient(var(--soft), var(--soft)) calc(100% - 6.5px) 2px / 0.9px calc(100% - 4px) no-repeat; }
+/* What someone says: a patch of the paper that the wash never reached. No outline; a rough edge (the #torn filter), blurred. The patch
+   is a layer under the words, set in from the edge of its box so that the box (which cuts off a fourth line) does not cut the edge. */
+.wwwad-tag .wwwad-said { position: relative; isolation: isolate; background: none; color: var(--ink); padding: 11px 19px; margin-bottom: -4px; border-radius: 0; }
+.wwwad-tag .wwwad-said::before { content: ''; position: absolute; z-index: -1; inset: 7px; background: rgba(241, 240, 234, 0.95); border-radius: 9px 13px 8px 12px / 11px 8px 12px 9px; filter: url(#torn) blur(2.2px); }
 body[data-mode="walk"] #labels { display: block; }
 /* Chat is the shared box from wwwad-chat.js in wwwad-core, which brings its own layout. Here: only while walking. */
 body:not([data-mode="walk"]) #chat { display: none; }
@@ -97,6 +122,11 @@ body:not([data-mode="walk"]) #door { display: none; }
 <div id="door" class="ui" aria-live="polite"></div>
 <div id="joy" class="ui"><div id="knob"></div></div>
 <div id="labels" class="ui" aria-hidden="true"></div>
+<!-- What roughens the boxes round the names and the edges of what is said (the rules for .wwwad-tag, above). It draws nothing itself. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="torn" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07 0.13" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
 <div id="chat" class="ui"></div>
 <div id="fade"></div>
 
