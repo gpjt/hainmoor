@@ -168,4 +168,5 @@ function fogFrame(dt) {
   // The light where the ring is, for whoever is out in the fog: none for somebody in the parting, who has the place itself to see. It comes and goes a little with the breath.
   { const s = fog.stir * fog.stir * (3 - 2 * fog.stir), o = Math.max(out, 0.001), half = Math.atan2(11, o); U.uLure.value.set(-camera.position.x / o, -camera.position.z / o, s * (1 - p) * smoothstep(3, LOW + 4, o) * (1 + 0.18 * fog.breath), 1 / (half * half)); }
   if (forestMesh) forestMesh.visible = p > 0.003;
+  cairnFrame();                                            // (67-cairn.js)
 }

@@ -209,10 +209,24 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   it deployed (commit `5220b91`) said: "That looks great! I think we
   can treat this as done for now." No test checks how it looks: look
   at the pictures `npm run test:presence` takes.
+- **There is a cairn out to the north-west** (22 December 2026;
+  `src/67-cairn.js`; `docs/REMAKE.md`, "The cairn", has what Giles
+  asked for in his words): a heap that cannot be climbed, a stake,
+  and a form slumped against it that is turned to whoever looks, so
+  that nobody sees its back and it is never seen to turn. In a
+  stirring the fog opens between it and a visitor who is near
+  (`lane()` in `src/10-paint.js`), and by it there is a hush (the
+  wind drops, the rest is dulled; `#hush=N` makes it N times as
+  deep). It has no eyes, no light and no head: he withdrew the eyes,
+  and the brief's first rule stands. It is in no menu and not in
+  `place.json`. He walked up to it on a server here and kept it; the
+  hush's depth is a first guess that he may not have heard.
+  `test/signs.json` checks the collider, the facing, the lane and
+  the hush.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
-  talked it through.
+  talked it through. Since 22 December 2026 nothing is on it.
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.

@@ -96,16 +96,16 @@ function moorSound(play, level) {
 function moorWakes() { if (audio && audio.ctx && audio.on && audio.ctx.state !== 'running') { const r = audio.ctx.resume(); if (r && r.catch) r.catch(() => {}); } }       // at a press or a key: a browser may have held the sound back until one
 function soundFollows() {                                  // the wind comes and goes in gusts; under the mound it is a murmur from the door
   if (!audio || !audio.on) return;
-  const t = audio.ctx.currentTime, blow = gust(clock);
+  const t = audio.ctx.currentTime, blow = gust(clock), hush = cairn.hush * HUSH_TRIED;       // (hush: by the cairn the wind drops and the rest is dulled, 67-cairn.js)
   const inside = walker.mode === 'walk' && P.x > BARROW.face && P.gy < BY + 1 && Math.abs(P.z - BARROW.cz) < 3, deep = inside ? clamp((P.x - BARROW.face) / 6, 0, 1) : 0;
-  audio.out.gain.setTargetAtTime((0.5 + 0.9 * blow) * (1 - 0.8 * deep) * (1 - 0.8 * fog.stir) * (SOUND.solo && SOUND.solo !== 'wind' ? 0 : 1), t, 0.3);
+  audio.out.gain.setTargetAtTime((0.5 + 0.9 * blow) * (1 - 0.8 * deep) * (1 - 0.8 * fog.stir) * (1 - Math.min(1, 0.85 * hush)) * (SOUND.solo && SOUND.solo !== 'wind' ? 0 : 1), t, 0.3);
   // (The choir, the drums and the birds are heard from where the ring is. side: how far to the right of the way the visitor faces the middle
   // stone is, -1 to 1, and nothing for somebody in the ring, who has it all round them. away: how far out on the moor they are, 0 at the tall stones to 1 at the edge.)
   let side = 0, away = 0;
   { const e = camera.matrixWorld.elements, cx = -camera.position.x, cz = -camera.position.z, o = Math.hypot(cx, cz) || 1; side = (e[0] * cx + e[2] * cz) / o * smoothstep(LOW * 0.5, LOW + 8, o); away = smoothstep(TALL, EDGE, o); }
-  audio.music.plan(t + 2); audio.music.follow({ stir: fog.stir, part: fog.eased, under: deep, clock: wallClock(), side, away }, t);
+  audio.music.plan(t + 2); audio.music.follow({ stir: fog.stir, part: fog.eased, under: Math.max(deep, Math.min(1, 0.5 * hush)), clock: wallClock(), side, away }, t);
   audio.gust.frequency.setTargetAtTime((260 + 420 * blow) * (1 - 0.6 * deep), t, 0.3);
-  audio.whistle.frequency.setTargetAtTime(620 + 420 * blow, t, 0.5); audio.thin.gain.setTargetAtTime(0.5 * blow * (1 - deep), t, 0.3);
+  audio.whistle.frequency.setTargetAtTime(620 + 420 * blow, t, 0.5); audio.thin.gain.setTargetAtTime(0.5 * blow * (1 - deep) * (1 - Math.min(1, hush)), t, 0.3);
 }
 
 // --- frame loop ------------------------------------------------------------------------
@@ -179,7 +179,7 @@ async function main() {
   await stage('Stretching the paper', () => { buildPaper(); buildTerrain(); buildSky(); });
   await stage('Raising the stones', () => { buildRing(); buildTall(); buildGate(); });
   await stage('Heaping the barrow', () => { buildBarrow(); buildThorn(); buildForest(); });
-  await stage('Waiting for the fog', () => { buildPortals(); buildLeft(); flushBatches(); buildVisitors(); buildLights(); });
+  await stage('Waiting for the fog', () => { buildPortals(); buildLeft(); buildCairn(); flushBatches(); buildVisitors(); buildLights(); });
   scene.updateMatrixWorld(true);
   walker.bind(); net.bind(); bindSound();
   addEventListener('resize', resize);
@@ -228,7 +228,7 @@ function installDebug() {                                  // hooks for the head
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
     voice, sound,                                            // voice chat and the sound controls (89-voice.js), for the voice test
     moor: () => (audio ? { made: !!audio.ctx, on: audio.on, level: audio.level, state: audio.ctx ? audio.ctx.state : 'none' } : null),       // the moor's own sound, as the controls have left it (test/sound.json)
-    P, PLACES, THREE, scene, camera, renderer, net, keys, Q, portalLeaving: () => portalWays.leaving, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
+    P, PLACES, THREE, scene, camera, renderer, net, keys, Q, CAIRN, cairn, portalLeaving: () => portalWays.leaving, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
   };
 }

@@ -24,12 +24,12 @@ const SHUT = 0.115, PARTED = 0.024;                               // how thick t
 // stirs, how far the fog has opened on the far house (uHouse), how far its breath has drawn the fog in (uBreath, 1 in to -1 out), the furrow of what keeps pace with a walker (uPace, uTrail), where the dimming that passes over is and how deep (uShade: east, south, depth), and the colour of the dream at the
 // end of the barrow.
 const U = { uNoise: { value: noiseTex }, uPart: { value: 0 }, uDens: { value: SHUT }, uEye: { value: new THREE.Vector3() }, uHollowA: { value: new THREE.Vector3() }, uHollowB: { value: new THREE.Vector3() }, uGlow: { value: GLOW }, uTime: { value: 0 }, uBlown: { value: new THREE.Vector2() }, uShade: { value: new THREE.Vector3() }, uBreath: { value: 0 }, uLean: { value: 0 },
-  uPace: { value: 0 }, uTrail: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uStir: { value: 0 }, uHouse: { value: 0 }, uLure: { value: new THREE.Vector4() }, uDream: { value: new THREE.Color(0.9, 0.2, 0.6) } };
+  uPace: { value: 0 }, uTrail: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uStir: { value: 0 }, uHouse: { value: 0 }, uLure: { value: new THREE.Vector4() }, uLane: { value: new THREE.Vector4() }, uDream: { value: new THREE.Color(0.9, 0.2, 0.6) } };
 
 const FAR = { bearing: 166, up: 0.035 };                     // where the far house is: degrees round from north by east, and how far above the level its foot is (the sine of it)
 const COMMON = /* glsl */`
 const vec2 FAR_AT = vec2(${(FAR.bearing * Math.PI / 180).toFixed(5)}, ${FAR.up.toFixed(5)});
-uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir, uHouse, uBreath, uPace; uniform vec3 uTrail[6]; uniform vec3 uEye, uGlow, uShade, uHollowA, uHollowB; uniform vec2 uBlown; uniform vec4 uLure;
+uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir, uHouse, uBreath, uPace; uniform vec3 uTrail[6]; uniform vec3 uEye, uGlow, uShade, uHollowA, uHollowB; uniform vec2 uBlown; uniform vec4 uLure, uLane;
 vec4 cell(vec2 p) { return texture2D(uNoise, (floor(p) + 0.5) / 256.0); }
 vec4 soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(uNoise, (i + f + 0.5) / 256.0); }
 float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * soft(p).r; p = p * 2.03 + vec2(17.1, 9.2); a *= 0.5; } return s / 0.9375; }
@@ -126,6 +126,14 @@ vec2 furrow(vec2 p) {
   }
   return g * uPace;
 }
+// The lane to the cairn (67-cairn.js): while the sleeper stirs, the fog is open along the line from the eye to the cairn
+// (uLane: where the cairn is, and how far open, 0 to 1), narrow at the eye and wider at the cairn, ragged, and ending there.
+// lane(): over a spot, how far the fog is open.
+float lane(vec2 p) {
+  if (uLane.z < 0.002) return 0.0;
+  vec2 a = uEye.xz, ab = uLane.xy - a; float h = clamp(dot(p - a, ab) / max(dot(ab, ab), 0.0001), 0.0, 1.0), d = length(p - a - ab * h) / ((1.0 + 1.8 * h) * (0.75 + 0.6 * soft(p * 0.45 + 37.0).b));
+  return uLane.z * exp(-d * d);
+}
 // The sleeper's breath. While it stirs the fog is drawn in toward the middle stone and let out again: the fog that is seen
 // at a spot is the fog from further out, or from further in. Most at twelve metres from the stone, where it comes and goes
 // three and a half metres; nothing far out. drawn(): where the fog now at a spot would be lying, had nothing breathed.
@@ -134,7 +142,7 @@ vec2 drawn(vec2 p) { return p * (1.0 + max(uBreath * 0.29 * exp(1.0 - length(p) 
 // metres across, and in them are wisps: thin layers one above another, drawn out along the wind. All of it goes with the
 // wind (uBlown), the wisps faster than the banks, so that no shape lasts.
 float thick(vec3 q) {
-  float gathered = max(1.0 + 0.3 * uBreath * exp(-dot(q.xz, q.xz) / 400.0), 0.15) * (1.0 - 0.85 * furrow(q.xz).x);          // drawn in, there is more of it about the stone; and less where something has just gone through it
+  float gathered = max(1.0 + 0.3 * uBreath * exp(-dot(q.xz, q.xz) / 400.0), 0.15) * (1.0 - 0.85 * furrow(q.xz).x) * (1.0 - 0.9 * lane(q.xz));          // drawn in, there is more of it about the stone; and less where something has just gone through it
   q.xz = drawn(q.xz);
   float bank = soft((q.xz - uBlown) * 0.040 + vec2(3.0, 7.0)).r * 0.65 + soft((q.xz - uBlown * 1.3) * 0.095 + vec2(31.0, 5.0)).g * 0.35;
   float along = dot(q.xz - uBlown * 1.7, vec2(0.97, 0.24)), across = dot(q.xz, vec2(-0.24, 0.97));
@@ -168,7 +176,7 @@ float lying(vec3 p, float up) {
   vec2 q = drawn(p.xz) - uBlown * 1.4; float along = dot(q, vec2(0.97, 0.24)), across = dot(q, vec2(-0.24, 0.97)), d = way(p).w;
   float n = soft(vec2(along * 0.07, across * 0.20) + 80.0).a * 0.6 + soft(vec2(along * 0.17, across * 0.45) + 15.0).r * 0.4;
   vec2 f = furrow(p.xz);
-  return max(smoothstep(0.42, 0.72, n) * (1.0 - f.x), 0.9 * f.y) * exp(-max(up, 0.0) * 1.6) * smoothstep(1.5, 6.0, d) * min(d * 0.10, 1.6) * mix(1.0, 0.35, uPart);
+  return max(smoothstep(0.42, 0.72, n) * (1.0 - f.x) * (1.0 - lane(p.xz)), 0.9 * f.y) * exp(-max(up, 0.0) * 1.6) * smoothstep(1.5, 6.0, d) * min(d * 0.10, 1.6) * mix(1.0, 0.35, uPart);
 }
 // The dimming that passes over while the sleeper stirs, as if something large had come between the moor and the day. It is
 // never a shape: a patch some eighteen metres across with no edge to it, never the same from one moment to the next. Nothing

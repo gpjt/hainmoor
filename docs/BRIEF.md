@@ -161,6 +161,17 @@ project's dry, fussy catalogue of doors. This is its opposite.
   the blocks: pointed stones were drawn and were too plainly teeth
   ("The look", below). The stones of the later ring are of a size to
   sit on and to miss in fog, not trilithons. Its plan is open.
+- **The cairn** (added 22 December 2026; Giles's). Out on the moor,
+  a heap of stones that cannot be climbed, a stake in it, and a form
+  slumped against the stake that could be a body or an effigy. "It
+  is the remnants of some sacrifice (form unclear) by the people who
+  have mistakenly been worshipping the containment system and it has
+  been taken over by the sleeper as a connection to the world." It
+  is always turned to whoever looks, and each visitor sees it turned
+  to them. He first had it with glowing green eyes and withdrew
+  them ("glowing green eyes is weak"), and it is to have no
+  "well-defined head": so rule 1 stands, and nothing of it is a
+  face. `docs/REMAKE.md`, "The cairn".
 - **The stone in the middle**, which everybody takes for an altar
   and sits on. It is the stopper. The danger is greatest there, and
   the parting comes there.

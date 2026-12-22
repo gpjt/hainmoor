@@ -999,6 +999,115 @@ Giles as a picture before it is kept.
 - **Lights that are not visitors**: now and then, far off in the
   shut fog, a lantern with nobody under it.
 - **The far light**, between stirrings (in the parting, until 22 December 2026).
+- **The cairn**, out to the north-west (22 December 2026): below.
+
+## The cairn
+
+The one more thing to be found, which was the last item on the list:
+"I think we need at least one more discoverable thing." (Giles, 21
+December 2026.) Built on 22 December 2026 in `src/67-cairn.js`.
+
+**What he asked for.** Offered three kinds of thing (a place to
+find, a thing that happens, a thing a visitor does), he had the
+first in mind: "A cairn that you cannot climb. On top is a stake and
+slumped against it is a form, which could be a corpse or a guy
+Fawkes like effigy. Sometimes it appears to have glowing green eyes
+that are looking at you, regardless of where you are and your angle
+(as if it's twisting its head). Lore is that it is the remnants of
+some sacrifice (form unclear) by the people who have mistakenly been
+worshipping the containment system and it has been taken over by the
+sleeper as a connection to the world. Different viewers will see
+different things -- the eyes. What do you think. Too cheesy?"
+
+**What was said of it.** That the cairn and the form fit the place,
+and that the risk was all in the glowing eyes; and that eyes which
+look at a visitor come close to the brief's first rule ("It is never
+seen") and its "It is not horror". Giles: "I agree that glowing
+green eyes is weak. Can we think of some way to indicate that it's
+looking at someone without doing that? We probably don't want to
+give it a well-defined head as that would make it too obvious."
+Four ways were put to him: that it has no back; that the fog opens
+between it and a visitor; that its rags lean toward them; and a dark
+fold always on their side. "Let's try the first two together. And
+yes, a hush near the cairn is good." The other two are not built.
+So there are no eyes, no light and no head, and nothing here is a
+shape of the sleeper.
+
+**What is built.**
+
+- **Where.** At 38 m from the middle stone, to the north-west (a
+  bearing of 312 degrees), past the pool: inside where the fog
+  thickens, away from the barrow, the way in and the far house's
+  bearing. It is not in the Places menu and `place.json` does not
+  know of it: it is found by walking.
+- **The heap.** Five courses of rounded stones, about two metres
+  high, with a flat one on top. It is lopsided on purpose: it has
+  slipped to the south-west, where stones lie in the grass (one of
+  them white, like those laid at the way into the ring), and on the
+  steep side a dark slab leans against it. A stake stands in the
+  top, a little out of true, with three rags tied to it that the
+  wind moves. A walker cannot get onto the heap or through it (one
+  collider, a circle).
+- **The form** is tied to the stake and fallen to one side, its legs
+  out over the edge of the top stone. What might be a head is a lump
+  between the shoulders, the colour of the rest. Whether it was a
+  body or a thing of sacking is not to be told from it.
+- **It has no back.** It is a mesh of its own that is turned, every
+  frame, about the stake toward the eye. To each visitor it is
+  always as it was, slumped toward them with the stake behind it,
+  and what goes round as they walk is the heap. It is never seen to
+  turn. Two visitors on two sides each have it facing them: that is
+  his "Different viewers will see different things". Why the heap is
+  lopsided: were it alike all round, a form that always faces the
+  visitor would only look like a form.
+- **The lane.** While the sleeper stirs, the fog is open along the
+  line from a visitor's eye to the cairn (`lane()` in
+  `src/10-paint.js`, `uLane`): narrow at the eye, wider at the
+  cairn, ragged, and ending at the cairn, so that it stands sharp
+  against shut fog. The fog along it is thinned to a tenth, and the
+  mist on the ground is gone from it. It is whole for a visitor
+  within 34 m of the cairn and gone at 48 m: at the middle stone,
+  38 m off, it is four fifths open (where in a stirring the fog is
+  parted anyway), and it does not reach the way in. It is real fog thinned, as
+  the furrow is: nothing is painted as clearer than the fog on it.
+  Each visitor has their own.
+- **The hush.** By the cairn the wind drops and the rest is dulled:
+  it begins 16 m off and is whole at 5 m, all the time and not only
+  in a stirring. Whole, the wind is at about a seventh, and the
+  horns and whatever else is sounding are as they are halfway into
+  the tunnel under the mound (the same filters, by `under` in
+  `follow()`; `soundFollows` in `src/90-player.js`). `#hush=N` in
+  the address makes it N times as deep, for trying (0: none; 2: the
+  wind gone and everything as at the end of the tunnel).
+
+**What it rests on.** Giles walked up to it on a server here and
+said: "I think that works really well. Let's commit it and push it,
+then deploy". He did not say whether he had the sound on, so the
+hush's depth may not have been judged by ear: the amounts are a
+first guess, and nothing here can hear. Stills were looked at from
+four sides at seven metres, close, and from 24 m with the fog shut
+(the cairn is barely there) and in a stirring (it stands sharp at
+the end of the lane). `test/signs.json` checks that a walker is
+stopped at the heap from four sides, that the form faces the eye
+from five places, that the lane is open only in a stirring and only
+near, and that the hush is whole at the heap's foot and nothing at
+the pool and in the ring.
+
+**Not known, or left.**
+
+- Whether a visitor who has not been told notices that the form has
+  no back. It was the worry before it was built, and stills cannot
+  show it.
+- From the middle of the ring in the parting the cairn is 38 m off,
+  where the forest's shadows are; from the one spot looked at, a
+  tall stone stood in the way.
+- The form's legs pass through the stones under them as it turns,
+  by a few centimetres: not seen in the stills.
+- The form turns the same for a visitor who has asked for less
+  motion: to them, too, it does not move.
+- The scene has about 12,000 more triangles for it (some 112,000
+  where there were 100,000). What that costs a phone has not been
+  measured on one.
 
 ## The sound
 
@@ -1518,14 +1627,18 @@ middle of "The sound"). Nothing on it is decided, and nothing on it
 is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
-1. **"I think we need at least one more discoverable thing."** (21
-   December 2026.)
-
-(This was numbered 3 until 22 December 2026, and then 2: the items
-round it were closed one by one that day.)
+Nothing is on it now (22 December 2026): each thing he named has
+been taken up and closed, below.
 
 Closed, or never a thing of its own:
 
+- **"I think we need at least one more discoverable thing."** (21
+  December 2026.) Taken up on 22 December 2026: a cairn out to the
+  north-west that cannot be climbed, with a stake in it and a form
+  slumped against the stake that has no back; in a stirring the fog
+  opens between it and a visitor; and by it there is a hush. Its
+  account, with his words, is "The cairn". He walked up to it and
+  kept it: "I think that works really well."
 - **"The ID tags above denizens' heads don't fit in with our
   aesthetic"** (21 December 2026). Taken up on 22 December 2026:
   names in roughly drawn boxes in the lantern's colour, and what is
