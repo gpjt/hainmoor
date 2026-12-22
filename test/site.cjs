@@ -1,4 +1,4 @@
-// What the shared test tools need to know about this site. The tools are wwwad-core's (test/tools: prod, fail, shot) and
+// What the shared test tools need to know about this site. The tools are wwwad-core's (test/tools: prod, fail, shot, voice) and
 // wwwad-walk's (test/tools: prod, live, presence, portal); each says at its top what it reads from here.
 module.exports = {
   name: 'hainmoor',                                         // the page is served to the tests at https://hainmoor.test/
@@ -11,6 +11,11 @@ module.exports = {
 
   // Two browsers at once: two spots on open ground, and what the third entry of the Places menu is.
   presence: { front: [0.9, 22], behind: [1.2, 26.5], third: ['the barrow', [16.1, -4.6]], phoneDensity: 2 },
+
+  // Voice: where the one who speaks stands, where the one who listens stands (4.5 m off, well within the radius in
+  // place.json), and the listener at that same spot turned so the speaker is square on their right, then on their left.
+  // The speaker is north of the listener: facing west (90) puts the north on the right, facing east (270) on the left.
+  voice: { speaker: { walk: [0.9, 22] }, listener: { walk: [1.2, 26.5] }, onRight: { walk: [1.2, 26.5], yaw: 90 }, onLeft: { walk: [1.2, 26.5], yaw: 270 }, phoneDensity: 2 },
 
   // Where a visitor with no link starts, and one place by the name a link would use.
   spots: { start: [1, 39], named: ['the-ring', [0.4, 11.5]] },

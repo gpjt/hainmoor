@@ -1246,6 +1246,25 @@ where the eye is; `part` holds both, wherever the eye is, as it did.
 Not looked at on a phone as this is written. And he has "a related
 modification" to propose next.
 
+**The sound is worked by the shared controls** (22 December 2026,
+with voice chat: `CLAUDE.md`, "Voice"). The page's own Sound button
+is gone. In its place is wwwad-core's loudspeaker, one switch for
+everything a visitor hears, with a menu that has a slider for the
+moor's sound ("The moor": wind, horns and the rest together, from
+nothing to double) and one for voices. Nothing of the mix was
+changed: at 100% the moor sounds as it did. The slider turns the
+last gain, after the wind's clamp and the music's limiter
+(`moorSound()` in `src/90-player.js`), so above 100% the loudest
+moments can go past what can be played and be cut off: the shared
+controls allow double on purpose. What changes for a visitor, as the
+template's notes warn: the browser now remembers whether they left
+the sound on, and starts it at their first press or key next time;
+somebody who has never been here still finds it off. Voices are
+played by the shared code on a sound path of its own, as loud as
+they arrive: the moor's limiter does not see them, and nothing here
+turns the moor down under a voice. **How voices sit against the
+horns has not been heard by anyone.**
+
 Still open from before, for the same time: the drums' rhythm and
 their slap, which he put off until the whole could be heard; whether
 the choir should come in earlier; reverberation for the choir, drums
@@ -1319,7 +1338,12 @@ taken up, say so here and say where its account is.
    can wait a bit -- I'm doing some work on voice chat in another
    session that may interact". So the mix is not to be touched until
    that is known, beyond what he asks for himself (as he did with
-   the clearing).
+   the clearing). Voice chat was joined up here on 22 December 2026
+   ("The sound is worked by the shared controls", in "The sound"),
+   so this can be taken up once he has heard the two together. With
+   it: how far a voice carries on the moor (`radius`, 12 m, the
+   template's number), and how a voice echoes here (`tune`), both
+   his.
 
 Closed, or never a thing of its own:
 

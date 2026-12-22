@@ -73,8 +73,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   December 2026, when Giles tried it on a phone: "It worked really
   well!"; what the tunnel under the mound does to it came after and is
   pushed, and whether that is deployed is not known here;
-  step 7 of the remake): `src/88-sound.js`, started by the Sound
-  button, all of it made in the page from oscillators and noise, with
+  step 7 of the remake): `src/88-sound.js`, started by the
+  loudspeaker at the top of the page (the shared sound controls,
+  since 22 December 2026: "Voice", below; until then a Sound button
+  of the page's own), all of it made in the page from oscillators and noise, with
   no recordings. Horns warn in the fog; in a stirring a choir, hand
   drums and birds lure, on a tape that slips. `docs/REMAKE.md`, "The
   sound", has what it means, every verdict Giles gave by ear, what is
@@ -83,8 +85,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   the address flags (`#warn=`, `#lure=`, `#drums=`, `#birds=`,
   `#highs=`, `#solo=`). It was worked out by rendering files,
   measuring them and sending them to him: nothing here can hear, so
-  a change to the sound is his to judge. No test checks it beyond
-  that pressing Sound raises no error.
+  a change to the sound is his to judge. No test checks how it
+  sounds: `test/sound.json` checks only that the loudspeaker starts
+  it, that the menu's slider turns it down, and that a second press
+  stops it.
 - **The parting goes by where a visitor is** (22 December 2026;
   `docs/REMAKE.md`, "The clearing"): while the sleeper stirs the fog
   is parted in the low ring for whoever is there, thins from the tall
@@ -93,6 +97,56 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   side. Standing still no longer matters. Giles tried it behind a
   flag and kept it. `__dbg.view` takes `stir` (the stirring held, the
   fog by where the eye is) as well as `part` (both held).
+- **Voice chat is joined up, and has not been heard by anyone** (22
+  December 2026, not deployed as this is written). It is
+  `wwwad-core`'s shared code (pinned at `a73b154`), joined by the
+  steps in the site template's `CHANGES.md`
+  (`gpjt/wwwad-site-template` at `b4129c7`), and
+  `node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The
+  page's side" before changing anything of it. What this site holds:
+  - `place.json`: `"voice": {"radius": 12}` turns it on and says how
+    many metres a voice carries (the template's number; Giles has not
+    chosen one for the moor). Take the entry out and there is no
+    voice and no microphone; the loudspeaker stays, for the moor's
+    own sound.
+  - `src/89-voice.js`: tells the shared code where the visitor is,
+    where the others are and which way is the visitor's right, and
+    gives the moor's own sound to the controls (`background`, which
+    calls `moorSound()` in `src/90-player.js`; the slider is called
+    "The moor"). No `tune` yet: how a voice echoes here is Giles's to
+    set by ear, in the sound menu under "Advanced" ("Copy settings as
+    JSON" gives what to write there).
+  - `src/page.html`: `#sound` in the row of buttons and `#soundBox`
+    under it, which the shared code fills. `build.mjs` lists
+    `wwwad-icons.js`, `wwwad-voice.js` and `wwwad-sound.js`, in that
+    order. Places and Full screen are round pictures now too
+    (`wwwadIcon`, in `src/90-player.js`): code that changes what such
+    a button says must set its `aria-label`, not its text.
+  - `test/site.cjs`: `voice`, where the test's two visitors stand
+    (on open ground, 4.5 m apart). `npm run test:voice` starts the
+    real server and two browsers, one with a sound file for a
+    microphone, and takes two pictures of the controls: look at them.
+    It cannot say how anything sounds or that a real microphone
+    works.
+  - **Rules for voice**, which are about people's microphones and so
+    are not Giles's to waive lightly: raise it with him if a change
+    would touch one. Only the visitor turns their microphone on, by
+    pressing its button, in this visit: never from a remembered
+    setting, a link, or code here (nothing may call
+    `sound.microphone(true)` or `voice.speak(true)` unasked). Nothing
+    a microphone picks up is kept, logged, measured or sent anywhere
+    but to the people nearby. Do not change how the buttons and the
+    menu behave, and do not patch the shared files: tell Giles, and
+    note it in `TEMPLATE-NOTES.md`.
+  - **To be tried by people**, since no test can hear: on the
+    deployed site (sign-in and https are needed: only someone who
+    has joined in can speak or hear, and a browser gives a microphone
+    to no other kind of page), with a second person or a second
+    device in another room, on a phone as well as a desktop. On
+    `npm run serve` with no sign-in everyone is a watcher and there
+    is no microphone: that is not a fault.
+  - `TEMPLATE-NOTES.md`: what joining it up found, for whoever keeps
+    the template, core and walk. Giles decides whether to send it.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
@@ -121,7 +175,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:signs, test:presence, test:portal
+npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:signs, test:sound, test:presence, test:portal, test:voice
 npm run serve       # http://127.0.0.1:8767/
 npm run shot -- '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
 ```

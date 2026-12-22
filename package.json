@@ -13,15 +13,17 @@
     "test:pictures": "node node_modules/wwwad-core/test/tools/shot.cjs portals.json && node node_modules/wwwad-core/test/tools/shot.cjs portals-without.json",
     "test:fog": "node node_modules/wwwad-core/test/tools/shot.cjs fog.json",
     "test:signs": "node node_modules/wwwad-core/test/tools/shot.cjs signs.json",
+    "test:sound": "node node_modules/wwwad-core/test/tools/shot.cjs sound.json",
     "test:presence": "node node_modules/wwwad-walk/test/tools/presence.cjs",
     "test:portal": "node node_modules/wwwad-walk/test/tools/portal.cjs",
-    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:fog && npm run test:signs && npm run test:presence && npm run test:portal",
+    "test:voice": "node node_modules/wwwad-core/test/tools/voice.cjs",
+    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:fog && npm run test:signs && npm run test:sound && npm run test:presence && npm run test:portal && npm run test:voice",
     "shot": "node node_modules/wwwad-core/test/tools/shot.cjs",
     "study": "node docs/study/render.cjs"
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#73d34c3a3ba8d05d17cc3ca27e7d5928d632ab7e2bb1567dc386cd5b21a6871f",
+    "wwwad-core": "github:gpjt/wwwad-core#a73b154bb9d8cfb2cae32068417df8656d0f9752aca25163db98880bf1355950",
     "wwwad-walk": "github:gpjt/wwwad-walk#787e09788f64b0009432ed4357d424c7cf5eef75955c722bcc58e1a4f820af9f"
   },
   "devDependencies": {

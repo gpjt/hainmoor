@@ -244,6 +244,60 @@ Then in a browser:
    at the end of the passage into the mound.
 4. On a phone: walk, look, and open the chat.
 
+## Voice
+
+`place.json` turns voice chat on (`"voice": {"radius": 12}`, since 22
+December 2026); wwwad-core's `docs/VOICE.md`
+(`node_modules/wwwad-core/docs/VOICE.md`) is the owner's guide, with
+what it costs in traffic and what each setting does. To turn it off,
+take that entry out of `place.json` in the repository and update: the
+microphone goes, and the server hands out no voice connections. (The
+loudspeaker stays: it also works the moor's own sound.)
+
+**The update that brings it is a whole one**: `package.json` and
+`place.json` both changed, so every line under "Updating" below, and
+the restart.
+
+A page that listens or speaks opens a second WebSocket, at `/voice`,
+beside the ordinary one at `/ws`. `location /` in `deploy/nginx.conf`
+covers both, and how a WebSocket is passed on is set once for every
+site, so nginx should need nothing more. (wwwad-core's note says two
+sites built on it have run voice behind nginx set up this way. This
+site has not been deployed with voice as this is written.)
+
+After the restart the service's log should say that voice is on:
+
+```
+sudo journalctl -u hainmoor -n 30 --no-pager | grep -i voice
+```
+
+It should read `voice is on: heard within 12 m, at most 4 voices to a
+listener`. Then, in two browsers signed in as two people, standing
+near each other, both joined in:
+
+1. Each has, at the top right, a loudspeaker with an arrow beside it
+   and a microphone with a line through it, then Places and Full
+   screen as round pictures.
+2. In both, press the loudspeaker: the moor's own sound starts. In
+   one, press the microphone and say yes when the browser asks.
+   Speak: the other should hear it. Use headphones on at least one if
+   they are in the same room.
+3. Walk one of them away: the voice should fade, and be gone by
+   twelve metres.
+4. The arrow opens a menu with a slider called "The moor" and one
+   called "Voices".
+
+Someone who has not joined in has the loudspeaker and no microphone.
+
+**If the sound and a microphone are on and nothing is heard**, open
+the browser's developer tools on the listening page, on its Network
+tab, filtered to WebSockets (`WS`), and press the loudspeaker off and
+on. There should be a second connection, to `/voice?ticket=...`, that
+stays open. If it fails or closes at once, the trouble is between the
+browser and the site's server, and `/voice` not being passed on as a
+WebSocket is the first thing to suspect. If it stays open, the
+trouble is in the page.
+
 ## Updating
 
 As `wwwad`, in `/opt/hainmoor`:

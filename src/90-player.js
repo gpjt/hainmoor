@@ -26,6 +26,7 @@ function placeFor(slug) {
   return i < 0 || (dream && dreamsAt(wallClock()).barrow !== dream) ? 0 : i;
 }
 
+wwwadIcon($('placesBtn'), 'places'); wwwadIcon($('fsBtn'), 'fullscreen');       // the buttons at the top are round pictures, as the sound controls' are (wwwad-icons.js in wwwad-core)
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 1, z: 39, yaw: 0 },
@@ -33,7 +34,6 @@ const walker = wwwadWalk({
   refuse: (x, z) => { const out = x * x + z * z; return out > EDGE * EDGE && out > P.x * P.x + P.z * P.z; },       // far out in the fog there is no going further, only back
   places: PLACES, offMenu: OFF_MENU,
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
-  alsoButtons: [$('soundBtn')],
   canChat: () => net.present, openChat: () => net.chat.open(),
   onPlace() { standAside(); net.enter(); },                 // step aside from anyone already there, and tell the server
   onMode() { resize(); },                                   // the overview and the walk have different fields of view
@@ -57,15 +57,20 @@ function mistTurns(dt) {
   P.yaw += side * 0.42 * smoothstep(THICK, EDGE - 6, r) * smoothstep(-0.998, -0.93, outward) * m;      // by the metre, so that running out is turned as surely as walking out
 }
 
-// --- sound: wind, made from noise; off until asked for, shut out inside the barrow, and dropping when the sleeper stirs --------------------
+// --- sound: wind, made from noise; shut out inside the barrow, and dropping when the sleeper stirs --------------------
+// It is worked by the sound controls at the top of the page (wwwad-core's wwwad-sound.js, joined up in 89-voice.js), which
+// call moorSound(play, level) whenever either may have changed: `play`, whether the moor is to be heard at all, and `level`,
+// 1 for the mix as it was set by ear, and from 0 to 2 once a visitor has moved the slider. Nothing is made until the first
+// call with play true, which comes at a press or a key: a browser starts no sound before one. (Until 22 December 2026 this
+// was a button of the page's own, "Sound off".)
 let audio = null;
 const MASTER = 0.6;
-function toggleSound() {
-  const btn = $('soundBtn');
+function moorSound(play, level) {
   if (!audio) {
+    if (!play) return;
     const AC = window.AudioContext || window.webkitAudioContext; let ctx = null;
     try { ctx = AC ? new AC() : null; } catch (err) { ctx = null; }
-    if (!ctx) { btn.hidden = true; return; }
+    if (!ctx) { audio = { ctx: null, on: false }; return; }       // a browser with no sound: the loudspeaker then does nothing for the moor
     const n = ctx.sampleRate * 4, buf = ctx.createBuffer(2, n, ctx.sampleRate);
     for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); let last = 0; for (let i = 0; i < n; i++) { last = last * 0.985 + (Math.random() * 2 - 1) * 0.12; d[i] = last; } }       // brown-ish noise: more body than hiss
     const src = ctx.createBufferSource(), gust = ctx.createBiquadFilter(), whistle = ctx.createBiquadFilter(), thin = ctx.createGain(), out = ctx.createGain();
@@ -77,14 +82,18 @@ function toggleSound() {
     const cut = ctx.createWaveShaper(), master = ctx.createGain(); cut.curve = new Float32Array([-1, 1]); master.gain.value = MASTER; out.connect(cut); cut.connect(master); master.connect(ctx.destination);
     const all = ctx.createGain(), hold = ctx.createDynamicsCompressor(), trim = ctx.createGain(); all.gain.value = 0; hold.threshold.value = -8; hold.knee.value = 4; hold.ratio.value = 12; hold.attack.value = 0.003; hold.release.value = 0.25; trim.gain.value = 0.7;
     all.connect(hold); hold.connect(trim); trim.connect(master);
-    audio = { ctx, gust, whistle, thin, out, all, music: buildMusic(ctx, all, 7, TURN), on: false };
+    audio = { ctx, gust, whistle, thin, out, all, master, music: buildMusic(ctx, all, 7, TURN), on: false, level: 1 };
   }
-  audio.on = !audio.on;
-  if (audio.on && audio.ctx.state !== 'running') { const r = audio.ctx.resume(); if (r && r.catch) r.catch(() => {}); }
-  if (!audio.on) audio.out.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.25);
-  audio.all.gain.setTargetAtTime(audio.on ? 1 : 0, audio.ctx.currentTime, 0.25);
-  btn.textContent = audio.on ? 'Sound on' : 'Sound off'; btn.setAttribute('aria-pressed', String(audio.on));
+  if (!audio.ctx) return;
+  const t = audio.ctx.currentTime;
+  if (play !== audio.on) {                                 // (called again and again with the same values: nothing is done then)
+    audio.on = play;
+    if (play) moorWakes(); else audio.out.gain.setTargetAtTime(0, t, 0.25);
+    audio.all.gain.setTargetAtTime(play ? 1 : 0, t, 0.25);
+  }
+  if (level !== audio.level) { audio.level = level; audio.master.gain.setTargetAtTime(MASTER * level, t, 0.1); }       // the visitor's slider: the whole of the moor's sound, wind and all, louder or quieter
 }
+function moorWakes() { if (audio && audio.ctx && audio.on && audio.ctx.state !== 'running') { const r = audio.ctx.resume(); if (r && r.catch) r.catch(() => {}); } }       // at a press or a key: a browser may have held the sound back until one
 function soundFollows() {                                  // the wind comes and goes in gusts; under the mound it is a murmur from the door
   if (!audio || !audio.on) return;
   const t = audio.ctx.currentTime, blow = gust(clock);
@@ -172,7 +181,7 @@ async function main() {
   await stage('Heaping the barrow', () => { buildBarrow(); buildThorn(); buildForest(); });
   await stage('Waiting for the fog', () => { buildPortals(); buildLeft(); flushBatches(); buildVisitors(); buildLights(); });
   scene.updateMatrixWorld(true);
-  $('soundBtn').addEventListener('click', toggleSound); walker.bind(); net.bind();
+  walker.bind(); net.bind(); bindSound();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are? (wwwad-links.js in wwwad-core)
@@ -216,6 +225,8 @@ function installDebug() {                                  // hooks for the head
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     frames(n, dt = 0.1) { for (let i = 0; i < n; i++) update(dt); return { part: +fog.part.toFixed(3), yaw: +P.yaw.toFixed(3) }; },       // run the place on for a while, as the frame loop would
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
+    voice, sound,                                            // voice chat and the sound controls (89-voice.js), for the voice test
+    moor: () => (audio ? { made: !!audio.ctx, on: audio.on, level: audio.level, state: audio.ctx ? audio.ctx.state : 'none' } : null),       // the moor's own sound, as the controls have left it (test/sound.json)
     P, PLACES, THREE, scene, camera, renderer, net, keys, Q, portalLeaving: () => portalWays.leaving, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
   };

@@ -74,6 +74,9 @@ shadows), no post-processing.
   end of the barrow
 - `85-visitors.js` how other people look, and what core's visitors code
   needs to know about the moor
+- `88-sound.js` the moor's music, and `89-voice.js` the join to
+  wwwad-core's voice chat and sound controls (22 December 2026;
+  `CLAUDE.md` has both)
 - `90-player.js` the places, what wwwad-walk needs to know about the
   moor (its ground rule and its edge), wind sound, the frame loop, the
   resolution tuner, start-up and the tests' hooks

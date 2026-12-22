@@ -16,7 +16,9 @@ scene, and deployed from there at `hainmoor.gpjt.dev` on 10 December. On
 wwwad-core and wwwad-walk; the place itself is unchanged. Three portals
 lead out, to Amagasa Street, Nerathis and the Interstice, the tower
 with a door to every site, and each of those has a portal here. The
-Palazzo Lariano is reached through the Interstice. See `docs/DESIGN.md`; `docs/DEPLOY.md` is how it is
+Palazzo Lariano is reached through the Interstice. Since 22 December
+2026 people who have joined in can talk to each other (voice chat,
+from wwwad-core). See `docs/DESIGN.md`; `docs/DEPLOY.md` is how it is
 deployed, at `hainmoor.gpjt.dev`.
 
 ## Commands
@@ -26,7 +28,7 @@ npm install
 npx playwright install chromium     # once, for the tests; or set CHROME_PATH
 npm run check                       # build + syntax check
 npm run smoke                       # check, then one quick headless look at the page
-npm test                            # check, then every test (about five minutes)
+npm test                            # check, then every test (ten minutes or more)
 npm run serve                       # build, then serve it on http://127.0.0.1:8767/
 ```
 
