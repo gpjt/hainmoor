@@ -65,10 +65,17 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   `src/50-sky.js` and `src/65-signs.js`. Also, and `__dbg.view` takes
   `part` (0 to 1, to hold the fog) and `clock` for a picture. Since
   then, the same day: under the mound there is no fog, but the moor
-  seen from in there is still in fog; and in the parting there is a
-  far house with a lit window, to the south (`docs/REMAKE.md`, "The
-  far light", which also says why nothing painted may claim to be
-  less fog than lies on it).
+  seen from in there is still in fog; and there is a far house with a
+  lit window, to the south (`docs/REMAKE.md`, "The far light", which
+  also says why nothing painted may claim to be less fog than lies
+  on it). **The house is the builders', and since 22 December 2026
+  it is seen between stirrings, for about a minute in each gap, by
+  the clock, and never in the parting** (`glimpse` and `housing` in
+  `src/50-sky.js`; `__dbg.view` takes `house`, 0 to 1, to hold it
+  for a picture; with `#clock=130` it comes eight seconds after the
+  page opens). Built that day at Giles's asking; he watched it in
+  his browser on a server here ("That works well!") and had it
+  committed. Whether it is deployed is not known here.
 - **The sound is built, and deployed as it was at `5f34042`** (21
   December 2026, when Giles tried it on a phone: "It worked really
   well!"; what the tunnel under the mound does to it came after and is

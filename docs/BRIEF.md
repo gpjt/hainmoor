@@ -201,6 +201,11 @@ project's dry, fussy catalogue of doors. This is its opposite.
 - **A safe place that cannot be reached.** One far-off, kindly
   thing, for contrast: a lit window in the fog, say. The same
   country keeps the old rules of hospitality. What it is, is open.
+  (Settled since: a house with a lit window. And on 22 December 2026
+  Giles said whose it is: the builders', who would draw a visitor
+  away from the stones as their horns would drive them. So it is
+  seen between stirrings and never in them. `docs/REMAKE.md`, "The
+  far light".)
 
 ## The portals
 

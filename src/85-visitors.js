@@ -59,11 +59,11 @@ function buildVisitors() {
     precision highp float; varying vec3 vP, vN, vC; ${COMMON}
     void main() {
       vec3 col = vC * (0.8 + 0.45 * fbm(vP.xy * 3.0 + vP.z * 2.0)); col = mix(col, col * 1.7 + 0.06, smoothstep(0.3, 0.95, normalize(vN).y) * 0.5);
-      float w = washed(vP); gl_FragColor = vec4(dimmed(mix(col, paper(normalize(vP - uEye)), w), vP), w);
+      float w = washed(vP); gl_FragColor = vec4(dimmed(mix(col, gone(vP - uEye, w), w), vP), w);
     }` }), VISITOR_MAX);
   const lamps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.15, 0.09).translate(lx, ly, lz), new THREE.ShaderMaterial({ uniforms: U, vertexShader: figureVert(false), fragmentShader: /* glsl */`
     precision highp float; varying vec3 vP, vN, vC; ${COMMON}
-    void main() { float w = washed(vP) * 0.4; gl_FragColor = vec4(mix(vC, paper(normalize(vP - uEye)), w), 0.0); }` }), VISITOR_MAX);
+    void main() { float w = washed(vP) * 0.4; gl_FragColor = vec4(mix(vC, bare(normalize(vP - uEye)), w), 0.0); }` }), VISITOR_MAX);
   const glowGeo = new THREE.BufferGeometry();
   glowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(VISITOR_MAX * 3), 3)); glowGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(VISITOR_MAX * 3), 3));
   const glowMat = bloomMaterial(false);

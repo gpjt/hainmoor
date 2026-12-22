@@ -52,7 +52,7 @@ const SHEET_FRAG = /* glsl */`
   uniform sampler2D uPic; uniform float uHas, uMode, uAspect, uShow; uniform vec2 uSize; uniform vec3 uTint;
   ${COMMON}
   void main() {
-    vec3 pap = paper(normalize(vP - uEye)); float w = washed(vP);
+    float w = washed(vP); vec3 pap = gone(vP - uEye, w);
     if (uMode > 2.5) {
       // The pool: standing water, which is the paper again, a little darker, with the dream under it when there is one.
       vec2 c = (vUv - 0.5) * uSize; float rr = length(c);

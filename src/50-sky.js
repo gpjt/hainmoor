@@ -25,11 +25,35 @@ function buildSky() {
 const TURN = 180;
 // turn(t): the turn that clock time t is in: its number, when its stirring begins, how long that lasts, and the one moment
 // in it, not near either end, when something goes over (the dimming, below).
-function turn(t) {
-  const k = Math.floor(t / TURN), r = mulberry32(k * 7919 + 17), long = 60 + r() * 30, from = k * TURN + 8 + r() * (TURN - long - 16);
+function turnOf(k) {
+  const r = mulberry32(k * 7919 + 17), long = 60 + r() * 30, from = k * TURN + 8 + r() * (TURN - long - 16);
   return { k, long, from, swoop: from + 12 + r() * (long - 24) };
 }
+function turn(t) { return turnOf(Math.floor(t / TURN)); }
 function stirring(t) { const u = turn(t), at = t - u.from; return at <= 0 || at >= u.long ? 0 : Math.min(1, at / 6, (u.long - at) / 8); }
+
+// --- the far house: between stirrings, and the clock's ---------------------------------------
+// The house with the lit window, far to the south (farLight() in 10-paint.js), is the builders': the horns would drive a
+// visitor from the stones, and the house would draw them away. So it is not seen while the sleeper stirs. It is seen
+// between stirrings: once in each gap between one stirring and the next the fog opens toward it, for a minute, and closes
+// again (docs/REMAKE.md, "The far light"; Giles, 22 December 2026: "random (but the same for everyone), but about once
+// every 3 minutes, for 1 minute"). The gaps are from a quarter of a minute to nearly four minutes long, as the stirrings
+// fall: where there is not room for a minute the glimpse is shorter, and in a gap with no room for a short one there is none.
+// long: seconds the house is seen for. comes, goes: seconds the fog takes to open on it and to close. after: seconds it
+// keeps clear of the end of a stirring, while the parting shuts. before: and of the next one. least: the shortest glimpse.
+const HOUSE = { long: 60, comes: 9, goes: 12, after: 12, before: 6, least: 25 };
+// glimpse(k): the glimpse in the gap after the stirring of turn k: when it begins and how long it lasts, or null.
+function glimpse(k) {
+  const u = turnOf(k), a = u.from + u.long + HOUSE.after, room = turnOf(k + 1).from - HOUSE.before - a;
+  if (room < HOUSE.least) return null;
+  const long = Math.min(HOUSE.long, room); return { from: a + mulberry32(k * 3571 + 29)() * (room - long), long };
+}
+// housing(t): how far the fog has opened on the house at clock time t, 0 to 1.
+function housing(t) {
+  const k = Math.floor(t / TURN);
+  for (const g of [glimpse(k - 1), glimpse(k)]) { const at = g ? t - g.from : -1; if (g && at > 0 && at < g.long) return smoothstep(0, 1, Math.min(1, at / HOUSE.comes, (g.long - at) / HOUSE.goes)); }
+  return 0;
+}
 
 // --- the breath ---------------------------------------------------------------------------
 // While the sleeper stirs the wind has dropped, and the fog that hangs is drawn in toward the middle stone and let out
@@ -112,7 +136,8 @@ function shadeFrame(dt) {
 // (75-portals.js). The fog is one thickness for the whole of a view, set by where the eye is: nobody sees a clear place
 // from outside it. fog.held: a test, or a picture, holds the parting and the stirring at a value, wherever the eye is.
 // fog.stirred: a picture holds only the stirring, and the fog is at once as it would come to be where the eye is.
-const fog = { part: 0, stir: 0, held: null, stirred: null, eased: 0, blown: 0, breath: 0,
+// fog.housed: a picture, or a test, holds how far the fog has opened on the far house (null lets it go by the clock).
+const fog = { part: 0, stir: 0, held: null, stirred: null, house: 0, housed: null, eased: 0, blown: 0, breath: 0,
   pace: { x: 0, z: 0, s: 0, px: 0, pz: 0, dx: 0, dz: -1, side: 1, idle: 99, t: 0, going: 0, shown: 0, placed: false, trail: [] }, shade: { x: 0, z: 0, deep: 0, going: false, age: 0, turn: null } };
 // The wind: from the west and a little north, as the thorn is bent. It comes in gusts (the sound of it goes by the same
 // gusts, 90-player.js), it carries the fog, and it drops when the sleeper stirs: the fog then hangs. fog.blown: how far the
@@ -129,6 +154,8 @@ function fogFrame(dt) {
   const p = fog.eased = fog.part * fog.part * (3 - 2 * fog.part);
   const r = Math.hypot(camera.position.x, camera.position.z), close = smoothstep(THICK, EDGE, r);                // past the tall stones the fog closes in: that, not a wall, is what turns a visitor back
   const breath = REDUCED ? 1 : 1 + 0.07 * Math.sin(clock * 0.23) + 0.04 * Math.sin(clock * 0.091 + 2);
+  fog.house = (fog.housed !== null ? fog.housed : fog.held !== null || fog.stirred !== null ? 0 : housing(wallClock())) * (1 - p) * (walker.mode === 'intro' ? 0 : 1);       // never in the parting
+  U.uHouse.value = fog.house;
   U.uPart.value = p; U.uDens.value = lerp(SHUT, PARTED, p) * breath + close * close * 0.25;       // (under the mound there is no fog: way() in 10-paint.js leaves out what of a line of sight is in there)
   if (!REDUCED) fog.blown += windSpeed(clock, fog.stir) * dt;                                                    // for somebody who has asked for less motion the fog stands
   U.uBlown.value.set(WIND[0] * fog.blown, WIND[1] * fog.blown);

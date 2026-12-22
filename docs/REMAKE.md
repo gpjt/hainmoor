@@ -39,7 +39,9 @@ Agreed by Giles on 20 December 2026:
 Still asked, and built as proposed or not built:
 
 - **The safe place as a far light**, warm, low in the fog to the
-  south-east, seen only in the parting. Giles asked for it on 21
+  south-east, seen only in the parting (until 22 December 2026:
+  it is now seen between stirrings and never in the parting, "The
+  far light", below). Giles asked for it on 21
   December 2026 ("Let's add on the far light"), and it is built
   ("The far light", below): as a house with a lit window, since a
   light alone he could not tell from a lantern. He has seen it in
@@ -586,7 +588,11 @@ outside is pale with fog and the chamber's wall is dark. The test
 fails on the code as it was.
 
 **The far light.** The one kindly thing (`docs/BRIEF.md`, "A safe
-place that cannot be reached"): a lit window a long way off. Built on
+place that cannot be reached"): a lit window a long way off. **Since
+22 December 2026 it is the builders', and is seen between stirrings
+and not in them** ("Whose it is, and when", at the end of this part:
+read that first, since much of what follows was written when it
+showed in the parting). Built on
 21 December 2026 at Giles's asking, and changed three times that day
 by what he saw. Of the last, in his own browser: "That is exactly
 right, I think", and he had it committed and deployed (commit
@@ -651,9 +657,9 @@ right, I think", and he had it committed and deployed (commit
   pixels on a desktop and 45 across a phone held upright, where the
   window is a few pixels and its bars cannot be made out. Of its
   size in his browser: "it was a decent size".
-- **When**: only in the parting. It comes with the square of how far
-  the fog has parted, so it is the last thing to show and the first
-  to go.
+- **When**: as first built, only in the parting: it came with the
+  square of how far the fog had parted. Not since 22 December 2026:
+  "Whose it is, and when", below.
 - **How it is painted** (`farLight` in `src/10-paint.js`): the house
   is a pale grey wash, as the trees that were are, with its foot in
   the mist. It is in `paper()`, the colour that whatever the fog
@@ -673,6 +679,97 @@ right, I think", and he had it committed and deployed (commit
 - **A thing to know**: a house with a chimney and a window of four
   panes is plainly much later than the stones. The brief asks for
   nothing of the modern world, and names "a lit window" itself.
+
+**Whose it is, and when** (22 December 2026). Giles: "The 'safe
+haven' that appears during stirrings, I think, is actually a message
+from those who are trying to protect you from the sleepers. The
+carnyxes ... are trying to drive you away, the warm farmhouse is
+trying to draw you away. Therefore it should *not* be visible during
+stirrings. Instead, it should be visible at random intervals during
+the period between stirrings. That will also stop it from competing
+with the circle to draw people away." So the builders have a stick
+and a carrot, and the two lights (the gold stain where the ring is,
+the hot sharp window) take turns and pull opposite ways. **Built the
+same day. He saw stills, then watched it in his own browser on a
+server here: "That works well!", and had it committed.** He said
+nothing of how often or how long it shows, which is as below.
+
+- **By the clock, the same for everybody** (his answer: "Yes, I
+  think so"), and "random (but the same for everyone), but about
+  once every 3 minutes, for 1 minute". As built (`glimpse` and
+  `housing` in `src/50-sky.js`): once in each gap between one
+  stirring and the next the fog opens on the house, at a moment in
+  the gap that a seed made of the turn's number chooses. It keeps
+  twelve seconds clear of the end of a stirring, while the parting
+  shuts, and six of the next. It opens over nine seconds and closes
+  over twelve.
+- **It cannot always be a minute.** The gaps are as the stirrings
+  fall: from sixteen seconds to nearly four minutes. Where there is
+  room the glimpse is a minute; where there is not it is as long as
+  there is room for; and where there is not room for twenty-five
+  seconds there is none. Reckoned over twenty thousand turns: 95 in
+  100 gaps have a glimpse and 75 in 100 a whole minute; they last 57
+  seconds taking one with another; and there is one every 189
+  seconds. **That is the nearest to his words that the stirrings
+  allow without moving them, and is his to change.** With `#clock=0`
+  the sleeper stirs from 24 to 104 seconds and the house is seen
+  from 138 to 198.
+- **Never in the parting**, whatever is held: the house is taken out
+  by as much as the fog is parted. So in the parting the gap to the
+  south where a tall stone is gone has only the trees that were in
+  it. Asked whether that is all right: "Yes, I think that is OK.
+  I'll have to eyeball it to be sure."
+- **Walking toward it still ends in the mist turning the walker
+  back to the stones**, so the builders call a visitor away and
+  their own fog returns them, as is already so of the horns. Asked:
+  "Yes, that's right."
+- **It has land to stand on.** With the fog shut there is nothing
+  round it, and the house alone hung in the air. So it stands on a
+  low rise a long way off (`farLand` in `src/10-paint.js`): a pale
+  wash with a long back, lower to either side, its foot in the mist,
+  seen only where the fog has opened and fading out to either side
+  of the house's bearing. That fading is all the shape the opening
+  has.
+- **The fog between is never still**: wisps go across the house and
+  the rise with the wind and take more or less of them; the window's
+  light comes through better than the wall does. For a visitor who
+  has asked for less motion they stand.
+- **Whatever stands nearer hides it** (`gone` in `src/10-paint.js`).
+  Until now everything went to `paper()` as the fog took it, house
+  and all, which in the thin fog of the parting was right. In shut
+  fog it was not: a tall stone ten metres off, half taken, had the
+  window showing through it, and with that put right the window
+  still showed at the stone's foot, where the mist lies. Now a thing
+  lets the house show only if it is more than some thirty metres off
+  and the fog has wholly taken it, which in shut fog is anything
+  that far. Seen in a still from north-west of the ring, where a
+  tall stone stands in the way: the stone is whole and the house is
+  behind it.
+- **Tried and taken out: a rift.** What was proposed to him was that
+  the fog should thin along the way to the house. Built so, it made
+  no difference that could be seen on the ground (two stills, with
+  and without, could not be told apart), and it left a dark smudge
+  on any stone that stood in it. The rise and the wisps do what it
+  was for.
+- **The trees that were no longer need keeping out of its way**
+  (`farClear`, gone): they are drawn only in the parting, and the
+  house is never there then.
+- **Seen in stills**: from the middle stone wide, close and in a
+  phone's shape; a quarter, six tenths and wholly come; from thirty
+  metres east in the open; from the north-west with a stone before
+  it; and the parting with the house held, where it is not.
+  Moving, it has been seen only by Giles, in his browser ("That
+  works well!"); nothing here has seen the wisps cross it.
+- **Shown by a test** (`test/fog.json`): a pane of the window is
+  much brighter than the wall beside it when the fog has opened on
+  the house, with the fog shut; there is neither otherwise, nor in
+  the parting; it is the same from three metres nearer. And of the
+  clock: a glimpse in the gap after a stirring, never during one in
+  two thousand turns, never under twenty-five seconds; and with
+  nothing held the page's own fog opens on the house at its moment
+  and not in a stirring.
+- **For a picture**: `house` in `__dbg.view` holds how far the fog
+  has opened on it (0 to 1; `null` lets it go by the clock).
 
 ## The portals
 
@@ -797,7 +894,7 @@ Giles as a picture before it is kept.
   foot of the middle stone.
 - **Lights that are not visitors**: now and then, far off in the
   shut fog, a lantern with nobody under it.
-- **The far light**, in the parting.
+- **The far light**, between stirrings (in the parting, until 22 December 2026).
 
 ## The sound
 
@@ -822,8 +919,10 @@ settled:
 - The warning breathes in slow waves and never stops outside a
   stirring.
 - For later, not now: "maybe the safe haven appears when the entity
-  is weaker -- outside the stirring." (The far house shows in the
-  parting, which by this reading is when the sleeper is strongest.)
+  is weaker -- outside the stirring." (The far house showed in the
+  parting then, which by this reading is when the sleeper is
+  strongest. It was moved to between stirrings on 22 December 2026:
+  "The far light".)
 
 **A first pass was built and he has heard it as two files** (one
 stirring, with and without the wind), not yet in the place. His
@@ -1304,44 +1403,13 @@ is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
 1. **The far house is the builders', and should show between
-   stirrings and not in them** (22 December 2026). Giles: "The
-   'safe haven' that appears during stirrings, I think, is actually a
-   message from those who are trying to protect you from the
-   sleepers. The carnyxes ... are trying to drive you away, the warm
-   farmhouse is trying to draw you away. Therefore it should *not*
-   be visible during stirrings. Instead, it should be visible at
-   random intervals during the period between stirrings. That will
-   also stop it from competing with the circle to draw people away."
-   Talked over and agreed in outline ("Agreed. Let's shelve it for
-   now, including your questions -- I can answer them when we get
-   into it"). It is the "related modification" he spoke of when the
-   clearing was kept. As built it shows only in the parting ("The far
-   light", above). What was said to him, and the questions that
-   wait for him:
-   - It gives the builders a stick and a carrot, and the two lights
-     (the gold stain where the ring is, the hot sharp window) then
-     take turns and pull opposite ways. The house is at a fixed
-     bearing, 166 degrees, so between stirrings it would be a point
-     of reference; the Interstice gate is at about 191 degrees from
-     the middle stone, so it lies roughly beyond the way in.
-   - The difficulty: between stirrings a visitor sees some 20 m. The
-     house is painted in the paper and would show through any fog,
-     but would probably look stuck on. Proposed, and not tried: the
-     fog opens for a short while in that one direction, a rift, and
-     closes over it again. To be tried in pictures first.
-   - Asked, not answered: is the glimpse by the clock, the same for
-     everybody (assumed yes)? How often and how long (offered: one
-     in each gap between stirrings, sometimes two, each about 15
-     seconds, none in the last seconds before a stirring; the gap
-     is 90 to 120 seconds)? Is it all right that the gap to the
-     south where a tall stone is gone is then empty in the parting?
-     And that walking toward the house still ends in the mist
-     turning the walker back to the stones, so that the builders
-     call a visitor away and their own fog returns them (as is
-     already so of the horns)?
-   - The brief's line ("One far-off, kindly thing, for contrast")
-     does not say whose the house is, and would change; so would
-     the test of the far window in `test/fog.json`.
+   stirrings and not in them** (22 December 2026). **Taken up and
+   built the same day**: its account, with his words and his answers
+   to what was asked, is "The far light" under "The fog" ("Whose it
+   is, and when"). He watched it in his browser and kept it: "That
+   works well!" Not deployed when this was written. He was told
+   that a minute does not fit every gap between stirrings, and what
+   was built instead, and did not ask for a change.
 2. **"The ID tags above denizens' heads don't fit in with our
    aesthetic"** (21 December 2026). Found since, by reading
    `wwwad-visitors.js` in wwwad-core: the names are elements of the

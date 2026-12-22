@@ -21,29 +21,31 @@ const GLOW = new THREE.Vector3(-0.25, 0, -1).normalize();        // where the ha
 const SHUT = 0.115, PARTED = 0.024;                               // how thick the fog is, shut and parted
 // What every shader is told each frame (fogFrame in 50-sky.js): how far the fog has parted (0 shut, 1 parted), how thick it
 // is, where the eye is, the time, how far the wind has carried the fog (in metres, east and south), how much the sleeper
-// stirs, how far its breath has drawn the fog in (uBreath, 1 in to -1 out), the furrow of what keeps pace with a walker (uPace, uTrail), where the dimming that passes over is and how deep (uShade: east, south, depth), and the colour of the dream at the
+// stirs, how far the fog has opened on the far house (uHouse), how far its breath has drawn the fog in (uBreath, 1 in to -1 out), the furrow of what keeps pace with a walker (uPace, uTrail), where the dimming that passes over is and how deep (uShade: east, south, depth), and the colour of the dream at the
 // end of the barrow.
 const U = { uNoise: { value: noiseTex }, uPart: { value: 0 }, uDens: { value: SHUT }, uEye: { value: new THREE.Vector3() }, uHollowA: { value: new THREE.Vector3() }, uHollowB: { value: new THREE.Vector3() }, uGlow: { value: GLOW }, uTime: { value: 0 }, uBlown: { value: new THREE.Vector2() }, uShade: { value: new THREE.Vector3() }, uBreath: { value: 0 }, uLean: { value: 0 },
-  uPace: { value: 0 }, uTrail: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uStir: { value: 0 }, uLure: { value: new THREE.Vector4() }, uDream: { value: new THREE.Color(0.9, 0.2, 0.6) } };
+  uPace: { value: 0 }, uTrail: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uStir: { value: 0 }, uHouse: { value: 0 }, uLure: { value: new THREE.Vector4() }, uDream: { value: new THREE.Color(0.9, 0.2, 0.6) } };
 
 const FAR = { bearing: 166, up: 0.035 };                     // where the far house is: degrees round from north by east, and how far above the level its foot is (the sine of it)
 const COMMON = /* glsl */`
 const vec2 FAR_AT = vec2(${(FAR.bearing * Math.PI / 180).toFixed(5)}, ${FAR.up.toFixed(5)});
-uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir, uBreath, uPace; uniform vec3 uTrail[6]; uniform vec3 uEye, uGlow, uShade, uHollowA, uHollowB; uniform vec2 uBlown; uniform vec4 uLure;
+uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir, uHouse, uBreath, uPace; uniform vec3 uTrail[6]; uniform vec3 uEye, uGlow, uShade, uHollowA, uHollowB; uniform vec2 uBlown; uniform vec4 uLure;
 vec4 cell(vec2 p) { return texture2D(uNoise, (floor(p) + 0.5) / 256.0); }
 vec4 soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(uNoise, (i + f + 0.5) / 256.0); }
 float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * soft(p).r; p = p * 2.03 + vec2(17.1, 9.2); a *= 0.5; } return s / 0.9375; }
 // The paper, which is the fog and the sky: pale, greyer low down, and when the fog parts a sick green gold comes up in it
 // from beyond the ring, with veins in it like roots seen from beneath.
 // The far light: the one kindly thing, a lit window a long way off, low to the south where a tall stone is gone. It is
-// seen only while the fog is parted, and it is at a bearing and not at a place, as the sky is: nobody comes nearer to it
+// the builders', as the horns are: they would drive a visitor from the stones, and this would draw them away. So it is
+// seen between stirrings, for a minute at a time, when the fog opens on it (uHouse; housing() in 50-sky.js), and never
+// in the parting, which is the sleeper's. It is at a bearing and not at a place, as the sky is: nobody comes nearer to it
 // by walking. A warm point in the fog is what a visitor's lantern is, so what says this is something else is its shape:
 // a house, as pale as the trees that were, with smoke going up from it and the window in it. And the window is not
 // painted as the rest is: it is the one thing here that is hot and sharp, candlelight, and does not belong to the moor.
 // farLight(): for a direction, how much of the house's wash is there (x), how much of the window (y), and how much of
 // the light that falls from it on the wall round it (z).
 vec3 farLight(vec3 d) {
-  float come = uPart * uPart; if (come < 0.001) return vec3(0.0);
+  float come = uHouse; if (come < 0.001) return vec3(0.0);
   vec3 n = normalize(d); float u = atan(n.x, -n.z) - FAR_AT.x; u -= 6.28319 * floor(u / 6.28319 + 0.5); float v = n.y - FAR_AT.y;
   if (abs(u) > 0.14 || v < -0.03 || v > 0.20) return vec3(0.0);
   float wob = (fbm(vec2(u, v) * 70.0 + 3.0) - 0.5) * 0.006, e = 0.0022;       // the hand's edge is not straight
@@ -58,14 +60,10 @@ vec3 farLight(vec3 d) {
   float lit = (1.0 - smoothstep(wh.x - 0.0006, wh.x + 0.0006, abs(q.x))) * (1.0 - smoothstep(wh.y - 0.0006, wh.y + 0.0006, abs(q.y)));
   lit *= 1.0 - 0.8 * (1.0 - min(smoothstep(0.0010, 0.0020, abs(q.x)), smoothstep(0.0010, 0.0020, abs(q.y))));       // the bars across it
   float flame = 0.93 + 0.07 * sin(uTime * 6.1) * sin(uTime * 2.3 + 1.0);       // a candle is never quite steady (and is, for whoever has asked for less motion: uTime stands)
-  return vec3(max(house, smoke), lit * flame, house * exp(-dot(q, q) / 0.00042) * flame) * come;
-}
-// Where the far house is, and a little round it. The trees that were are nearer than it is, and a tree that the fog has
-// all but taken would still cut a dark line across the lit window: so in front of the house they are not drawn at all.
-float farClear(vec3 d) {
-  float come = uPart * uPart; if (come < 0.001) return 0.0;
-  vec3 n = normalize(d); float u = atan(n.x, -n.z) - FAR_AT.x; u -= 6.28319 * floor(u / 6.28319 + 0.5); float v = n.y - FAR_AT.y;
-  return (1.0 - smoothstep(0.062, 0.085, abs(u))) * smoothstep(-0.045, -0.025, v) * (1.0 - smoothstep(0.075, 0.10, v)) * smoothstep(0.0, 0.25, come);
+  // The fog between is never still: wisps of it go across the house with the wind, and take more or less of it. The
+  // window's light comes through them better than the wall does.
+  float veil = smoothstep(0.25, 0.75, fbm(vec2(u * 22.0 - uBlown.x * 0.13, v * 30.0 + uBlown.x * 0.02) + 51.0)), seen = come * mix(1.0 - 0.75 * veil, 1.0, come * come * 0.4);
+  return vec3(max(house, smoke) * seen, lit * flame * come * mix(1.0 - 0.35 * veil, 1.0, come * 0.4), house * exp(-dot(q, q) / 0.00042) * flame * seen);
 }
 // The light where the ring is (22 December 2026; docs/REMAKE.md, "The clearing"): from out in the fog while the sleeper stirs, a warm light toward the middle stone. uLure: the way to the middle stone from
 // the eye (xy: east, south), how strong the light is (z), and how narrow (w: one over the square of half its width, in radians; it is wider from near by).
@@ -92,7 +90,29 @@ vec3 plain(vec3 d) {                                          // the paper witho
   return col;
 }
 vec3 bare(vec3 d) { return lured(plain(d), d); }
-vec3 paper(vec3 d) { vec3 f = farLight(d); const vec3 hot = vec3(1.0, 0.985, 0.84); return mix(mix(mix(bare(d), vec3(0.36, 0.40, 0.44), f.x * 0.5), vec3(1.0, 0.80, 0.40), f.z * 0.6), hot, f.y); }       // the far house is behind the fog: whatever the fog has taken wholly shows it, as the sky does
+// The land the far house stands on: a low rise a long way off, seen where the fog has opened and nowhere else, paler than
+// the house and with its foot in the mist. Without it the house hung in the air. farLand(): how much of its wash, 0 to 1.
+float farLand(vec3 d) {
+  if (uHouse < 0.002) return 0.0;
+  vec3 n = normalize(d); float u = atan(n.x, -n.z) - FAR_AT.x; u -= 6.28319 * floor(u / 6.28319 + 0.5); float v = n.y - FAR_AT.y;
+  if (abs(u) > 0.6 || v > 0.06 || v < -0.09) return 0.0;
+  float top = 0.004 + 0.020 * (fbm(vec2(u * 5.0, 2.0) + 7.0) - 0.5) + 0.006 * (fbm(vec2(u * 31.0, 9.0)) - 0.5) - 0.05 * u * u;       // its skyline: a long back, lower to either side
+  float veil = smoothstep(0.25, 0.75, fbm(vec2(u * 9.0 - uBlown.x * 0.05, v * 30.0) + 51.0));
+  return uHouse * (1.0 - smoothstep(top - 0.0025, top + 0.0025, v)) * smoothstep(-0.075, -0.012, v + (fbm(vec2(u * 24.0 - uBlown.x * 0.03, 5.0)) - 0.5) * 0.03) * exp(-u * u / 0.05) * (1.0 - 0.5 * veil);
+}
+// housed(): a colour of the paper with the far house in it, and its land, as much as is seen of them (see: 0 to 1).
+vec3 housed(vec3 base, vec3 d, float see) {
+  if (uHouse * see < 0.002) return base;
+  vec3 f = farLight(d) * see; const vec3 hot = vec3(1.0, 0.985, 0.84);
+  base = mix(base, vec3(0.46, 0.50, 0.50), farLand(d) * see * 0.30);
+  return mix(mix(mix(base, vec3(0.36, 0.40, 0.44), f.x * 0.5), vec3(1.0, 0.80, 0.40), f.z * 0.6), hot, f.y);
+}
+vec3 paper(vec3 d) { return housed(bare(d), d, 1.0); }       // the far house is behind the fog: the sky shows it
+// gone(): what a thing goes to as the fog takes it (v: the way to it from the eye, in metres; w: how far taken). The far
+// house is behind everything, so whatever stands between it and the eye hides it: a stone that can be made out has no
+// window in it, nor has its foot where the mist lies on it. Only something a long way off that the fog has wholly taken
+// lets the house show, so that what cannot be seen does not cut a piece out of it.
+vec3 gone(vec3 v, float w) { vec3 d = normalize(v); return housed(bare(d), d, smoothstep(0.9, 1.0, w) * smoothstep(22.0, 34.0, length(v))); }
 // What keeps pace with a walker is never seen. What is seen is the fog and the mist on the ground parted along the way it
 // has just gone, heaped to either side, and closing again behind it: a furrow, ragged, a couple of metres wide. uTrail:
 // where it is now and five spots it has been, each with how far the fog there is still parted. furrow(): over a spot, how
@@ -194,7 +214,7 @@ function groundMaterial(mound, path) {
         col = mix(col, vec3(0.40, 0.33, 0.26), worn * 0.85);
         // The mist lies on the ground: far land goes to paper sooner than what stands on it, so no colour ends in a line.
         float far = way(vP).w, w = washed(vP); w = 1.0 - (1.0 - w) * exp(-max(far - 9.0, 0.0) * 0.075 * (1.0 - furrow(vP.xz).x) * (0.7 + 0.6 * fbm((drawn(vP.xz) - uBlown * 1.4) * 0.11 + 33.0))) * exp(-lying(vP, 0.0));
-        vec2 gone = furrow(vP.xz); w = mix(w * (1.0 - 0.8 * gone.x), 1.0, 0.45 * gone.y * (1.0 - gone.x));       // where something has just gone the ground is bare of fog, however thick it hangs, and the fog is heaped pale to either side
+        vec2 went = furrow(vP.xz); w = mix(w * (1.0 - 0.8 * went.x), 1.0, 0.45 * went.y * (1.0 - went.x));       // where something has just gone the ground is bare of fog, however thick it hangs, and the fog is heaped pale to either side
         vec3 d = normalize(vP - uEye);
         gl_FragColor = vec4(dimmed(mix(col, lured(plain(vec3(d.x, 0.02, d.z)), d), w), vP), w);
       }` });
@@ -241,8 +261,8 @@ const standMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
       float foot = (1.0 - smoothstep(0.0, vWash.y * (0.6 + 0.9 * fbm((vP.xz - uBlown) * 0.35 + vP.y * 0.2)), vP.y - vWash.x)) * smoothstep(5.0, 20.0, off);       // far off: close to, a thing stands on the ground
       w = 1.0 - (1.0 - w) * exp(-lying(vP, vP.y - vWash.x));
       w = clamp(w + foot * (0.25 + 0.75 * w) * 0.9, 0.0, 1.0) * mix(vGrow.z, vGrow.w, uPart);
-      if (vWash.w > 0.5 && vWash.w < 1.5) { w = mix(1.0, w, smoothstep(0.0, 1.0, uPart)); float clear = farClear(d); if (clear > 0.98) discard; w = mix(w, 1.0, clear); }                // the forest that was: not there at all until the fog parts
-      gl_FragColor = vec4(dimmed(mix(col, paper(d), w), vP), w);
+      if (vWash.w > 0.5 && vWash.w < 1.5) { w = mix(1.0, w, smoothstep(0.0, 1.0, uPart)); }                // the forest that was: not there at all until the fog parts
+      gl_FragColor = vec4(dimmed(mix(col, gone(vP - uEye, w), w), vP), w);
     }` });
 
 // --- under the mound -------------------------------------------------------------------
@@ -260,14 +280,14 @@ const caveMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
       float flick = 1.0 - 0.10 * uStir * (0.5 + 0.5 * soft(vec2(uTime * 9.0, 3.0)).r);
       vec3 col = stone * (0.035 + vCave.x * vec3(0.92, 0.94, 0.90)) + stone * vCave.y * mix(uDream, vec3(dot(uDream, vec3(0.3, 0.5, 0.2)) + 0.25), 0.4) * 2.6 * flick;       // the dream's light on stone, with less of its colour than the dream has
       float w = washed(vP); w *= mix(mix(0.6, 0.3, uPart), 1.0, smoothstep(10.0, 22.0, length(vP - uEye))); w = 1.0 - (1.0 - w) * exp(-lying(vP, 0.0));       // seen from outside, the mouth goes into the fog as the rest does, and a little later
-      gl_FragColor = vec4(mix(col, paper(normalize(vP - uEye)), w), w);
+      gl_FragColor = vec4(mix(col, gone(vP - uEye, w), w), w);
     }` });
 // What shows between the stones in there: nothing. The only true black in the place.
 const darkMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
   vertexShader: /* glsl */`varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: /* glsl */`
     precision highp float; varying vec3 vP; ${COMMON}
-    void main() { float w = washed(vP); w *= mix(mix(0.6, 0.3, uPart), 1.0, smoothstep(10.0, 22.0, length(vP - uEye))); w = 1.0 - (1.0 - w) * exp(-lying(vP, 0.0)); gl_FragColor = vec4(mix(vec3(0.012, 0.014, 0.016), paper(normalize(vP - uEye)), w), w); }` });
+    void main() { float w = washed(vP); w *= mix(mix(0.6, 0.3, uPart), 1.0, smoothstep(10.0, 22.0, length(vP - uEye))); w = 1.0 - (1.0 - w) * exp(-lying(vP, 0.0)); gl_FragColor = vec4(mix(vec3(0.012, 0.014, 0.016), gone(vP - uEye, w), w), w); }` });
 
 // --- the paper pass -------------------------------------------------------------------
 // The picture is painted into `paint`, with how far off each point is kept beside it, and then drawn to the screen through

@@ -203,6 +203,7 @@ function installDebug() {                                  // hooks for the head
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
       if (s.part !== undefined) fog.held = s.part;
+      if (s.house !== undefined) fog.housed = s.house;       // how far the fog has opened on the far house (0 to 1; null lets it go by the clock again)
       if (s.stir !== undefined) fog.stirred = s.stir;       // only the stirring held (null lets it go by the clock again): the fog is then as it would be where the eye is, as a visitor finds it
       if (s.clock !== undefined) clockShift = s.clock - Date.now() / 1000;
       if (s.t !== undefined) { clock = s.t; fog.blown = REDUCED ? 0 : s.t * 1.6; }       // the fog as it would be after that long of a middling wind
@@ -221,7 +222,7 @@ function installDebug() {                                  // hooks for the head
     portals: () => Object.fromEntries(PORTALS.map((p) => [p.key, pictures[p.key].has])),       // which doors have their pictures
     dreams: (t) => { const d = dreamsAt(t ?? wallClock()); return { barrow: d.barrow.key, parting: d.parting.key }; },       // which dreams are here at a time
     stirring: (t) => +stirring(t ?? wallClock()).toFixed(3), fog, draw, windSpeed, PACE, U, leftShown: () => !!leftMesh && leftMesh.visible, wisps, wisp, lightsAt, lightsShown: () => !!wispPoints && wispPoints.visible,
-    setClock(n) { clockShift = n - Date.now() / 1000; }, turn: (t) => turn(t ?? wallClock()), wallClock, placeFor,
+    setClock(n) { clockShift = n - Date.now() / 1000; }, turn: (t) => turn(t ?? wallClock()), glimpse, housing: (t) => +housing(t ?? wallClock()).toFixed(3), wallClock, placeFor,
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     frames(n, dt = 0.1) { for (let i = 0; i < n; i++) update(dt); return { part: +fog.part.toFixed(3), yaw: +P.yaw.toFixed(3) }; },       // run the place on for a while, as the frame loop would
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
