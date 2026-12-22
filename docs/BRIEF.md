@@ -185,8 +185,12 @@ project's dry, fussy catalogue of doors. This is its opposite.
   stones in front of them again. Some lights in the fog are not
   visitors.
 - **The barrow.** The tomb of people who mistook the place, built
-  close to what they thought holy, with the dream leaking strongest
-  at its far end.
+  close to what they thought holy. (Until 21 December 2026 this went
+  on "with the dream leaking strongest at its far end". Giles had
+  that taken out: it all but contradicts the line before it. The
+  barrow is a later accretion, and the sleeper is under the stone
+  circle, not under the mound. The portal at the barrow's far end
+  stays: "it's an excellent place to have one".)
 - **A safe place that cannot be reached.** One far-off, kindly
   thing, for contrast: a lit window in the fog, say. The same
   country keeps the old rules of hospitality. What it is, is open.

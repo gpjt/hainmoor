@@ -69,7 +69,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   far house with a lit window, to the south (`docs/REMAKE.md`, "The
   far light", which also says why nothing painted may claim to be
   less fog than lies on it).
-- **The sound is built and not yet deployed** (21 December 2026;
+- **The sound is built, and deployed as it was at `5f34042`** (21
+  December 2026, when Giles tried it on a phone: "It worked really
+  well!"; what the tunnel under the mound does to it came after and is
+  pushed, and whether that is deployed is not known here;
   step 7 of the remake): `src/88-sound.js`, started by the Sound
   button, all of it made in the page from oscillators and noise, with
   no recordings. Horns warn in the fog; in a stirring a choir, hand

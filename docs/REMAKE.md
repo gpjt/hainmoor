@@ -1125,6 +1125,53 @@ decided, and none is to be built before it has been talked through.
   and what would be a change to the shared code, is to be found out
   before anything is proposed.)
 - "I think we need at least one more discoverable thing."
+- Added after he had tried it deployed on a phone ("It worked
+  really well!"): "there are some mix changes we'll need, but
+  that can wait a bit -- I'm doing some work on voice chat in another
+  session that may interact". So the mix is not to be touched until
+  that is known.
+
+**Under the mound the horns go as the wind goes** (21 December 2026).
+Giles, of the tunnel: "The wind dies off as we walk into the tunnel,
+but the horns either don't, or are less quietened. At least on the
+phone it felt like they were not losing any volume". Measured, he was
+right. Deep inside, the wind falls by 13 dB below 250 Hz and by 20 to
+32 dB above it, because it is dulled as well as turned down; a phone
+plays only the part above. The horns were only turned down, by 14 dB,
+and 9 to 11 dB came of it, because the thing that holds the music's
+loudest moments down lets go as they fall (with his reverberation the
+horns are in it most of the time). Now the horns are turned down and
+dulled (`sunk` and `earth` in `src/88-sound.js`), after their
+reverberation so that what is ringing dulls with the rest, on a curve
+found by measuring: at a quarter, a half, three quarters and all of
+the way in they fall, between 250 Hz and 1 kHz, by 3 to 5, 6 to 8, 13
+to 19 and 19 to 27 dB, where the wind falls by 2 to 4, 5 to 10, 11 to
+18 and 21 to 29. The low horn's own note is left as a murmur, as the
+wind's is. Giles, having heard it (not deployed: the site is updated
+from what is pushed, and this was not yet committed): "That worked
+well."
+
+**The choir, drums and birds go the same way** (the same day). This
+note first said that they were left alone because the sleeper is
+under the mound. That was wrong, and Giles corrected it: "the barrow
+is a later accretion, from when people misunderstood the nature of
+the stone circle as a containment system for something evil. The
+sleeper itself is under the stone circle itself." **The sleeper is
+under the ring, not under the mound.** The brief had a line that led
+to the mistake, the barrow "with the dream leaking strongest at its
+far end", and he had it taken out: "it pretty much contradicts the
+'tomb of people who mistook the place' line. We can keep the portal
+there, as it's an excellent place to have one." (`docs/BRIEF.md` says
+where it was.) And of the sound: "the stirring music, drums and birds
+should be quietened by going inside it just as the horns and the wind
+are". They were already turned down in there; now they are dulled as
+well (`door` in `src/88-sound.js`), and measured the same way the
+choir falls, between 250 Hz and 2 kHz, by 2, 4 to 13, 10 to 31 and
+19 to 42 dB at a quarter, a half, three quarters and all of the way
+in. The birds, being high, are gone by halfway. Out on the moor a
+render of the whole measures as it did. Giles, having heard it (22
+December 2026): "That worked well", and he had both committed and
+pushed.
 
 Still open from before, for the same time: the drums' rhythm and
 their slap, which he put off until the whole could be heard; whether

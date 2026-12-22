@@ -62,7 +62,8 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
   const rate = ctx.sampleRate;
   // a room for it to be in: far off, and large. Noise dying away is all a reverberation is.
   const verb = ctx.createConvolver(); { const n = Math.floor(rate * 3.4), b = ctx.createBuffer(2, n, rate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (r() * 2 - 1) * Math.pow(1 - i / n, 2.6) * (i < 400 ? i / 400 : 1); } verb.buffer = b; }
-  const out = gain(1), wet = gain(0.5); out.connect(dest); verb.connect(wet); wet.connect(dest);
+  // (door: under the mound everything is dulled, as if heard from the door: the horns by a filter of their own, further on, and the rest by this one.)
+  const out = gain(1), wet = gain(0.5), door = ctx.createBiquadFilter(); door.type = 'lowpass'; door.Q.value = 0.5; door.frequency.value = 20000; out.connect(door); verb.connect(wet); wet.connect(door); door.connect(dest);
   // (how loud each part is to be, SOUND.warn and the rest, is a gain of its own after the part's: so it can be moved by hand, at once, whatever the part is doing)
   const level = {}, bus = (send, key, straight) => { const g = gain(0), k = gain(SOUND[key]), s = gain(send); g.connect(k); k.connect(straight || out); k.connect(s); s.connect(verb); level[key] = k; return g; };
   const slow = (period, depth, param) => { const o = ctx.createOscillator(), g = gain(depth); o.frequency.value = 1 / period; o.connect(g); g.connect(param); o.start(); };       // something that comes and goes, by itself
@@ -84,7 +85,12 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
   // that is, but made to a length (SOUND.hall.long), sized so that hall.wet 1 gives back as much as comes straight, kept from giving back what is above hall.tone,
   // and answering after hall.wait. He found the settings by ear in the place (SOUND.hall, above): six times as much comes back as comes straight.
   const horned = SOUND.chord === 'h', direct = gain(SOUND.hall.dry), hall = { into: gain(1), wait: ctx.createDelay(1), tone: ctx.createBiquadFilter(), wet: gain(SOUND.hall.wet), room: null, long: 0 };
-  hall.tone.type = 'lowpass'; hall.tone.Q.value = 0.5; hall.tone.frequency.value = SOUND.hall.tone * 1000; hall.wait.delayTime.value = SOUND.hall.wait; direct.connect(out); hall.into.connect(hall.wait); hall.tone.connect(hall.wet); hall.wet.connect(dest);
+  hall.tone.type = 'lowpass'; hall.tone.Q.value = 0.5; hall.tone.frequency.value = SOUND.hall.tone * 1000; hall.wait.delayTime.value = SOUND.hall.wait; hall.into.connect(hall.wait); hall.tone.connect(hall.wet);
+  // Under the mound the horns are a murmur from the door, as the wind is: quieter (sunk), and with nothing left of them above a low pitch (earth). Both come after
+  // the reverberation, so that what is still ringing goes dull with the rest. (As first built they were only turned down, by 14 dB, and less than that came of
+  // it, because the thing that holds the loudest moments down let go as they fell: measured, 9 to 11 dB where the wind falls 20 to 32, which is all of the wind
+  // that a phone can play. Giles, on a phone: "it felt like they were not losing any volume".)
+  const earth = ctx.createBiquadFilter(), sunk = gain(1); earth.type = 'lowpass'; earth.Q.value = 0.5; earth.frequency.value = 20000; direct.connect(earth); hall.wet.connect(earth); earth.connect(sunk); sunk.connect(dest);
   function room(long, t) {                                   // a room that long: the one before it is faded out as this one comes in
     const n = Math.floor(rate * Math.min(long, 10)), b = ctx.createBuffer(2, n, rate), c = ctx.createConvolver(), g = gain(0), was = hall.room;
     for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); let sum = 0; for (let i = 0; i < n; i++) { d[i] = (Math.random() * 2 - 1) * Math.pow(10, -3 * i / (rate * long)); sum += d[i] * d[i]; } const k = 1 / Math.sqrt(sum); for (let i = 0; i < n; i++) d[i] *= k; }
@@ -262,7 +268,8 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
     // the place, with sliders, on 21 December 2026: against what was first built, the horns up by a quarter, the high ones down to 0.6 of that, the choir 0.7, the drums 0.85.
     for (const key in level) level[key].gain.setTargetAtTime(SOUND[key], t, 0.05);
     if (horned) { const h = SOUND.hall; direct.gain.setTargetAtTime(h.dry, t, 0.05); hall.wet.gain.setTargetAtTime(h.wet, t, 0.05); hall.tone.frequency.setTargetAtTime(h.tone * 1000, t, 0.05); hall.wait.delayTime.setTargetAtTime(h.wait, t, 0.1); if (h.long !== hall.long) room(h.long, t); } over.gain.setTargetAtTime(SOUND.highs * 1.2, t, 0.05);
-    warn.gain.setTargetAtTime(0.475 * w * open, t, stir > 0 ? 1.4 : 0.08); bass.gain.setTargetAtTime(low, t, stir > 0 ? 1.0 : 0.06);
+    { const u = s.under || 0, dull = 250 * Math.pow(80, Math.pow(1 - u, 1.8)); sunk.gain.setTargetAtTime(Math.pow(10, -0.8 * Math.sqrt(u)), t, 0.15); earth.frequency.setTargetAtTime(dull, t, 0.15); door.frequency.setTargetAtTime(250 * Math.pow(80, Math.pow(1 - u, 2.1)), t, 0.15); }       // (2.1 and not 1.8: the rest is not held down as the horns are, and by measurement needs dulling a little sooner to fall as the wind does)
+    warn.gain.setTargetAtTime(0.475 * w * (horned ? 1 : open), t, stir > 0 ? 1.4 : 0.08); bass.gain.setTargetAtTime(low, t, stir > 0 ? 1.0 : 0.06);
     lure.gain.setTargetAtTime(0.42 * l * open, t, 1.6); birds.gain.setTargetAtTime(0.8 * b * open, t, 1.2);
     drums.gain.setTargetAtTime(d * open, t, d >= drummed ? 5 : 1.2); drummed = d;
   }
