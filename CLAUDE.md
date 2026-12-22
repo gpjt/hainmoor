@@ -145,8 +145,17 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     device in another room, on a phone as well as a desktop. On
     `npm run serve` with no sign-in everyone is a watcher and there
     is no microphone: that is not a fault.
-  - `TEMPLATE-NOTES.md`: what joining it up found, for whoever keeps
-    the template, core and walk. Giles decides whether to send it.
+  - `TEMPLATE-NOTES.md`: notes for whoever keeps the template, core
+    and walk, on anything of theirs that was wrong, misleading or
+    missing (what happened, what that rests on, one thing that would
+    have prevented it; no keys, nothing true only of one person's
+    machines). **There is no such file just now.** What joining voice
+    up found is in this repository's history, at commit `1d48391`
+    (`git show 1d48391:TEMPLATE-NOTES.md`): Giles passed it to the
+    keeper on 22 December 2026 and had the file taken out, so that
+    the next notes are a clean set. When there is something new to
+    say, start the file again with only the new entries, and tell
+    him. He decides whether to send it.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
