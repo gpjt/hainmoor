@@ -181,11 +181,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     the next notes are a clean set. When there is something new to
     say, start the file again with only the new entries, and tell
     him. He decides whether to send it. (What taking the owner's mix
-    into this site found, later on 22 December 2026, is not here:
-    the same piece of work did the Interstice too, and both sites'
-    notes are in that site's repository, in
-    `TEMPLATE-VOICE-NOTES.md`, so that he has one file to hand
-    over.)
+    into this site found, later on 22 December 2026, was not kept
+    here: the same piece of work did the Interstice too, and both
+    sites' notes went into one file in that site's repository, so
+    that he had one to hand over. He passed it on the same day and
+    had it taken out; it is in that repository's history, at
+    `git show aecb748:TEMPLATE-VOICE-NOTES.md`.)
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
