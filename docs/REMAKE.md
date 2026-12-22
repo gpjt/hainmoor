@@ -1082,9 +1082,11 @@ shape of the sleeper.
 
 **What it rests on.** Giles walked up to it on a server here and
 said: "I think that works really well. Let's commit it and push it,
-then deploy". He did not say whether he had the sound on, so the
-hush's depth may not have been judged by ear: the amounts are a
-first guess, and nothing here can hear. Stills were looked at from
+then deploy". Asked afterwards about the two things that had not
+been judged: "I did have the sound on, and it was just right", so
+the hush is settled as built, by his ear, and is not to be changed
+without his asking; and "The lane is good -- you can clearly see it
+from the centre." Stills were looked at from
 four sides at seven metres, close, and from 24 m with the fog shut
 (the cairn is barely there) and in a stirring (it stands sharp at
 the end of the lane). `test/signs.json` checks that a walker is
@@ -1093,14 +1095,27 @@ from five places, that the lane is open only in a stirring and only
 near, and that the hush is whole at the heap's foot and nothing at
 the pool and in the ring.
 
+**How it is come upon** (Giles, the same day): "Initially I was
+uncertain, because it's not clear from the entry point, but I think
+that we have a clear exploration route now. From the entry point
+you're lured into the ring for a stirring. From there you can see
+the cairn, so you can explore that. And of course there are always
+the floating lights. So I think we're all good." So that the lane
+reaches the middle of the ring is wanted: it is what shows a
+visitor in the parting where to go next. Do not draw it in.
+
 **Not known, or left.**
 
+- Whether it is deployed: asked from outside when this was written,
+  the public page was still the build before it (`5220b91`'s).
 - Whether a visitor who has not been told notices that the form has
   no back. It was the worry before it was built, and stills cannot
   show it.
 - From the middle of the ring in the parting the cairn is 38 m off,
-  where the forest's shadows are; from the one spot looked at, a
-  tall stone stood in the way.
+  where the forest's shadows are. He sees it clearly from there. In
+  the one still taken from in the ring, a pace or two off the
+  middle, a tall stone stood in the way: it is not seen from every
+  spot.
 - The form's legs pass through the stones under them as it turns,
   by a few centimetres: not seen in the stills.
 - The form turns the same for a visitor who has asked for less
@@ -1638,7 +1653,8 @@ Closed, or never a thing of its own:
   slumped against the stake that has no back; in a stirring the fog
   opens between it and a visitor; and by it there is a hush. Its
   account, with his words, is "The cairn". He walked up to it and
-  kept it: "I think that works really well."
+  kept it: "I think that works really well."; and of the place as
+  it now is, with the list empty: "So I think we're all good."
 - **"The ID tags above denizens' heads don't fit in with our
   aesthetic"** (21 December 2026). Taken up on 22 December 2026:
   names in roughly drawn boxes in the lantern's colour, and what is

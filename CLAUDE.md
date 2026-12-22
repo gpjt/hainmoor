@@ -219,8 +219,11 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   wind drops, the rest is dulled; `#hush=N` makes it N times as
   deep). It has no eyes, no light and no head: he withdrew the eyes,
   and the brief's first rule stands. It is in no menu and not in
-  `place.json`. He walked up to it on a server here and kept it; the
-  hush's depth is a first guess that he may not have heard.
+  `place.json`. He walked up to it on a server here and kept it,
+  with the sound on: the hush "was just right" (so it is settled, as
+  the rest of the sound is), and the lane, which shows from the
+  middle of the ring, is how a visitor learns the cairn is there: do
+  not draw it in. Whether it is deployed is not known here.
   `test/signs.json` checks the collider, the facing, the lane and
   the hush.
 - **What Giles wants looked at next** is kept in one list:
