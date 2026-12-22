@@ -64,7 +64,7 @@ function mistTurns(dt) {
 // call with play true, which comes at a press or a key: a browser starts no sound before one. (Until 22 December 2026 this
 // was a button of the page's own, "Sound off".)
 let audio = null;
-const MASTER = 0.45;       // how loud the whole of the moor's sound is. 0.6 until 22 December 2026, when Giles, with voices to hear beside it, had it at 75% of that (the slider in the sound menu, on the deployed site)
+const MASTER = 0.6;        // how loud the whole of the moor's sound is, before Giles's mix and the visitor's slider (`level`, below). With voices to hear beside it he had the moor at 75% of this: that is in his mix (SOUND_SETTINGS in 89-voice.js), where for some hours of 22 December 2026 it was here, as 0.45
 function moorSound(play, level) {
   if (!audio) {
     if (!play) return;
@@ -79,10 +79,10 @@ function moorSound(play, level) {
     src.connect(gust); gust.connect(out); src.connect(whistle); whistle.connect(thin); thin.connect(out); src.start();
     // In its gusts the wind has always gone past the loudest that can be played, and been cut off flat there. With tones sounding at the same time that would spoil them, so the wind is cut off
     // by itself first (cut: it sounds as it did), and then everything is turned down together (master) by enough that the wind and the rest (88-sound.js) fit. The rest has its loudest moments held down.
-    const cut = ctx.createWaveShaper(), master = ctx.createGain(); cut.curve = new Float32Array([-1, 1]); master.gain.value = MASTER; out.connect(cut); cut.connect(master); master.connect(ctx.destination);
+    const cut = ctx.createWaveShaper(), master = ctx.createGain(); cut.curve = new Float32Array([-1, 1]); master.gain.value = MASTER * level; out.connect(cut); cut.connect(master); master.connect(ctx.destination);
     const all = ctx.createGain(), hold = ctx.createDynamicsCompressor(), trim = ctx.createGain(); all.gain.value = 0; hold.threshold.value = -8; hold.knee.value = 4; hold.ratio.value = 12; hold.attack.value = 0.003; hold.release.value = 0.25; trim.gain.value = 0.7;
     all.connect(hold); hold.connect(trim); trim.connect(master);
-    audio = { ctx, gust, whistle, thin, out, all, master, music: buildMusic(ctx, all, 7, TURN), on: false, level: 1 };
+    audio = { ctx, gust, whistle, thin, out, all, master, music: buildMusic(ctx, all, 7, TURN), on: false, level };
   }
   if (!audio.ctx) return;
   const t = audio.ctx.currentTime;
@@ -91,7 +91,7 @@ function moorSound(play, level) {
     if (play) moorWakes(); else audio.out.gain.setTargetAtTime(0, t, 0.25);
     audio.all.gain.setTargetAtTime(play ? 1 : 0, t, 0.25);
   }
-  if (level !== audio.level) { audio.level = level; audio.master.gain.setTargetAtTime(MASTER * level, t, 0.1); }       // the visitor's slider: the whole of the moor's sound, wind and all, louder or quieter
+  if (level !== audio.level) { audio.level = level; audio.master.gain.setTargetAtTime(MASTER * level, t, 0.1); }       // Giles's mix times the visitor's slider: the whole of the moor's sound, wind and all, louder or quieter
 }
 function moorWakes() { if (audio && audio.ctx && audio.on && audio.ctx.state !== 'running') { const r = audio.ctx.resume(); if (r && r.catch) r.catch(() => {}); } }       // at a press or a key: a browser may have held the sound back until one
 function soundFollows() {                                  // the wind comes and goes in gusts; under the mound it is a murmur from the door

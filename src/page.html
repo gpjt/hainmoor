@@ -72,6 +72,8 @@ body[data-mode="walk"] .hud { display: flex; }
 body:not([data-mode="walk"]) #soundBox { display: none; }
 /* The Places menu, the hint, the fade and the joystick are laid out by wwwad-walk.js, from the wwwad-walk repository. */
 body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
+/* On a narrow screen the chat's newest lines sit where the hint was, and lay across it: the hint goes above them (the site template's rule, 22 December 2026). */
+@media (max-width: 700px) { body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 126px; } }
 /* Other visitors' names, placed over their heads by the script. */
 /* Names over heads come from wwwad-visitors.js in wwwad-core, which brings their layout. Here: the colours of what is said, and only while walking. */
 #labels { display: none; --wwwad-bubble: rgba(241, 240, 234, 0.94); --wwwad-bubble-text: var(--ink); }

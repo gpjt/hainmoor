@@ -15,7 +15,7 @@ module.exports = {
   // Voice: where the one who speaks stands, where the one who listens stands (4.5 m off, well within the radius in
   // place.json), and the listener at that same spot turned so the speaker is square on their right, then on their left.
   // The speaker is north of the listener: facing west (90) puts the north on the right, facing east (270) on the left.
-  voice: { speaker: { walk: [0.9, 22] }, listener: { walk: [1.2, 26.5] }, onRight: { walk: [1.2, 26.5], yaw: 90 }, onLeft: { walk: [1.2, 26.5], yaw: 270 }, phoneDensity: 2 },
+  voice: { speaker: { walk: [0.9, 22] }, listener: { walk: [1.2, 26.5] }, onRight: { walk: [1.2, 26.5], yaw: 90 }, onLeft: { walk: [1.2, 26.5], yaw: 270 }, ownSound: '__dbg.moor() && __dbg.moor().on ? __dbg.moor().level : 0', phoneDensity: 2 },
 
   // Where a visitor with no link starts, and one place by the name a link would use.
   spots: { start: [1, 39], named: ['the-ring', [0.4, 11.5]] },

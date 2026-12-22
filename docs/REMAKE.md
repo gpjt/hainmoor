@@ -1276,7 +1276,16 @@ where it was 0.6: the whole of the moor's sound, wind and all, 2.5
 dB lower, which is exactly what the slider did when he heard it.
 Nothing within the moor's own mix was changed. A browser that still
 remembers the slider at 75% turns the new level down again, until
-"Reset the mix" is pressed.)
+"Reset the mix" is pressed. Later the same day the shared code
+learned to take an owner's mix, and the 75% moved to where it
+belongs: what he copied is in the site whole (`SOUND_SETTINGS` in
+`src/89-voice.js`), `MASTER` is 0.6 again, and the moor is played at
+0.6 times 75%, which is what it was. Nothing a visitor hears is
+changed by that. What it buys is that the next settings he copies
+replace these as they come, and that the menu's "The moor 100%" and
+what "Copy settings as JSON" gives now mean his mix and what is
+heard. On a phone the walking hint was lifted clear of the chat's
+newest line in the same piece of work, as the template has it.)
 
 Still open from before, for the same time: the drums' rhythm and
 their slap, which he put off until the whole could be heard; whether

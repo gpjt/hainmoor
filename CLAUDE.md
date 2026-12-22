@@ -101,9 +101,11 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   devices** (22 December 2026: he gave "the sound settings that
   worked", which are in the code; what else he found he has not yet
   said). It is
-  `wwwad-core`'s shared code (pinned at `a73b154`), joined by the
+  `wwwad-core`'s shared code (pinned at `2d7a06a` since later the
+  same day, with `wwwad-walk` at `d1e4746`), joined by the
   steps in the site template's `CHANGES.md`
-  (`gpjt/wwwad-site-template` at `b4129c7`), and
+  (`gpjt/wwwad-site-template` at `b4129c7`, and brought up to its
+  `38cd362`, "the owner's mix", the same day), and
   `node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The
   page's side" before changing anything of it. What this site holds:
   - `place.json`: `"voice": {"radius": 12}` turns it on and says how
@@ -115,12 +117,24 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     where the others are and which way is the visitor's right, and
     gives the moor's own sound to the controls (`background`, which
     calls `moorSound()` in `src/90-player.js`; the slider is called
-    "The moor"). `tune` there, how a voice echoes here and how much
-    the far ear hears, is Giles's, set by ear on the deployed site
-    with two devices on 22 December 2026 and copied from the sound
-    menu ("Advanced", "Copy settings as JSON"): change it only with
-    numbers he gives. With them he had the moor's sound at 75%, which
-    is now `MASTER` in `src/90-player.js` (0.45, where it was 0.6).
+    "The moor"). `SOUND_SETTINGS` at its top is Giles's: how a voice
+    echoes here, how much the far ear hears, and how loud voices and
+    the moor are for a visitor who has touched nothing (the moor at
+    75% of what `MASTER` in `src/90-player.js` makes, voices at
+    full). He set it by ear on the deployed site with two devices on
+    22 December 2026 and copied it from the sound menu ("Advanced",
+    "Copy settings as JSON"). What he copies goes there whole, in
+    place of what is there, and the file gives it to both pieces of
+    shared code (`tune` and `mix`); then ask him to press "Reset the
+    mix" and "Reset advanced" in his own browser, or he hears the
+    mix twice over, his remembered sliders on top of the site's.
+    Change it only with numbers he gives. **Do not change `MASTER`
+    to set the moor against voices**: that is what the mix is for.
+    (It was done so for some hours, 0.45 for 0.6, before the shared
+    code took a mix; it sounds the same either way to a visitor who
+    has touched nothing.) "Copy settings as JSON" gives what is being
+    heard, of full, so what he copies next replaces what is there
+    and nothing has to be multiplied.
   - `src/page.html`: `#sound` in the row of buttons and `#soundBox`
     under it, which the shared code fills. `build.mjs` lists
     `wwwad-icons.js`, `wwwad-voice.js` and `wwwad-sound.js`, in that
@@ -130,7 +144,13 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   - `test/site.cjs`: `voice`, where the test's two visitors stand
     (on open ground, 4.5 m apart). `npm run test:voice` starts the
     real server and two browsers, one with a sound file for a
-    microphone, and takes two pictures of the controls: look at them.
+    microphone, and takes three pictures of the controls (a desktop
+    with the menu open, a phone, the phone with its menu open): look
+    at them. With `ownSound` there it also checks the moor's own
+    sound under the loudspeaker and its slider, and
+    `npm run test:sound` checks that a new visitor gets the moor at
+    0.75. **None of the test commands builds the page**: run
+    `npm run check` first, or they test the last build.
     It cannot say how anything sounds or that a real microphone
     works.
   - **Rules for voice**, which are about people's microphones and so
@@ -160,7 +180,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     keeper on 22 December 2026 and had the file taken out, so that
     the next notes are a clean set. When there is something new to
     say, start the file again with only the new entries, and tell
-    him. He decides whether to send it.
+    him. He decides whether to send it. (What taking the owner's mix
+    into this site found, later on 22 December 2026, is not here:
+    the same piece of work did the Interstice too, and both sites'
+    notes are in that site's repository, in
+    `TEMPLATE-VOICE-NOTES.md`, so that he has one file to hand
+    over.)
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
