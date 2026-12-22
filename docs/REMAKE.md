@@ -1104,10 +1104,14 @@ the floating lights. So I think we're all good." So that the lane
 reaches the middle of the ring is wanted: it is what shows a
 visitor in the parting where to go next. Do not draw it in.
 
+**Deployed** by him the same day: asked from outside after his
+update, the public page was the build of `23f188c` byte for byte
+(the same page as `14d4277`'s, since only notes changed between
+them). A first asking, some minutes earlier, had found the build
+before it: his pull had come but the page had not yet been rebuilt.
+
 **Not known, or left.**
 
-- Whether it is deployed: asked from outside when this was written,
-  the public page was still the build before it (`5220b91`'s).
 - Whether a visitor who has not been told notices that the form has
   no back. It was the worry before it was built, and stills cannot
   show it.

@@ -223,7 +223,8 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   with the sound on: the hush "was just right" (so it is settled, as
   the rest of the sound is), and the lane, which shows from the
   middle of the ring, is how a visitor learns the cairn is there: do
-  not draw it in. Whether it is deployed is not known here.
+  not draw it in. Deployed the same day (the public page was the
+  build of `23f188c`).
   `test/signs.json` checks the collider, the facing, the lane and
   the hush.
 - **What Giles wants looked at next** is kept in one list:
