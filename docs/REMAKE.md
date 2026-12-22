@@ -523,12 +523,17 @@ he says otherwise.
   stirring from its own clock, as the Interstice's sphere and chant
   are worked out, and no server knows of it. A visitor's clock may be
   some seconds out; nothing here needs better.
-- **The parting is a visitor's own.** While the sleeper stirs, the
-  fog parts for a visitor who is inside the low ring and has not
-  moved for ten seconds. It takes about fifteen seconds to open and
-  closes over eight when the stirring ends. Two people sitting on the
-  stone see it together, because both are still at the same stirring.
-  Somebody walking past the ring sees only the lesser signs.
+- **The parting is of the ring** (since 22 December 2026: "The
+  clearing", under "The sound", has how it came about). While the
+  sleeper stirs, the fog is parted for whoever is inside the low
+  ring, moving or not; it thins from the tall stones in; and from
+  further out there is thick fog with a warm light in it where the
+  ring is. It opens over eight seconds and closes over eight when
+  the stirring ends. Two people at one spot see the same.
+  (As first built it was a visitor's own: it came to somebody inside
+  the low ring who had not moved for ten seconds, took fifteen
+  seconds to open, and somebody walking past the ring saw only the
+  lesser signs.)
 - **As built, it closes slowly behind a visitor who walks out**: over
   eighteen seconds. The draft had it close "sooner and faster", and
   then the door in the parting could never have been reached: it is
@@ -1172,6 +1177,86 @@ in. The birds, being high, are gone by halfway. Out on the moor a
 render of the whole measures as it did. Giles, having heard it (22
 December 2026): "That worked well", and he had both committed and
 pushed.
+
+**The clearing** (22 December 2026: tried behind a flag,
+`#clearing=1`, and kept the same day; the flag is gone). It came of
+the first thing on his list, the onset of the stirring. Giles: "the
+stirring should not be dependent on where the user is standing";
+and of the parting as built, "the problem with stillness being
+rewarded is that I suspect no visitor will ever actually discover
+it ... in a virtual world, people are unlikely to do that unless
+there's a really good reason to stop", and "The mist is so thick
+that I think people will be discouraged from exploring too much
+because they have no points of reference". He first asked for the
+fog to thin over the whole place in every stirring. Told that the
+place would then be clear for a third to a half of all time (a
+stirring is 60 to 90 seconds in 180, and was given that length when
+it did not clear the fog), he called that "a good point". Three
+reaches for a parting that is of the place and not of the visitor
+were put to him: the low ring only; growing outward through the
+stirring to the edge; the whole place at once. He chose the first
+to try: "You're in the mist, the wind drops down to fifth, and if
+you look around you see a warm, enticing light coming from the
+centre. The mist is still thick. We could also have the horns drop
+a bit more than they do, and the choir and drums increase in
+volume. Ideally they would be positioned on the stereo stage so
+that they are coming from the inner stone circle ... If you go to
+the centre of the circle, you see what you would have seen if you'd
+started there."
+
+He tried it and kept it: "That works really well!", and then "I
+think that works really well. Let's bake it in". What it is:
+
+- The parting goes by where the eye is and not by standing still
+  (`fogFrame` in `src/50-sky.js`): in the low ring the fog is as
+  parted as the sleeper is stirring, between there and the tall
+  stones less and less, beyond them not at all. It opens over eight
+  seconds for somebody walking in (and so eight seconds into a
+  stirring for somebody already there, where it was twenty-five),
+  and shuts over eighteen on the way out, as before. The fog is
+  still one thickness for the whole view, set by where the eye is:
+  somebody outside does not see a clear place in the ring, they see
+  thick fog with a light in it.
+- The light (`lured()` in `src/10-paint.js`, `uLure`): a warm gold
+  stain in the paper in the direction of the middle stone, round and
+  low, wider from near by, a little stronger and weaker with the
+  breath, and gone for somebody in the parting. It is warm at his
+  word; the parting's own haze is the brief's sick green-gold, so
+  walking in goes from the one to the other. Seen in pictures from
+  39 and 48 m, at the tall stones, between the rings and in the
+  ring.
+- The sound (`follow()` in `src/88-sound.js`; `soundFollows` in
+  `src/90-player.js` says where the ring is): choir, drums and birds
+  are put to the left or right by where the middle stone is from the
+  way the visitor faces (up to three quarters of the way over;
+  nothing in the ring), and are fainter far out, by a third at the
+  edge. Nothing tells in front from behind. Out in the fog, measured
+  at the height of a stirring against what was built: the horns 2.6
+  dB lower, the choir 4.5 dB higher, the drums 2.3 dB higher. The
+  drums are higher by that in the ring too, since what is heard from
+  the ring cannot be louder far off than in it: that is a change to
+  a level he had set, made only under the flag. The horns are still
+  some 11 dB over the choir out there. With the ring fully to one
+  side the choir is 13.6 dB louder in that ear. All of these were
+  told to him before he kept it. So `DRUM_MIX` is 0.221 where he had
+  set 0.17.
+- What he asked to be sure of, and was told: what a visitor sees
+  and hears goes only by where they are and how far on the stirring
+  is, not by where they were when it began, but for the seconds the
+  fog takes to open (eight) and shut (eighteen). The eighteen are so
+  that a door seen from the stone can be reached before the fog
+  takes it; he was offered a shorter time and did not ask for it.
+  What keeps pace with a walker and the dimming that goes over were
+  always the visitor's own, and are as they were.
+
+With it, the brief's "Stillness is rewarded" went and its open
+question 1 was answered (`docs/BRIEF.md` says what was there), and
+`test/fog.json`, which checked the parting by standing still, checks
+it by place, and checks the light. For a picture, `__dbg.view` takes
+`stir` to hold only the stirring, so that the fog is as it would be
+where the eye is; `part` holds both, wherever the eye is, as it did.
+Not looked at on a phone as this is written. And he has "a related
+modification" to propose next.
 
 Still open from before, for the same time: the drums' rhythm and
 their slap, which he put off until the whole could be heard; whether

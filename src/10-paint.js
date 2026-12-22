@@ -24,12 +24,12 @@ const SHUT = 0.115, PARTED = 0.024;                               // how thick t
 // stirs, how far its breath has drawn the fog in (uBreath, 1 in to -1 out), the furrow of what keeps pace with a walker (uPace, uTrail), where the dimming that passes over is and how deep (uShade: east, south, depth), and the colour of the dream at the
 // end of the barrow.
 const U = { uNoise: { value: noiseTex }, uPart: { value: 0 }, uDens: { value: SHUT }, uEye: { value: new THREE.Vector3() }, uHollowA: { value: new THREE.Vector3() }, uHollowB: { value: new THREE.Vector3() }, uGlow: { value: GLOW }, uTime: { value: 0 }, uBlown: { value: new THREE.Vector2() }, uShade: { value: new THREE.Vector3() }, uBreath: { value: 0 }, uLean: { value: 0 },
-  uPace: { value: 0 }, uTrail: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uStir: { value: 0 }, uDream: { value: new THREE.Color(0.9, 0.2, 0.6) } };
+  uPace: { value: 0 }, uTrail: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3()) }, uStir: { value: 0 }, uLure: { value: new THREE.Vector4() }, uDream: { value: new THREE.Color(0.9, 0.2, 0.6) } };
 
 const FAR = { bearing: 166, up: 0.035 };                     // where the far house is: degrees round from north by east, and how far above the level its foot is (the sine of it)
 const COMMON = /* glsl */`
 const vec2 FAR_AT = vec2(${(FAR.bearing * Math.PI / 180).toFixed(5)}, ${FAR.up.toFixed(5)});
-uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir, uBreath, uPace; uniform vec3 uTrail[6]; uniform vec3 uEye, uGlow, uShade, uHollowA, uHollowB; uniform vec2 uBlown;
+uniform sampler2D uNoise; uniform float uPart, uDens, uTime, uStir, uBreath, uPace; uniform vec3 uTrail[6]; uniform vec3 uEye, uGlow, uShade, uHollowA, uHollowB; uniform vec2 uBlown; uniform vec4 uLure;
 vec4 cell(vec2 p) { return texture2D(uNoise, (floor(p) + 0.5) / 256.0); }
 vec4 soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(uNoise, (i + f + 0.5) / 256.0); }
 float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * soft(p).r; p = p * 2.03 + vec2(17.1, 9.2); a *= 0.5; } return s / 0.9375; }
@@ -67,7 +67,18 @@ float farClear(vec3 d) {
   vec3 n = normalize(d); float u = atan(n.x, -n.z) - FAR_AT.x; u -= 6.28319 * floor(u / 6.28319 + 0.5); float v = n.y - FAR_AT.y;
   return (1.0 - smoothstep(0.062, 0.085, abs(u))) * smoothstep(-0.045, -0.025, v) * (1.0 - smoothstep(0.075, 0.10, v)) * smoothstep(0.0, 0.25, come);
 }
-vec3 bare(vec3 d) {                                          // the paper without the far light's glow: the ground takes this, at the level of the sky's edge, and the glow by where it truly is
+// The light where the ring is (22 December 2026; docs/REMAKE.md, "The clearing"): from out in the fog while the sleeper stirs, a warm light toward the middle stone. uLure: the way to the middle stone from
+// the eye (xy: east, south), how strong the light is (z), and how narrow (w: one over the square of half its width, in radians; it is wider from near by).
+// lured(): a colour of the paper, with that light in it, for the direction it is truly seen in: the light is round, and low, and does not lie along the ground
+// to the visitor's feet.
+const float LURE_TALL = 1.5, LURE_UNDER = 3.0; const vec3 LURE_WARM = vec3(0.96, 0.80, 0.42), LURE_CORE = vec3(1.0, 0.94, 0.70);
+vec3 lured(vec3 col, vec3 d) {
+  if (uLure.z < 0.002) return col;
+  float to = dot(normalize(d.xz), uLure.xy), tall = d.y > 0.0 ? LURE_TALL : LURE_UNDER;
+  float lit = clamp(uLure.z * exp(-(2.0 * (1.0 - to) + tall * d.y * d.y) * uLure.w) * (0.8 + 0.4 * fbm(vec2(atan(d.x, -d.z) * 1.8, d.y * 3.6) + 9.0)), 0.0, 1.0);
+  return mix(mix(col, LURE_WARM, lit * 0.85), LURE_CORE, lit * lit * lit * 0.6);
+}
+vec3 plain(vec3 d) {                                          // the paper without the far light's glow: the ground takes this, at the level of the sky's edge, and the glow by where it truly is
   vec2 q = vec2(atan(d.x, -d.z) * 1.5, d.y * 3.0);
   vec3 col = mix(vec3(0.80, 0.82, 0.78), vec3(0.935, 0.93, 0.885), smoothstep(-0.05, 0.45, d.y + (fbm(q * 0.8) - 0.5) * 0.3));
   col = mix(col, vec3(0.56, 0.61, 0.66), smoothstep(0.55, 0.78, fbm(q * vec2(0.7, 1.6) + 40.0 - vec2(uBlown.x * 0.006, 0.0))) * 0.30 * smoothstep(0.1, 0.4, d.y));      // a wet grey blue, let run, and going over slowly with the wind
@@ -80,6 +91,7 @@ vec3 bare(vec3 d) {                                          // the paper withou
   col = mix(col, vec3(0.50, 0.58, 0.24), clamp(vein, 0.0, 1.0) * uPart * (0.06 + 0.42 * toward) * smoothstep(0.05, 0.35, d.y));
   return col;
 }
+vec3 bare(vec3 d) { return lured(plain(d), d); }
 vec3 paper(vec3 d) { vec3 f = farLight(d); const vec3 hot = vec3(1.0, 0.985, 0.84); return mix(mix(mix(bare(d), vec3(0.36, 0.40, 0.44), f.x * 0.5), vec3(1.0, 0.80, 0.40), f.z * 0.6), hot, f.y); }       // the far house is behind the fog: whatever the fog has taken wholly shows it, as the sky does
 // What keeps pace with a walker is never seen. What is seen is the fog and the mist on the ground parted along the way it
 // has just gone, heaped to either side, and closing again behind it: a furrow, ragged, a couple of metres wide. uTrail:
@@ -184,7 +196,7 @@ function groundMaterial(mound, path) {
         float far = way(vP).w, w = washed(vP); w = 1.0 - (1.0 - w) * exp(-max(far - 9.0, 0.0) * 0.075 * (1.0 - furrow(vP.xz).x) * (0.7 + 0.6 * fbm((drawn(vP.xz) - uBlown * 1.4) * 0.11 + 33.0))) * exp(-lying(vP, 0.0));
         vec2 gone = furrow(vP.xz); w = mix(w * (1.0 - 0.8 * gone.x), 1.0, 0.45 * gone.y * (1.0 - gone.x));       // where something has just gone the ground is bare of fog, however thick it hangs, and the fog is heaped pale to either side
         vec3 d = normalize(vP - uEye);
-        gl_FragColor = vec4(dimmed(mix(col, bare(vec3(d.x, 0.02, d.z)), w), vP), w);
+        gl_FragColor = vec4(dimmed(mix(col, lured(plain(vec3(d.x, 0.02, d.z)), d), w), vP), w);
       }` });
 }
 

@@ -1,8 +1,8 @@
 // ===========================================================================
 // The sky and the fog. There is no sky: paper in every direction. And the fog
 // is the heart of the place (docs/BRIEF.md): shut, a visitor sees a few stones
-// and no more; when the sleeper stirs it parts for whoever is in the ring and
-// still, and they see where they are.
+// and no more; when the sleeper stirs it parts for whoever is in the ring, and
+// they see where they are. From out on the moor there is then a light in it.
 // ===========================================================================
 
 function buildSky() {
@@ -101,12 +101,18 @@ function shadeFrame(dt) {
   U.uShade.value.set(s.x, s.z, s.deep);
 }
 
-// --- the parting: a visitor's own ----------------------------------------------------------
-// While the sleeper stirs, the fog parts for a visitor who is inside the low ring and has not moved for ten seconds. It
-// takes about fifteen seconds to open. Once open it stays while they are in the ring, and shuts when the stirring ends, or
-// when they walk out: over eighteen seconds then, which is time enough to reach the door that was seen from the stone, at
-// a walk and not dawdling (75-portals.js). fog.held: a test, or a picture, holds it at a value.
-const fog = { part: 0, stir: 0, still: 0, held: null, x: 0, z: 0, eased: 0, blown: 0, breath: 0,
+// --- the parting: of the ring ---------------------------------------------------------------
+// While the sleeper stirs, the fog is parted in the low ring, for whoever is there: it goes by where a visitor is, and so
+// two people at one spot see the same. (Until 22 December 2026 it came only to somebody who had stood still in the ring
+// for ten seconds. Giles: "I suspect no visitor will ever actually discover it". docs/REMAKE.md, "The clearing".) In the
+// low ring the fog is as parted as the sleeper is stirring; from there out to the tall stones less and less; beyond them
+// not at all, and there a visitor sees thick fog with a warm light in it where the ring is (lured() in 10-paint.js). It
+// opens over eight seconds for somebody walking in. It shuts when the stirring ends, or when they walk out: over eighteen
+// seconds then, which is time enough to reach the door that was seen from the stone, at a walk and not dawdling
+// (75-portals.js). The fog is one thickness for the whole of a view, set by where the eye is: nobody sees a clear place
+// from outside it. fog.held: a test, or a picture, holds the parting and the stirring at a value, wherever the eye is.
+// fog.stirred: a picture holds only the stirring, and the fog is at once as it would come to be where the eye is.
+const fog = { part: 0, stir: 0, held: null, stirred: null, eased: 0, blown: 0, breath: 0,
   pace: { x: 0, z: 0, s: 0, px: 0, pz: 0, dx: 0, dz: -1, side: 1, idle: 99, t: 0, going: 0, shown: 0, placed: false, trail: [] }, shade: { x: 0, z: 0, deep: 0, going: false, age: 0, turn: null } };
 // The wind: from the west and a little north, as the thorn is bent. It comes in gusts (the sound of it goes by the same
 // gusts, 90-player.js), it carries the fog, and it drops when the sleeper stirs: the fog then hangs. fog.blown: how far the
@@ -117,11 +123,9 @@ const windSpeed = (t, stir) => (0.8 + 1.6 * gust(t)) * (1 - CALM * stir) * WIND_
 // The hollow under the mound, where there is no fog: the passage and the chamber, as a box (way() in 10-paint.js).
 U.uHollowA.value.set(BARROW.face, BY - 0.5, BARROW.cz - 2.1); U.uHollowB.value.set(BARROW.end + 0.6, BY + 2.9, BARROW.cz + 2.1);
 function fogFrame(dt) {
-  fog.stir = fog.held !== null ? fog.held : stirring(wallClock());
-  if (Math.hypot(P.x - fog.x, P.z - fog.z) > 0.25) { fog.x = P.x; fog.z = P.z; fog.still = 0; } else fog.still += dt;
-  const inside = walker.mode === 'walk' && Math.hypot(P.x, P.z) < LOW + 0.8 && P.gy > BY - 5, want = fog.stir > 0 && inside && (fog.part > 0.02 || fog.still > 10) ? 1 : 0;
-  if (fog.held !== null) fog.part = fog.held;
-  else fog.part = clamp(fog.part + (want ? dt / 15 : -dt / (fog.stir > 0 && !inside ? 18 : 8)), 0, 1);
+  fog.stir = fog.held !== null ? fog.held : fog.stirred !== null ? fog.stirred : stirring(wallClock());
+  const out = Math.hypot(camera.position.x, camera.position.z), to = fog.stir * (walker.mode === 'intro' ? 0 : 1 - smoothstep(LOW + 0.8, TALL, out));
+  fog.part = fog.held !== null ? fog.held : fog.stirred !== null ? to : to > fog.part ? Math.min(to, fog.part + dt / 8) : Math.max(to, fog.part - dt / (fog.stir > 0 ? 18 : 8));
   const p = fog.eased = fog.part * fog.part * (3 - 2 * fog.part);
   const r = Math.hypot(camera.position.x, camera.position.z), close = smoothstep(THICK, EDGE, r);                // past the tall stones the fog closes in: that, not a wall, is what turns a visitor back
   const breath = REDUCED ? 1 : 1 + 0.07 * Math.sin(clock * 0.23) + 0.04 * Math.sin(clock * 0.091 + 2);
@@ -134,5 +138,7 @@ function fogFrame(dt) {
   U.uLean.value = REDUCED ? 0 : fog.stir * fog.stir * (3 - 2 * fog.stir);
   fog.breath = REDUCED ? 0 : breathing(wallClock()) * fog.stir * fog.stir * (3 - 2 * fog.stir); U.uBreath.value = fog.breath * BREATH_DEEP;
   U.uEye.value.copy(camera.position); U.uTime.value = REDUCED ? 0 : clock; U.uStir.value = REDUCED ? 0 : fog.stir;
+  // The light where the ring is, for whoever is out in the fog: none for somebody in the parting, who has the place itself to see. It comes and goes a little with the breath.
+  { const s = fog.stir * fog.stir * (3 - 2 * fog.stir), o = Math.max(out, 0.001), half = Math.atan2(11, o); U.uLure.value.set(-camera.position.x / o, -camera.position.z / o, s * (1 - p) * smoothstep(3, LOW + 4, o) * (1 + 0.18 * fog.breath), 1 / (half * half)); }
   if (forestMesh) forestMesh.visible = p > 0.003;
 }

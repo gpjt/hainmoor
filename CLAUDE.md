@@ -85,6 +85,14 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   measuring them and sending them to him: nothing here can hear, so
   a change to the sound is his to judge. No test checks it beyond
   that pressing Sound raises no error.
+- **The parting goes by where a visitor is** (22 December 2026;
+  `docs/REMAKE.md`, "The clearing"): while the sleeper stirs the fog
+  is parted in the low ring for whoever is there, thins from the tall
+  stones in, and from further out is thick with a warm light in it
+  where the ring is; the choir, drums and birds are heard from that
+  side. Standing still no longer matters. Giles tried it behind a
+  flag and kept it. `__dbg.view` takes `stir` (the stirring held, the
+  fog by where the eye is) as well as `part` (both held).
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.

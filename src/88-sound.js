@@ -53,7 +53,7 @@ const TUBE = { ground: 69.3, high: [4.6, 7.3] };
 // horns measured have, and too much under 250 Hz.)
 const HORNS = { ground: { slope: 0.6, thin: 280, flutter: 0.065, tremble: 0.14, trembleAt: 5, rough: 0.07, rings: [[560, 4, 2]], brass: 2.2, steep: 0.4, bell: [1100, 1600], breath: 0.02, colours: [330, 480, 760, 1150] },
   high: { slope: 1.3, thin: 0, flutter: 0.03, tremble: 0.22, trembleAt: 3.2, rough: 0, rings: [[1200, 9, 4]], brass: 0.45, steep: 0.3, bell: [2400, 3600], breath: 0.02, colours: [420, 760, 1700] } };
-const DRUM_MIX = 0.17;       // how much of the drums there is in the place, of what there is of them alone: they are meant to be at the edge of hearing
+const DRUM_MIX = 0.221;       // how much of the drums there is in the place, of what there is of them alone: they are meant to be at the edge of hearing (0.17 until 22 December 2026: 1.3 of that since, with the clearing, at Giles's asking)
 const SKIN = [[1, 1, 0.13], [1.59, 0.55, 0.08], [2.14, 0.45, 0.06], [2.65, 0.3, 0.045], [3.16, 0.2, 0.035], [3.6, 0.14, 0.03]];       // how a skin rings: each part of its sound as a multiple of its note, how strong, and for how long (seconds)
 
 function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn of the stirring (50-sky.js), which the tape below is cut by
@@ -63,7 +63,8 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
   // a room for it to be in: far off, and large. Noise dying away is all a reverberation is.
   const verb = ctx.createConvolver(); { const n = Math.floor(rate * 3.4), b = ctx.createBuffer(2, n, rate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (r() * 2 - 1) * Math.pow(1 - i / n, 2.6) * (i < 400 ? i / 400 : 1); } verb.buffer = b; }
   // (door: under the mound everything is dulled, as if heard from the door: the horns by a filter of their own, further on, and the rest by this one.)
-  const out = gain(1), wet = gain(0.5), door = ctx.createBiquadFilter(); door.type = 'lowpass'; door.Q.value = 0.5; door.frequency.value = 20000; out.connect(door); verb.connect(wet); wet.connect(door); door.connect(dest);
+  const out = gain(1), wet = gain(0.5), door = ctx.createBiquadFilter(); door.type = 'lowpass'; door.Q.value = 0.5; door.frequency.value = 20000; out.connect(door); verb.connect(wet); wet.connect(door);
+  const stage = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (stage) { door.connect(stage); stage.connect(dest); } else door.connect(dest);       // (stage: where all that is heard from, to one side or the other: follow())
   // (how loud each part is to be, SOUND.warn and the rest, is a gain of its own after the part's: so it can be moved by hand, at once, whatever the part is doing)
   const level = {}, bus = (send, key, straight) => { const g = gain(0), k = gain(SOUND[key]), s = gain(send); g.connect(k); k.connect(straight || out); k.connect(s); s.connect(verb); level[key] = k; return g; };
   const slow = (period, depth, param) => { const o = ctx.createOscillator(), g = gain(depth); o.frequency.value = 1 / period; o.connect(g); g.connect(param); o.start(); };       // something that comes and goes, by itself
@@ -260,8 +261,14 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
     const solo = SOUND.solo, part = s.part, stir = s.stir, open = 1 - 0.8 * (s.under || 0);
     if (stirred && stir <= 0) strike(t, true);              // the stirring is over: the warning comes back at a blow
     stirred = stir > 0;
-    let w = stir > 0 ? (1 - 0.92 * part) * (1 - 0.3 * stir) : Math.max(1 - 0.92 * part, 0.9), low = stir > 0 ? Math.pow(1 - part, 2) * (1 - 0.6 * stir) : 1;       // the bass goes from under it first
-    let l = Math.min(1, 0.3 * stir + 0.8 * part), b = part * part, d = stir * DRUM_MIX;
+    // part goes by where the listener is (the parting is of the ring: 50-sky.js), so all this is heard changing on the way in. Out in the fog the horns fall to a half
+    // and the ground to a quarter, and the choir is at a half; and choir and drums are fainter the further out (s.away), by a third at the edge. They are heard from where
+    // the ring is: s.side, how far to the right of the way the listener faces it lies. (Until 22 December 2026 the horns fell to seven tenths out there and the ground to
+    // four, the choir was at three tenths, and nothing was to one side: docs/REMAKE.md, "The clearing".)
+    const faint = 1 - 0.35 * (s.away || 0);
+    let w = stir > 0 ? (1 - 0.92 * part) * (1 - 0.5 * stir) : Math.max(1 - 0.92 * part, 0.9), low = stir > 0 ? Math.pow(1 - part, 2) * (1 - 0.75 * stir) : 1;       // the bass goes from under it first
+    let l = Math.min(1, 0.5 * stir + 0.6 * part) * faint, b = part * part, d = stir * DRUM_MIX * faint;
+    if (stage) stage.pan.setTargetAtTime(0.75 * Math.max(-1, Math.min(1, s.side || 0)), t, 0.12);
     if (solo) { w = solo === 'warn' ? 1 : 0; l = solo === 'lure' ? 1 : 0; b = solo === 'birds' ? 1 : 0; d = solo === 'drums' ? 1 : 0; low = 1; }
     if (stir > 0 || (solo && solo !== 'warn' && solo !== 'wind')) lay(s.clock, t);
     // How loud each part is (0.475 the horns, 1.2 the high ones against the ground, 0.42 the choir, DRUM_MIX the drums, 0.8 the birds) is as Giles set it by ear in

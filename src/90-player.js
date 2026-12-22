@@ -90,7 +90,11 @@ function soundFollows() {                                  // the wind comes and
   const t = audio.ctx.currentTime, blow = gust(clock);
   const inside = walker.mode === 'walk' && P.x > BARROW.face && P.gy < BY + 1 && Math.abs(P.z - BARROW.cz) < 3, deep = inside ? clamp((P.x - BARROW.face) / 6, 0, 1) : 0;
   audio.out.gain.setTargetAtTime((0.5 + 0.9 * blow) * (1 - 0.8 * deep) * (1 - 0.8 * fog.stir) * (SOUND.solo && SOUND.solo !== 'wind' ? 0 : 1), t, 0.3);
-  audio.music.plan(t + 2); audio.music.follow({ stir: fog.stir, part: fog.eased, under: deep, clock: wallClock() }, t);
+  // (The choir, the drums and the birds are heard from where the ring is. side: how far to the right of the way the visitor faces the middle
+  // stone is, -1 to 1, and nothing for somebody in the ring, who has it all round them. away: how far out on the moor they are, 0 at the tall stones to 1 at the edge.)
+  let side = 0, away = 0;
+  { const e = camera.matrixWorld.elements, cx = -camera.position.x, cz = -camera.position.z, o = Math.hypot(cx, cz) || 1; side = (e[0] * cx + e[2] * cz) / o * smoothstep(LOW * 0.5, LOW + 8, o); away = smoothstep(TALL, EDGE, o); }
+  audio.music.plan(t + 2); audio.music.follow({ stir: fog.stir, part: fog.eased, under: deep, clock: wallClock(), side, away }, t);
   audio.gust.frequency.setTargetAtTime((260 + 420 * blow) * (1 - 0.6 * deep), t, 0.3);
   audio.whistle.frequency.setTargetAtTime(620 + 420 * blow, t, 0.5); audio.thin.gain.setTargetAtTime(0.5 * blow * (1 - deep), t, 0.3);
 }
@@ -185,11 +189,12 @@ async function main() {
 
 function installDebug() {                                  // hooks for the headless render harness; never set on the published page
   window.__dbg = {
-    // A picture. Besides where to stand: part holds the fog at a value (0 shut, 1 parted; null lets it go by the clock again),
+    // A picture. Besides where to stand: part holds the fog and the stirring at a value, wherever that is (0 shut, 1 parted; null lets them go by the clock again),
     // and clock sets this visitor's clock, in seconds.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
       if (s.part !== undefined) fog.held = s.part;
+      if (s.stir !== undefined) fog.stirred = s.stir;       // only the stirring held (null lets it go by the clock again): the fog is then as it would be where the eye is, as a visitor finds it
       if (s.clock !== undefined) clockShift = s.clock - Date.now() / 1000;
       if (s.t !== undefined) { clock = s.t; fog.blown = REDUCED ? 0 : s.t * 1.6; }       // the fog as it would be after that long of a middling wind
       if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]); walker.setMode('walk'); update(0.016); }
@@ -209,7 +214,7 @@ function installDebug() {                                  // hooks for the head
     stirring: (t) => +stirring(t ?? wallClock()).toFixed(3), fog, draw, windSpeed, PACE, U, leftShown: () => !!leftMesh && leftMesh.visible, wisps, wisp, lightsAt, lightsShown: () => !!wispPoints && wispPoints.visible,
     setClock(n) { clockShift = n - Date.now() / 1000; }, turn: (t) => turn(t ?? wallClock()), wallClock, placeFor,
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
-    frames(n, dt = 0.1) { for (let i = 0; i < n; i++) update(dt); return { part: +fog.part.toFixed(3), still: +fog.still.toFixed(1), yaw: +P.yaw.toFixed(3) }; },       // run the place on for a while, as the frame loop would
+    frames(n, dt = 0.1) { for (let i = 0; i < n; i++) update(dt); return { part: +fog.part.toFixed(3), yaw: +P.yaw.toFixed(3) }; },       // run the place on for a while, as the frame loop would
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
     P, PLACES, THREE, scene, camera, renderer, net, keys, Q, portalLeaving: () => portalWays.leaving, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),

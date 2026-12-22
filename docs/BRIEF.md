@@ -130,8 +130,15 @@ project's dry, fussy catalogue of doors. This is its opposite.
   sleeper stirring, not a gift: the mist thins, and for a while the
   visitor sees where they are, with stones standing round them that
   they had walked past.
-- **Stillness is rewarded.** The parting comes to someone who has
-  reached the middle and stopped.
+- **The parting comes to someone who has reached the middle.** From
+  out on the moor, while the sleeper stirs, there is a warm light in
+  the fog where the ring is, and the fog thins on the way in to it.
+  (Until 22 December 2026 this was "Stillness is rewarded. The
+  parting comes to someone who has reached the middle and stopped."
+  Giles took the stopping out: "I suspect no visitor will ever
+  actually discover it", since in a virtual place nobody stops
+  without a reason; and the fog left a visitor "no points of
+  reference". `docs/REMAKE.md`, "The clearing".)
 - **The sound turns with it**: something low and dark while the fog
   is shut, opening into something brighter as it parts. Our own
   music, made for the place.
@@ -283,7 +290,11 @@ phone.
 
 1. **Is the parting each visitor's own, or everybody's at once?**
    The server knows nothing of the fog. Something shared would go by
-   the clock, as the Interstice's sphere and chant do.
+   the clock, as the Interstice's sphere and chant do. (Answered on
+   22 December 2026: it is of the place. The stirring goes by the
+   clock, the parting by where a visitor is, so that two people at
+   one spot see the same. Giles: "I basically want a stirring to be
+   the same for everyone.")
 2. **How far does the place act on a visitor?** Only what is seen
    and heard, or small things done to them: being turned round, a
    lantern guttering.
