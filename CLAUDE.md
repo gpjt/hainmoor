@@ -116,12 +116,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   "the sound is, I think, just right on Hainmoor", which closed
   every open question about the sound and the mix,
   `docs/REMAKE.md`, "The list"). It is
-  `wwwad-core`'s shared code (pinned at `97a417a` since that
-  night, with `wwwad-walk` at `ebac33f`), joined by the
+  `wwwad-core`'s shared code (pinned at `39b4d7e` since 23
+  December 2026, with `wwwad-walk` at `ebac33f`), joined by the
   steps in the site template's `CHANGES.md`
   (`gpjt/wwwad-site-template` at `b4129c7`, brought up to its
-  `38cd362`, "the owner's mix", the same day, and to its `ff94314`
-  that night: below), and
+  `38cd362`, "the owner's mix", the same day, to its `ff94314`
+  that night and to its `2d26fa5` on 23 December 2026: below), and
   `node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The
   page's side" before changing anything of it. What this site holds:
   - `place.json`: `"voice": {"radius": 12}` turns it on and says how
@@ -245,6 +245,20 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   its range is now named in a console warning, on which the voice
   test fails, and that test prints the moor's share of the mix
   beside the voices'.
+- **Someone who turns their microphone off and on is heard again**
+  (23 December 2026, wwwad-core `39b4d7e`, by the template's entry
+  "a microphone turned off and on is heard again"). Until then
+  nobody who had heard them before heard them again, for up to some
+  twenty-two minutes after they first turned it on: the count in
+  each message of sound begins again when the microphone is opened
+  again, and the listening page took that for a very long pause. The
+  fix is one line of the shared voice code; what is sent and the
+  server are as they were, and nothing of this site's own changed
+  but the pin. No test here shows it (the voice test's one speaker
+  presses the microphone once): it rests on core's own test of four
+  people speaking, and is to be tried with two devices. Core also
+  notes that nothing holds down how loud several voices are
+  together, and that nobody has yet heard whether that matters.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
