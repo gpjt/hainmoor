@@ -976,7 +976,9 @@ What it rests on, and what is not known:
   Firefox roughen the lines and the patch as it does is not known;
   where a browser does not, the boxes are straight-edged and the
   patch smooth. What the filters cost a phone with many people in
-  view has not been measured.
+  view has not been measured. (On Giles's own phone, "a high end
+  one", they "perform fine": 23 December 2026, in "The sound", where
+  his words are. A lesser phone is not known.)
 - Not changed, because they are the shared code's: names are drawn
   over the picture, so they show through fog and stone out to 45 m,
   where no figure can be seen; and two people standing close have
@@ -1126,7 +1128,9 @@ before it: his pull had come but the page had not yet been rebuilt.
   motion: to them, too, it does not move.
 - The scene has about 12,000 more triangles for it (some 112,000
   where there were 100,000). What that costs a phone has not been
-  measured on one.
+  measured on one. (On Giles's own phone, "a high end one", the
+  cairn is among what "perform fine": 23 December 2026, in "The
+  sound". A lesser phone is not known.)
 
 ## The sound
 
@@ -1253,11 +1257,12 @@ drawn at random each time, on tubes of our own choosing.
   "Fifth").
 - *The returning chord is the ground blown as hard as it can be*:
   full in a quarter of a second, and brassy with it.
-- `#chord=h` is this, and what there is with no flag. `#ground=`
+- `#ground=`
   moves all three horns (12 is where they are; 10 is two semitones
   lower). `#highs=` is how much of the two high horns (1 as they
-  are, 0 none). The three chords below are still there to compare
-  (`#chord=a`, `b`, `c`).
+  are, 0 none). (Until 23 December 2026 `#chord=h` was this, and what
+  there was with no flag, and the three chords below were still there
+  to compare, `#chord=a`, `b`, `c`: taken out that day, below.)
 
 What he heard of the horns alone, and what each turned out to be
 (all 21 December 2026; the measurements are of rendered files, since
@@ -1405,7 +1410,9 @@ nothing here can be heard by the one building it):
 
 **Three ways of making the chord and the choir**, because plain
 oscillators were what he heard as a synthesiser (`#chord=a`, `b` or
-`c`; `#choir=a`, `b` or `c`; `a` is what there is with no flag):
+`c`; `#choir=a`, `b` or `c`; `a` is what there is with no flag). The
+chord's three, and its flag, are out of the code since 23 December
+2026 (below); the choir's are still there:
 
 - `a`: from noise, through a narrow filter on each harmonic of each
   note. Each harmonic rings on as a string's does (the chord) or is
@@ -1637,6 +1644,38 @@ without his asking. Two things in that list were not put to him and
 stand as they were, neither of them a question of how it sounds: the
 old chords' flags are still in the code, and what the sound costs a
 phone has not been measured on one.
+
+**Both were put to him on 23 December 2026.** Of the cost: "Name
+filters, cairn and sound perform fine on my phone, though it's a
+high end one. Will have to see how it holds up with lower end ones
+-- that holds for everything though." So on a phone of his it is
+well, and a lesser phone is not known, for this as for the rest of
+the place. (Of the sound menu lying over the title on a phone, the
+same day: "Not bothered about the sound menu covering things, that's
+OK for a pop-up.") Of the old chords: "We can get rid of the #chord
+flag." So the chord that the horns replaced, in its three makings,
+is out of `src/88-sound.js`, with what only it used: its notes, the
+murmur of off-tune notes and breath under it, a second noise that
+its strings were made from, and its being struck again every few
+seconds, which with the horns did nothing. `#chord=` now does
+nothing. It can be read at `git show ed5df1a:src/88-sound.js`.
+
+What that rests on. The horns are built by the same lines as
+before, and nothing that was taken out made a sound with them: by
+reading. A minute of the warning alone, made from the old code and
+from the new at eight seeds each, measures the same within the
+spread from one seed to the next (old: 13.4 dB below full on
+average, from 12.2 to 14.8; new: 13.8, from 12.9 to 14.8; and within
+half a decibel on average below 250 Hz, between that and 2 kHz, and
+above). That would not show a difference of less than a decibel or
+so, and nothing here can hear. One thing does differ, and is chance
+and not a setting: the horns take their numbers of chance from one
+run of them, and the old chord's noise and its strokes drew from the
+same run, so with those gone each horn has other harmonics' phases
+than it had, and calls at other moments, wavering otherwise, all
+from the same ranges as before. (The phases already differed from
+one device to another, since how many numbers the noise takes goes
+by the device's sample rate.)
 
 ## The list
 

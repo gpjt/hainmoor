@@ -90,7 +90,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   settled (the choir and its slipping, the horns, the levels: do not
   change them without his asking), what was tried and refused, and
   the address flags (`#warn=`, `#lure=`, `#drums=`, `#birds=`,
-  `#highs=`, `#solo=`). It was worked out by rendering files,
+  `#highs=`, `#solo=`). (The chord the horns replaced, and its
+  `#chord=` flag, were taken out on 23 December 2026 at his asking;
+  the horns are built as they were.) It was worked out by rendering files,
   measuring them and sending them to him: nothing here can hear, so
   a change to the sound is his to judge. No test checks how it
   sounds: `test/sound.json` checks only that the loudspeaker starts

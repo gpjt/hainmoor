@@ -1,47 +1,44 @@
 'use strict';
 // --- what is heard besides the wind ------------------------------------------------------------
 // Two voices, and they disagree (docs/REMAKE.md, "The sound"). The fog is the builders' work, and so is the dark sound
-// in it: a warning, to turn people away. It is one low minor chord that is struck again and again and breathes in slow
-// waves, over something confused and muted. When the sleeper stirs the warning falters, and in the parting, where the
-// sleeper is getting through, there is the other voice: a choir on the chord's own upper notes, which are a major chord
-// once the bass has gone from under them, and the birds of the forest that was. It is lovely, and it is not quite
-// right: now and then the whole of it sags in pitch at once and comes back, as a tape does on a worn drive. When the
-// stirring ends the chord comes back in one step.
+// in it: a warning, to turn people away. It is horns: one low one blown again and again, and two higher ones over it,
+// seldom, tuned neither to it nor to each other. When the sleeper stirs the warning falters, and in the parting, where the
+// sleeper is getting through, there is the other voice: a choir, hand drums, and the birds of the forest that was. It
+// is lovely, and it is not quite right: now and then the whole of it sags in pitch at once and comes back, as a tape
+// does on a worn drive. When the stirring ends the warning comes back at a blow.
 //
 // All of it is made here from noise and oscillators. Nobody who wrote it has heard it: its numbers are in SOUND, and
 // the address bar sets them (#warn=, #lure=, #birds=, #drums=, #wow= multiply; #solo=warn|lure|birds|drums|wind is that one alone, at
 // its full strength whatever the fog is doing).
 //
-// The first chord and choir were plain oscillators, and Giles heard them as a synthesiser (21 December 2026). So each
-// is now made three ways, to be chosen between by ear (#chord=a|b|c, #choir=a|b|c):
-//   a  from noise, through a narrow filter on each harmonic of each note, so that each harmonic rings on as a string
-//      does and none is ever exactly steady. (The chord was first noise going round a delay as long as one turn of the
-//      note, which is the same sound from one part and not sixty. But a browser adds a delay of its own to such a
-//      loop, Chrome 128 samples, and they do not agree on it: every note came out flat, each by a different amount.)
-//   b  from oscillators, but many to a note, each drifting in pitch and loudness by itself, with bow noise or breath.
+// The first choir was plain oscillators, and Giles heard it as a synthesiser (21 December 2026). So it is made three
+// ways, to be chosen between by ear (#choir=a|b|c; a is what there is with no flag):
+//   a  from noise, through a narrow filter on each harmonic of each note, so that each harmonic is breathed and none
+//      is ever exactly steady.
+//   b  from oscillators, but several singers to a note, each drifting in pitch and loudness by itself, with breath.
 //   c  both together.
+// (The warning was a low minor chord before it was horns, made in the same three ways and kept behind #chord=a|b|c
+// until 23 December 2026, when Giles had it taken out. It is in the repository's history: git show ed5df1a:src/88-sound.js.)
 const SOUND = (() => {
   const num = (k, d) => { const m = new RegExp('(?:^|[#&])' + k + '=(\\d+(?:\\.\\d+)?)(?:&|$)').exec(location.hash || ''); return m ? Math.min(+m[1], 8) : d; };
   const solo = /(?:^|[#&])solo=(warn|lure|birds|drums|wind)(?:&|$)/.exec(location.hash || '');
-  const kind = (k, d) => { const m = new RegExp('(?:^|[#&])' + k + '=([abch])(?:&|$)').exec(location.hash || ''); return m ? m[1] : d; };
+  const kind = (k, d) => { const m = new RegExp('(?:^|[#&])' + k + '=([abc])(?:&|$)').exec(location.hash || ''); return m ? m[1] : d; };
   // hall: the horns' own reverberation (below). dry: how much of the horns comes straight; wet: how much by the hall (1: as loud as straight); long: seconds for it to die
   // away by 60 dB; tone: above this (kHz) the hall gives nothing back; wait: seconds before the hall answers. #halldry= #hallwet= #halllong= #halltone= #hallwait=.
   // As built they are what Giles set by ear in the place, with sliders, on 21 December 2026: straight 0.5, by the hall 3, 3.5 s, 5.5 kHz, 0.05 s.
   const hall = { dry: num('halldry', 0.5), wet: num('hallwet', 3), long: Math.max(0.3, num('halllong', 3.5)), tone: Math.max(0.2, num('halltone', 5.5)), wait: Math.min(1, num('hallwait', 0.05)) };
-  return { hall, warn: num('warn', 1), lure: num('lure', 1), birds: num('birds', 1), drums: num('drums', 1), highs: num('highs', 1), wow: num('wow', 1), solo: solo ? solo[1] : '', chord: kind('chord', 'h'), choir: kind('choir', 'a'), ground: num('ground', 12) - 12 };       // (ground: semitones to move the horns by, from 12: #ground=10 is two lower)
+  return { hall, warn: num('warn', 1), lure: num('lure', 1), birds: num('birds', 1), drums: num('drums', 1), highs: num('highs', 1), wow: num('wow', 1), solo: solo ? solo[1] : '', choir: kind('choir', 'a'), ground: num('ground', 12) - 12 };       // (ground: semitones to move the horns by, from 12: #ground=10 is two lower)
 })();
 const NOTE = (n) => 440 * Math.pow(2, (n - 69) / 12);       // a pitch by its MIDI number
-// The chord: F minor, very low, and spread wide as low chords have to be. The Fs are its bass, which goes from under it as
-// the fog parts; what is left, with E flat, is A flat major, which is what the choir sings.
-const WARN_CHORD = [[29, 1.0], [36, 0.8], [41, 0.9], [44, 0.85], [48, 0.7], [53, 0.45], [56, 0.55]];       // note, strength: F C F A-flat C F A-flat
-const WARN_OFF = [[66, 0.5], [66.6, 0.4], [76, 0.3], [76.5, 0.28], [83.3, 0.14]];                                                    // the confusion: notes that belong to nothing, and are not in tune with each other
+// What the choir sings: A flat major. (It was what was left of the old warning, a chord of F minor, when the Fs that
+// were its bass went from under it as the fog parted. The horns that warn now are tuned to nothing.)
 const LURE_CHORD = [[56, 0.5], [63, 0.55], [68, 0.6], [70, 0.2], [72, 0.5], [75, 0.4], [80, 0.16]];                                  // A flat, E flat, A flat, (B flat), C, E flat, A flat
 const WOW = { every: [15, 3], deep: [55, 100], drop: [0.125, 0.6], back: [1.64, 3.34], twice: 0.25, up: 1 / 3, rest: 14 };       // the sag: seconds between (the middle, and how far most are from it), cents, seconds to fall, seconds to come back, how often it catches twice, how often it goes up instead, and how far from true (in cents, most of the time) it comes to rest. The times are the least and most in the clip Giles approved.
 // The sleeper's drums: skins struck by hand, each on a pulse of its own, and the pulses do not quite agree (four, three and
 // two and a half to a bar of 2.4 seconds, the last two a little out), so they never fall together the same way twice. note,
 // seconds between strokes, where it is, how many of its strokes are sounded, and which strokes are leaned on.
 const DRUMS = [{ note: 39, every: 0.954, where: -0.5, sure: 0.8, lean: 2 }, { note: 44, every: 0.6, where: 0.15, sure: 0.75, lean: 4 }, { note: 48, every: 0.805, where: 0.6, sure: 0.65, lean: 3 }];
-// The warning is horns (since 21 December 2026; #chord=h, and what there is with no flag). Bronze horns with no holes, which can sound only the notes their own
+// The warning is horns (since 21 December 2026). Bronze horns with no holes, which can sound only the notes their own
 // tubes have. One long one gives the ground: a single low note, blown again and again, a growl with more in its upper harmonics than in the note. Two shorter
 // ones go over it, high and seldom, on the notes of their own tubes, which are not tuned to the ground's or to each other's: that is the discord, and nobody
 // chose it. They hold a note, waver on it, and slide to the next. TUBE: the ground's note (Hz), and how many semitones above it each high horn's tube is.
@@ -69,23 +66,22 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
   const level = {}, bus = (send, key, straight) => { const g = gain(0), k = gain(SOUND[key]), s = gain(send); g.connect(k); k.connect(straight || out); k.connect(s); s.connect(verb); level[key] = k; return g; };
   const slow = (period, depth, param) => { const o = ctx.createOscillator(), g = gain(depth); o.frequency.value = 1 / period; o.connect(g); g.connect(param); o.start(); };       // something that comes and goes, by itself
 
-  // What the noise-made sounds are made from, and what makes the oscillators unsteady. hiss is white, hush has more body
-  // than hiss (it falls away upward as a bowed string's harmonics do), and wander is a slow crooked line.
+  // What the noise-made sounds are made from, and what makes the oscillators unsteady. hiss is white, and wander is a
+  // slow crooked line.
   const made = (secs, fill) => { const n = Math.floor(rate * secs), b = ctx.createBuffer(1, n, rate); fill(b.getChannelData(0), n); return b; };
   const hiss = made(7, (d, n) => { for (let i = 0; i < n; i++) d[i] = r() * 2 - 1; });
-  const hush = made(9, (d, n) => { let last = 0; for (let i = 0; i < n; i++) { last = last * 0.98 + (r() * 2 - 1) * 0.2; d[i] = last; } for (let i = 0; i < 2000; i++) d[n - 1 - i] = d[n - 1 - i] * (i / 2000) + d[0] * (1 - i / 2000); });
   const wander = made(6, (d, n) => { const step = Math.floor(rate / 10); let a = 0, b = r() * 2 - 1; for (let i = 0; i < n; i++) { const k = i % step; if (k === 0) { a = b; b = i + step >= n ? d[0] : r() * 2 - 1; } const u = k / step; d[i] = a + (b - a) * (0.5 - 0.5 * Math.cos(Math.PI * u)); } });
   const play = (buf, speed, to) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.playbackRate.value = speed; s.connect(to); s.start(0, r() * buf.duration * 0.9); return s; };
-  const two = (buf, above) => { const thin = () => { const b = ctx.createBiquadFilter(); b.type = 'highpass'; b.frequency.value = above; return b; }, a = above ? thin() : gain(1), b = above ? thin() : gain(1); play(buf, 1, a); play(buf, 0.87, b); return (to, i) => { const x = gain(0.4 + 0.6 * ((i * 0.37) % 1)), y = gain(1 - 0.6 * ((i * 0.37) % 1)); a.connect(x); b.connect(y); x.connect(to); y.connect(to); }; };       // two runs of one noise, mixed differently for each thing fed, so that it is a long time before anything comes round again
+  const two = (buf) => { const a = gain(1), b = gain(1); play(buf, 1, a); play(buf, 0.87, b); return (to, i) => { const x = gain(0.4 + 0.6 * ((i * 0.37) % 1)), y = gain(1 - 0.6 * ((i * 0.37) % 1)); a.connect(x); b.connect(y); x.connect(to); y.connect(to); }; };       // two runs of one noise, mixed differently for each thing fed, so that it is a long time before anything comes round again
   const drift = (depth, ...params) => { const g = gain(1); play(wander, between(0.25, 0.6), g); params.forEach((q, i) => { const h = gain(Array.isArray(depth) ? depth[i] : depth); g.connect(h); h.connect(q); }); };       // each thing drifted goes its own crooked way
-  const hushed = two(hush, 30), hissed = two(hiss);       // (30: nothing below hearing goes into the strings, which would ring with that too)
+  const hissed = two(hiss);
 
   // the warning
   // The horns' own reverberation (21 December 2026). Giles heard none in the one above ("I'm not getting a reverb"), and wants each kind of sound to have its own:
   // "tons for the warnings and then much less during a stirring". So the horns, low and high alike, go by this and not by that one. It is noise dying away, as
   // that is, but made to a length (SOUND.hall.long), sized so that hall.wet 1 gives back as much as comes straight, kept from giving back what is above hall.tone,
   // and answering after hall.wait. He found the settings by ear in the place (SOUND.hall, above): six times as much comes back as comes straight.
-  const horned = SOUND.chord === 'h', direct = gain(SOUND.hall.dry), hall = { into: gain(1), wait: ctx.createDelay(1), tone: ctx.createBiquadFilter(), wet: gain(SOUND.hall.wet), room: null, long: 0 };
+  const direct = gain(SOUND.hall.dry), hall = { into: gain(1), wait: ctx.createDelay(1), tone: ctx.createBiquadFilter(), wet: gain(SOUND.hall.wet), room: null, long: 0 };
   hall.tone.type = 'lowpass'; hall.tone.Q.value = 0.5; hall.tone.frequency.value = SOUND.hall.tone * 1000; hall.wait.delayTime.value = SOUND.hall.wait; hall.into.connect(hall.wait); hall.tone.connect(hall.wet);
   // Under the mound the horns are a murmur from the door, as the wind is: quieter (sunk), and with nothing left of them above a low pitch (earth). Both come after
   // the reverberation, so that what is still ringing goes dull with the rest. (As first built they were only turned down, by 14 dB, and less than that came of
@@ -99,15 +95,8 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
     if (was) { was.g.gain.setValueAtTime(1, t); was.g.gain.linearRampToValueAtTime(0, t + 0.2); setTimeout(() => { was.c.disconnect(); was.g.disconnect(); hall.wait.disconnect(was.c); }, 1000); }
     hall.room = { c, g }; hall.long = long;
   }
-  if (horned) room(SOUND.hall.long, 0);
-  const warn = bus(horned ? 0 : 0.4, 'warn', horned ? direct : null), bass = gain(1), chord = gain(0.6), dull = ctx.createBiquadFilter(); dull.type = 'lowpass'; dull.frequency.value = 540; dull.Q.value = 0.5;
-  chord.connect(dull); dull.connect(warn); if (horned) level.warn.connect(hall.into);
-  const strung = !horned && SOUND.chord !== 'b', bowed = !horned && SOUND.chord !== 'a', share = SOUND.chord === 'c' ? 0.7 : 1, RING = 2.2;       // (RING: seconds a string goes on sounding)
-  WARN_CHORD.forEach(([n, v], i) => { const f = NOTE(n), to = n % 12 === 5 ? bass : chord, where = i === 0 ? 0 : (i % 2 ? -1 : 1) * (0.25 + 0.08 * i);
-    if (strung) { const feed = gain(1), g = gain(v * share * 9); hushed(feed, i); g.connect(side(to, where)); for (let k = 1; k <= 10 && f * k <= 900; k++) { const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = f * k; b.Q.value = Math.PI * f * k * RING; feed.connect(b); b.connect(g); } }
-    if (bowed) for (let k = 0; k < 4; k++) { const o = ctx.createOscillator(), g = gain(v * share * 0.32); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = between(-11, 11); drift([9, v * share * 0.14], o.detune, g.gain); o.connect(g); g.connect(side(to, where + (k - 1.5) * 0.2)); o.start(); } });
-  if (bowed) { const b = ctx.createBiquadFilter(), g = gain(0.012 * share); b.type = 'bandpass'; b.frequency.value = 2400; b.Q.value = 0.8; hissed(b, 1); b.connect(g); g.connect(warn); drift(0.006 * share, g.gain); }       // the hair of the bow
-  if (!horned) { slow(23, 0.2, chord.gain); slow(37, 0.11, chord.gain); slow(29, 110, dull.frequency); }       // it breathes: never still, never gone
+  room(SOUND.hall.long, 0);
+  const warn = bus(0, 'warn', direct), bass = gain(1); level.warn.connect(hall.into);       // (0: nothing of the horns goes to the other voice's room)
   // the horns. Each is a plain tone for its note and, over it, the brass: every harmonic, each weaker than the last, through the bell.
   // (The harmonics are each begun at a different point in their turn. Begun together they make one spike a turn, twenty times as tall as the sound is loud, and whatever
   // holds the loudest moments down then clamps every one of them: Giles heard that as clipping.)
@@ -145,8 +134,8 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
     return { blow };
   }
   // (0.34: so that only the ground blown hard comes near the loudest that can be played. As first built everything the horns did was being held down, hard.)
-  const brazen = gain(0.34), tuned = Math.pow(2, SOUND.ground / 12); brazen.connect(warn); bass.connect(horned ? brazen : chord);       // (the ground horn went by way of the chord's dulling as well, at first, four times as loud as by its own way: most of why it was muffled)
-  const ground = horned ? horn(bass, -0.1, HORNS.ground) : null, over = gain(SOUND.highs * 1.2), highs = horned ? TUBE.high.map((up, i) => ({ horn: horn(over, i ? 0.6 : -0.55, HORNS.high), tube: TUBE.ground * tuned * Math.pow(2, up / 12), next: i ? between(20, 40) : between(1, 3), rest: i ? [14, 40] : [4, 14] })) : [];
+  const brazen = gain(0.34), tuned = Math.pow(2, SOUND.ground / 12); brazen.connect(warn); bass.connect(brazen);       // (bass: how much of the ground horn there is, which goes from under the rest first. At first it went by way of the old chord's dulling as well, four times as loud as by its own way: most of why it was muffled)
+  const ground = horn(bass, -0.1, HORNS.ground), over = gain(SOUND.highs * 1.2), highs = TUBE.high.map((up, i) => ({ horn: horn(over, i ? 0.6 : -0.55, HORNS.high), tube: TUBE.ground * tuned * Math.pow(2, up / 12), next: i ? between(20, 40) : between(1, 3), rest: i ? [14, 40] : [4, 14] }));
   over.connect(brazen);       // (#highs= : how much of the high horns)
   const waver = (long, by, flat) => { const pts = [[0, between(-by, by)]]; for (let at = between(0.5, 1.1); at < long; at += between(0.5, 1.2)) pts.push([at / long, between(-by, by)]); if (flat) { const mid = between(0.35, 0.6); return [[0, 0], [mid - 0.12, 0], [mid, flat], [mid + 0.05, flat * 0.95], [mid + 0.2, 0], [1, between(0, 20)]]; } pts.push([1, between(-by, by)]); return pts; };
   const swelling = (u) => Math.pow(Math.sin(Math.PI * Math.pow(u, 0.8)), 1.5), blasted = (u, long) => { const at = u * long; return at < 0.28 ? at / 0.28 : (0.12 + 0.88 * Math.exp(-(at - 0.28) / 0.42)) * Math.min(1, (long - at) / 1.2); }, held = (u, long) => Math.min(1, u * long / 0.12, (1 - u) * long / 0.7) * (1 - 0.3 * u);
@@ -168,10 +157,6 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
       p = Math.max(3, Math.min(8, p + (r() < 0.5 ? -1 : 1) * (r() < 0.8 ? 1 : 2))); }
     return t;
   }
-  // The murmur under the chord: not under the horns. Giles, of the horns with it: "Is there also a quiet underlying hiss?", and then "drop the hiss and keep the breath".
-  const mutter = gain(horned ? 0 : 0.5); mutter.connect(warn);
-  WARN_OFF.forEach(([n, v], i) => { const b = ctx.createBiquadFilter(), g = gain(v * 3); b.type = 'bandpass'; b.frequency.value = NOTE(n); b.Q.value = 60; hissed(b, i); b.connect(g); g.connect(side(mutter, i % 2 ? 0.7 : -0.7)); slow(11 + 3.7 * i, v * 2, g.gain); slow(17 + 2.3 * i, 14, b.detune); });
-  for (const [f, q, per] of [[340, 5, 13], [820, 7, 19]]) { const b = ctx.createBiquadFilter(), g = gain(0.10); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; hissed(b, per); b.connect(g); g.connect(mutter); slow(per, f * 0.35, b.frequency); slow(per * 0.61, 0.06, g.gain); }
 
   // the other voice. Everything in it hangs from one thing, wow, so that when it sags it sags together and stays in tune with itself.
   const lure = bus(0.8, 'lure'), wow = ctx.createConstantSource ? ctx.createConstantSource() : null; if (wow) { wow.offset.value = 0; wow.start(); }
@@ -204,14 +189,9 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
       g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.2 * loud, at + len * 0.25); g.gain.linearRampToValueAtTime(0, at + len);
       o.connect(g); g.connect(pan); o.start(at); o.stop(at + len + 0.02); at += len + between(...k.gap); }
   }
-  // what is laid down ahead of time by nobody's clock but this listener's: the chord struck again, a bird. plan(until) lays down everything up to then.
-  const next = { strike: between(4, 9), song: between(1, 4), call: between(5, 8) };
-  function strike(t, hard) {                                 // the same chord, again; or, of the horns, the ground blown as hard as it can be
-    if (horned) { if (hard) { const end = blast(t); next.call = end + between(3, 7); } return; }       // (and the ground calls again soon after: left to its own time it could be eighteen seconds)
-    const top = 0.6 + (hard ? 0.75 : between(0.22, 0.4));
-    chord.gain.setTargetAtTime(top, t, hard ? 0.02 : 0.05); chord.gain.setTargetAtTime(0.6, t + (hard ? 0.5 : 0.3), hard ? 2.6 : 1.8);
-    dull.frequency.setTargetAtTime(hard ? 1400 : 900, t, 0.04); dull.frequency.setTargetAtTime(540, t + 0.4, 2.2);
-  }
+  // what is laid down ahead of time by nobody's clock but this listener's: a horn's call, a bird. plan(until) lays down everything up to then.
+  const next = { song: between(1, 4), call: between(5, 8) };
+  function strike(t) { const end = blast(t); next.call = end + between(3, 7); }       // the stirring is over: the ground blown as hard as it can be (and it calls again soon after: left to its own time it could be eighteen seconds)
   // The tape. The sleeper's voice is as if played from a tape on a worn drive: it slips (down by 55 to 100 cents, or up by less), is held, and comes back; and one time in
   // four it catches a second time. It does not come back to where it was. It comes to rest a little off true, sharp or flat, and stays there until it next slips: the
   // sleeper "having slight problems with the concept of objective time" (Giles). Off true, not off where it last was: it never wanders away.
@@ -250,8 +230,7 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
     while (struck.at < all.length && all[struck.at].t < now + 1) { const h = all[struck.at++]; if (h.t >= now && push) stroke(h.i, t + (h.t - now), h.loud); }
   }
   function plan(until) {
-    while (next.strike < until) { strike(next.strike, false); next.strike += between(7, 16); }
-    if (horned) { while (next.call < until) { call(next.call); next.call += between(10, 18); } for (const h of highs) while (h.next < until) h.next = phrase(h, h.next) + between(...h.rest); }
+    while (next.call < until) { call(next.call); next.call += between(10, 18); } for (const h of highs) while (h.next < until) h.next = phrase(h, h.next) + between(...h.rest);
     while (next.song < until) { song(next.song); next.song += between(1.6, 6.5); }
   }
   // follow(): how much of each there is, from what the sleeper and the fog are doing. stir and part are 0 to 1; under is how far under the mound the listener is;
@@ -259,7 +238,7 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
   let stirred = false, drummed = 0;
   function follow(s, t) {
     const solo = SOUND.solo, part = s.part, stir = s.stir, open = 1 - 0.8 * (s.under || 0);
-    if (stirred && stir <= 0) strike(t, true);              // the stirring is over: the warning comes back at a blow
+    if (stirred && stir <= 0) strike(t);              // the stirring is over: the warning comes back at a blow
     stirred = stir > 0;
     // part goes by where the listener is (the parting is of the ring: 50-sky.js), so all this is heard changing on the way in. Out in the fog the horns fall to a half
     // and the ground to a quarter, and the choir is at a half; and choir and drums are fainter the further out (s.away), by a third at the edge. They are heard from where
@@ -274,9 +253,9 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
     // How loud each part is (0.475 the horns, 1.2 the high ones against the ground, 0.42 the choir, DRUM_MIX the drums, 0.8 the birds) is as Giles set it by ear in
     // the place, with sliders, on 21 December 2026: against what was first built, the horns up by a quarter, the high ones down to 0.6 of that, the choir 0.7, the drums 0.85.
     for (const key in level) level[key].gain.setTargetAtTime(SOUND[key], t, 0.05);
-    if (horned) { const h = SOUND.hall; direct.gain.setTargetAtTime(h.dry, t, 0.05); hall.wet.gain.setTargetAtTime(h.wet, t, 0.05); hall.tone.frequency.setTargetAtTime(h.tone * 1000, t, 0.05); hall.wait.delayTime.setTargetAtTime(h.wait, t, 0.1); if (h.long !== hall.long) room(h.long, t); } over.gain.setTargetAtTime(SOUND.highs * 1.2, t, 0.05);
+    { const h = SOUND.hall; direct.gain.setTargetAtTime(h.dry, t, 0.05); hall.wet.gain.setTargetAtTime(h.wet, t, 0.05); hall.tone.frequency.setTargetAtTime(h.tone * 1000, t, 0.05); hall.wait.delayTime.setTargetAtTime(h.wait, t, 0.1); if (h.long !== hall.long) room(h.long, t); } over.gain.setTargetAtTime(SOUND.highs * 1.2, t, 0.05);
     { const u = s.under || 0, dull = 250 * Math.pow(80, Math.pow(1 - u, 1.8)); sunk.gain.setTargetAtTime(Math.pow(10, -0.8 * Math.sqrt(u)), t, 0.15); earth.frequency.setTargetAtTime(dull, t, 0.15); door.frequency.setTargetAtTime(250 * Math.pow(80, Math.pow(1 - u, 2.1)), t, 0.15); }       // (2.1 and not 1.8: the rest is not held down as the horns are, and by measurement needs dulling a little sooner to fall as the wind does)
-    warn.gain.setTargetAtTime(0.475 * w * (horned ? 1 : open), t, stir > 0 ? 1.4 : 0.08); bass.gain.setTargetAtTime(low, t, stir > 0 ? 1.0 : 0.06);
+    warn.gain.setTargetAtTime(0.475 * w, t, stir > 0 ? 1.4 : 0.08); bass.gain.setTargetAtTime(low, t, stir > 0 ? 1.0 : 0.06);
     lure.gain.setTargetAtTime(0.42 * l * open, t, 1.6); birds.gain.setTargetAtTime(0.8 * b * open, t, 1.2);
     drums.gain.setTargetAtTime(d * open, t, d >= drummed ? 5 : 1.2); drummed = d;
   }
