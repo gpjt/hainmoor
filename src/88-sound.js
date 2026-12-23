@@ -11,23 +11,21 @@
 // the address bar sets them (#warn=, #lure=, #birds=, #drums=, #wow= multiply; #solo=warn|lure|birds|drums|wind is that one alone, at
 // its full strength whatever the fog is doing).
 //
-// The first choir was plain oscillators, and Giles heard it as a synthesiser (21 December 2026). So it is made three
-// ways, to be chosen between by ear (#choir=a|b|c; a is what there is with no flag):
-//   a  from noise, through a narrow filter on each harmonic of each note, so that each harmonic is breathed and none
-//      is ever exactly steady.
-//   b  from oscillators, but several singers to a note, each drifting in pitch and loudness by itself, with breath.
-//   c  both together.
-// (The warning was a low minor chord before it was horns, made in the same three ways and kept behind #chord=a|b|c
-// until 23 December 2026, when Giles had it taken out. It is in the repository's history: git show ed5df1a:src/88-sound.js.)
+// The choir is noise, through a narrow filter on each harmonic of each note, so that each harmonic is breathed and none
+// is ever exactly steady. (The first choir was plain oscillators, and Giles heard it as a synthesiser, 21 December 2026.
+// So it was made three ways for him to choose between by ear, #choir=a|b|c: this one, a; b, from oscillators, three
+// singers to a note, each drifting in pitch and loudness by itself, with breath; and c, both together. He chose a. The
+// warning was a low minor chord before it was horns, made in the same three ways behind #chord=a|b|c. On 23 December
+// 2026 he had both flags and what only they reached taken out. It is all in the repository's history:
+// git show ed5df1a:src/88-sound.js.)
 const SOUND = (() => {
   const num = (k, d) => { const m = new RegExp('(?:^|[#&])' + k + '=(\\d+(?:\\.\\d+)?)(?:&|$)').exec(location.hash || ''); return m ? Math.min(+m[1], 8) : d; };
   const solo = /(?:^|[#&])solo=(warn|lure|birds|drums|wind)(?:&|$)/.exec(location.hash || '');
-  const kind = (k, d) => { const m = new RegExp('(?:^|[#&])' + k + '=([abc])(?:&|$)').exec(location.hash || ''); return m ? m[1] : d; };
   // hall: the horns' own reverberation (below). dry: how much of the horns comes straight; wet: how much by the hall (1: as loud as straight); long: seconds for it to die
   // away by 60 dB; tone: above this (kHz) the hall gives nothing back; wait: seconds before the hall answers. #halldry= #hallwet= #halllong= #halltone= #hallwait=.
   // As built they are what Giles set by ear in the place, with sliders, on 21 December 2026: straight 0.5, by the hall 3, 3.5 s, 5.5 kHz, 0.05 s.
   const hall = { dry: num('halldry', 0.5), wet: num('hallwet', 3), long: Math.max(0.3, num('halllong', 3.5)), tone: Math.max(0.2, num('halltone', 5.5)), wait: Math.min(1, num('hallwait', 0.05)) };
-  return { hall, warn: num('warn', 1), lure: num('lure', 1), birds: num('birds', 1), drums: num('drums', 1), highs: num('highs', 1), wow: num('wow', 1), solo: solo ? solo[1] : '', choir: kind('choir', 'a'), ground: num('ground', 12) - 12 };       // (ground: semitones to move the horns by, from 12: #ground=10 is two lower)
+  return { hall, warn: num('warn', 1), lure: num('lure', 1), birds: num('birds', 1), drums: num('drums', 1), highs: num('highs', 1), wow: num('wow', 1), solo: solo ? solo[1] : '', ground: num('ground', 12) - 12 };       // (ground: semitones to move the horns by, from 12: #ground=10 is two lower)
 })();
 const NOTE = (n) => 440 * Math.pow(2, (n - 69) / 12);       // a pitch by its MIDI number
 // What the choir sings: A flat major. (It was what was left of the old warning, a chord of F minor, when the Fs that
@@ -66,14 +64,11 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
   const level = {}, bus = (send, key, straight) => { const g = gain(0), k = gain(SOUND[key]), s = gain(send); g.connect(k); k.connect(straight || out); k.connect(s); s.connect(verb); level[key] = k; return g; };
   const slow = (period, depth, param) => { const o = ctx.createOscillator(), g = gain(depth); o.frequency.value = 1 / period; o.connect(g); g.connect(param); o.start(); };       // something that comes and goes, by itself
 
-  // What the noise-made sounds are made from, and what makes the oscillators unsteady. hiss is white, and wander is a
-  // slow crooked line.
+  // What the noise-made sounds are made from: hiss, which is white.
   const made = (secs, fill) => { const n = Math.floor(rate * secs), b = ctx.createBuffer(1, n, rate); fill(b.getChannelData(0), n); return b; };
   const hiss = made(7, (d, n) => { for (let i = 0; i < n; i++) d[i] = r() * 2 - 1; });
-  const wander = made(6, (d, n) => { const step = Math.floor(rate / 10); let a = 0, b = r() * 2 - 1; for (let i = 0; i < n; i++) { const k = i % step; if (k === 0) { a = b; b = i + step >= n ? d[0] : r() * 2 - 1; } const u = k / step; d[i] = a + (b - a) * (0.5 - 0.5 * Math.cos(Math.PI * u)); } });
   const play = (buf, speed, to) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.playbackRate.value = speed; s.connect(to); s.start(0, r() * buf.duration * 0.9); return s; };
   const two = (buf) => { const a = gain(1), b = gain(1); play(buf, 1, a); play(buf, 0.87, b); return (to, i) => { const x = gain(0.4 + 0.6 * ((i * 0.37) % 1)), y = gain(1 - 0.6 * ((i * 0.37) % 1)); a.connect(x); b.connect(y); x.connect(to); y.connect(to); }; };       // two runs of one noise, mixed differently for each thing fed, so that it is a long time before anything comes round again
-  const drift = (depth, ...params) => { const g = gain(1); play(wander, between(0.25, 0.6), g); params.forEach((q, i) => { const h = gain(Array.isArray(depth) ? depth[i] : depth); g.connect(h); h.connect(q); }); };       // each thing drifted goes its own crooked way
   const hissed = two(hiss);
 
   // the warning
@@ -162,13 +157,9 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
   const lure = bus(0.8, 'lure'), wow = ctx.createConstantSource ? ctx.createConstantSource() : null; if (wow) { wow.offset.value = 0; wow.start(); }
   const throat = gain(1), plain = ctx.createBiquadFilter(); plain.type = 'lowpass'; plain.frequency.value = 800; throat.connect(plain); { const g = gain(0.5); plain.connect(g); g.connect(lure); }
   for (const [f, q, v] of [[680, 5, 1], [1100, 7, 0.5], [2650, 9, 0.2], [3350, 10, 0.08]]) { const b = ctx.createBiquadFilter(), g = gain(v); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; throat.connect(b); b.connect(g); g.connect(lure); }       // an open mouth: "ah"
-  const blown = SOUND.choir !== 'b', sung = SOUND.choir !== 'a', part = SOUND.choir === 'c' ? 0.7 : 1, Q = 150;
-  const glottis = (() => { const N = 28, re = new Float32Array(N + 1), im = new Float32Array(N + 1); for (let k = 1; k <= N; k++) im[k] = Math.pow(k, -1.7); return ctx.createPeriodicWave(re, im); })();       // softer than a sawtooth: what a throat is given to shape
+  const Q = 150;
   LURE_CHORD.forEach(([n, v], i) => { const f = NOTE(n), g = gain(v * 0.3), feed = gain(1), where = (i % 2 ? 0.75 : -0.75) * (0.35 + 0.1 * i); g.connect(side(throat, where)); slow(9 + 2.9 * i, v * 0.12, g.gain);
-    if (blown) { hissed(feed, i); for (let k = 1; k <= 7 && f * k < 5200; k++) { const b = ctx.createBiquadFilter(), h = gain(part * 60 * Math.sqrt(Q / (f * k)) * Math.pow(k, -0.7)); b.type = 'bandpass'; b.frequency.value = f * k; b.Q.value = Q; b.detune.automationRate = 'k-rate'; if (wow) wow.connect(b.detune); feed.connect(b); b.connect(h); h.connect(g); } }
-    if (sung) for (let k = 0; k < 3; k++) { const o = ctx.createOscillator(), h = gain(part * 0.5), waver = ctx.createOscillator(), deep = gain(between(9, 17)); o.setPeriodicWave(glottis); o.frequency.value = f; o.detune.value = between(-9, 9); if (wow) wow.connect(o.detune);
-      waver.frequency.value = between(4.6, 6.1); waver.connect(deep); deep.connect(o.detune); drift([8, 6, part * 0.22], o.detune, deep.gain, h.gain); o.connect(h); h.connect(g); o.start(); waver.start(); } });       // each singer wavers at their own speed, and not evenly
-  if (sung) { const g = gain(0.03 * part); hissed(g, 3); g.connect(throat); }       // breath
+    hissed(feed, i); for (let k = 1; k <= 7 && f * k < 5200; k++) { const b = ctx.createBiquadFilter(), h = gain(60 * Math.sqrt(Q / (f * k)) * Math.pow(k, -0.7)); b.type = 'bandpass'; b.frequency.value = f * k; b.Q.value = Q; b.detune.automationRate = 'k-rate'; if (wow) wow.connect(b.detune); feed.connect(b); b.connect(h); h.connect(g); } });       // each harmonic of each note is breathed: noise through a narrow filter, never exactly steady
 
   // the sleeper's drums. A skin is a few ringing parts set going by one push of a hand, and the slap of the hand on it. They hang from wow too.
   const drums = bus(0.45, 'drums'), push = ctx.createConstantSource ? ctx.createConstantSource() : null; if (push) { push.offset.value = 1; push.start(); }

@@ -1411,8 +1411,9 @@ nothing here can be heard by the one building it):
 **Three ways of making the chord and the choir**, because plain
 oscillators were what he heard as a synthesiser (`#chord=a`, `b` or
 `c`; `#choir=a`, `b` or `c`; `a` is what there is with no flag). The
-chord's three, and its flag, are out of the code since 23 December
-2026 (below); the choir's are still there:
+chord's three and the choir's `b` and `c`, and both flags, are out
+of the code since 23 December 2026 (below): the choir is `a`, which
+he chose.
 
 - `a`: from noise, through a narrow filter on each harmonic of each
   note. Each harmonic rings on as a string's does (the chord) or is
@@ -1676,6 +1677,18 @@ than it had, and calls at other moments, wavering otherwise, all
 from the same ranges as before. (The phases already differed from
 one device to another, since how many numbers the noise takes goes
 by the device's sample rate.)
+
+The same day, with that committed: "let's remove the choir flag as
+well". So the choir made from oscillators (`b`) and from both (`c`)
+is out too, with what only it used (the singers' wave and the slow
+crooked line that made them drift), and `#choir=` does nothing. The
+choir he chose, `a`, is built by the same lines as before. Half a
+minute of it alone, from the old code and the new at four seeds
+each, measures the same to a tenth of a decibel on average, overall
+and in each of the three bands (29.2 dB below full; no seed differs
+from another by more than half a decibel). The crooked line drew
+from the horns' run of chance as well, so their chance has moved
+once more, as above.
 
 ## The list
 
