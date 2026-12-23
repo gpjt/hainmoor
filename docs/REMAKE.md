@@ -1738,8 +1738,8 @@ middle of "The sound"). Nothing on it is decided, and nothing on it
 is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
-One thing is on it (23 December 2026), and it is a thing to pass
-on, not to build here:
+One thing is on it (23 December 2026), for later, and it is a thing
+to pass on, not to build here:
 
 - **Sliders for a site's own sound, under "Advanced".** With the
   trial flags taken out ("The sound", "The flags are gone"), Giles:
@@ -1761,8 +1761,14 @@ on, not to build here:
   that he be reminded of this once the template update then on its
   way had been taken in ("you can remind me that we should pass the
   sliders suggestion on to the template side. Please document that
-  in our to do list so that it doesn't get dropped"). Not yet
-  passed on.
+  in our to do list so that it doesn't get dropped"). That update
+  (the microphone fix, core `39b4d7e`) was taken in the same day and
+  he was reminded. His answer: "Please log it as a future item;
+  there may be other stuff we should do first." So it waits, and is
+  not passed on: raise it again when he next asks what is on the
+  list, or when the sound next needs trying by ear. When he says
+  to, write it as an entry in a new `TEMPLATE-NOTES.md` for him to
+  hand over.
 
 Each other thing he named has been taken up and closed, below.
 

@@ -264,8 +264,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   for later, with his words; nothing on it is built before he has
   talked it through. Since 23 December 2026 one thing is on it, to
   pass on and not to build: sliders for a site's own sound under
-  "Advanced" in the shared sound menu, which he asked to be reminded
-  of once the next template update is in.
+  "Advanced" in the shared sound menu. He was reminded of it once
+  the template update of that day was in, and logged it for later
+  ("there may be other stuff we should do first"): it is not passed
+  on yet.
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.
