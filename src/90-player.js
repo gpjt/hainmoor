@@ -96,9 +96,9 @@ function moorSound(play, level) {
 function moorWakes() { if (audio && audio.ctx && audio.on && audio.ctx.state !== 'running') { const r = audio.ctx.resume(); if (r && r.catch) r.catch(() => {}); } }       // at a press or a key: a browser may have held the sound back until one
 function soundFollows() {                                  // the wind comes and goes in gusts; under the mound it is a murmur from the door
   if (!audio || !audio.on) return;
-  const t = audio.ctx.currentTime, blow = gust(clock), hush = cairn.hush * HUSH_TRIED;       // (hush: by the cairn the wind drops and the rest is dulled, 67-cairn.js)
+  const t = audio.ctx.currentTime, blow = gust(clock), hush = cairn.hush;       // (hush: by the cairn the wind drops and the rest is dulled, 67-cairn.js)
   const inside = walker.mode === 'walk' && P.x > BARROW.face && P.gy < BY + 1 && Math.abs(P.z - BARROW.cz) < 3, deep = inside ? clamp((P.x - BARROW.face) / 6, 0, 1) : 0;
-  audio.out.gain.setTargetAtTime((0.5 + 0.9 * blow) * (1 - 0.8 * deep) * (1 - 0.8 * fog.stir) * (1 - Math.min(1, 0.85 * hush)) * (SOUND.solo && SOUND.solo !== 'wind' ? 0 : 1), t, 0.3);
+  audio.out.gain.setTargetAtTime((0.5 + 0.9 * blow) * (1 - 0.8 * deep) * (1 - 0.8 * fog.stir) * (1 - Math.min(1, 0.85 * hush)), t, 0.3);
   // (The choir, the drums and the birds are heard from where the ring is. side: how far to the right of the way the visitor faces the middle
   // stone is, -1 to 1, and nothing for somebody in the ring, who has it all round them. away: how far out on the moor they are, 0 at the tall stones to 1 at the edge.)
   let side = 0, away = 0;

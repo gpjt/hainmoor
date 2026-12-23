@@ -121,9 +121,10 @@ the other numbers here are still first guesses.
 - **When the sleeper stirs the wind drops** to about a seventh, and
   the fog hangs: that is now one of the lesser signs, to the eye as
   well as the ear. The fog does not curl.
-- **A hook for trying it**: `#wind=N` in the address makes the wind
+- **A hook for trying it**: `#wind=N` in the address made the wind
   N times what it is (`#wind=4`, or with the clock
-  `#clock=0&wind=4`), so that a speed can be found by eye.
+  `#clock=0&wind=4`), so that a speed could be found by eye. It was
+  found, and the flag is gone since 23 December 2026: "The sound", "The flags are gone".
 - **For a visitor who has asked for less motion** the fog stands.
   (Shown once by hand in a browser set that way; no test keeps it.)
 - **How it is drawn**: each surface's shader asks how much fog lies
@@ -201,7 +202,7 @@ to try in his own browser and keep or throw out. He went through all
 ten. **Six are kept and are now on for every visitor; four are
 dropped and their code is gone. The flags are gone too** (`#trials=1`,
 `#breath=1` and the rest now do nothing; `#clock=N` and `#wind=N`
-remain). None of the six is ever a shape of the sleeper, and none
+remained, and since 23 December 2026 only `#clock=N` does). None of the six is ever a shape of the sleeper, and none
 can stop or hurt a visitor.
 
 | What | When | Giles | Where it is told of |
@@ -1079,8 +1080,9 @@ shape of the sleeper.
   horns and whatever else is sounding are as they are halfway into
   the tunnel under the mound (the same filters, by `under` in
   `follow()`; `soundFollows` in `src/90-player.js`). `#hush=N` in
-  the address makes it N times as deep, for trying (0: none; 2: the
-  wind gone and everything as at the end of the tunnel).
+  the address made it N times as deep, for trying (0: none; 2: the
+  wind gone and everything as at the end of the tunnel); he found it
+  right as built, and the flag is gone since 23 December 2026: "The sound", "The flags are gone".
 
 **What it rests on.** Giles walked up to it on a server here and
 said: "I think that works really well. Let's commit it and push it,
@@ -1434,10 +1436,11 @@ second of sound takes this machine 93 ms (`a`), 124 ms (`b`) or
 slower, so whichever is chosen will want making cheaper, and has not
 been tried on one.
 
-From the address bar: `#warn=`, `#lure=`, `#birds=`, `#drums=` and `#wow=`
-multiply each part (0 to 8); `#solo=warn`, `lure`, `birds`, `drums` or `wind`
-is that part alone at full strength whatever the fog is doing.
-`#clock=0` puts a stirring at 24 to 104 seconds.
+From the address bar, until 23 December 2026 (below, "The flags are
+gone"): `#warn=`, `#lure=`, `#birds=`, `#drums=` and `#wow=`
+multiplied each part (0 to 8); `#solo=warn`, `lure`, `birds`, `drums` or `wind`
+was that part alone at full strength whatever the fog was doing.
+`#clock=0` puts a stirring at 24 to 104 seconds, and still does.
 
 **The wind was being cut off.** Measured while building this: at the
 top of its gusts the wind has always gone past the loudest a browser
@@ -1690,6 +1693,43 @@ from another by more than half a decibel). The crooked line drew
 from the horns' run of chance as well, so their chance has moved
 once more, as above.
 
+**The flags are gone** (23 December 2026). Asked what other flags
+were left in the code, and shown the list, Giles said: "Clock is
+definitely useful, but I'm tempted to remove all of the others." So
+every flag that was for trying something by ear or eye is out, each
+number left as it was built: `#wind=` (the fog's wind), `#hush=`
+(the cairn's hush), `#warn=`, `#lure=`, `#birds=`, `#drums=`,
+`#highs=` and `#wow=` (so much of each part of the sound),
+`#ground=` (the horns' pitch), `#halldry=`, `#hallwet=`,
+`#halllong=`, `#halltone=` and `#hallwait=` (the horns'
+reverberation, whose numbers are `HALL` in `src/88-sound.js`), and
+`#solo=` (one part alone). Wherever this note says above that a flag
+does something, it did. **`#clock=N` is the one flag left**, and is
+not a trial: it is how to see what the clock brings round seldom.
+What went with the flags: a gain of 1 after each part, which a flag
+moved; the horns' room being made again when a flag changed its
+length; and the settings being laid down again at every frame.
+
+What that rests on. The sound was made from the code before and the
+code after in one page, with the same chance given to both (the
+room's noise, which is not drawn from the seed, was given a seed
+for this), forty seconds each of the fog shut, the parting, under
+the mound, and a stirring ending with the ground blown hard. The
+levels agree to a hundredth of a decibel in all four, and the
+greatest difference between any sample and its fellow is 97 dB below
+full (104, 128, 122 and 97). So the horns' chance has not moved
+this time. The wind's and the hush's flags multiplied by one, which
+is taken out: by reading. To try any of these numbers again, the
+flags are at `git show 715b8b1:src/88-sound.js` (and `#wind=`,
+`#hush=` in `src/00-core.js` and `src/67-cairn.js` there).
+
+He also asked whether sliders for the important ones could go under
+"Advanced" in the sound menu. Not as things stand: that menu is the
+shared code's, lists only the voice code's own numbers, and is
+hidden from anyone who cannot speak (so from everyone on a server
+with no sign-in, where most trying has been done). It is on the
+list, to be passed to whoever keeps the shared code.
+
 ## The list
 
 What Giles has said he wants looked at and has not yet been done,
@@ -1698,8 +1738,33 @@ middle of "The sound"). Nothing on it is decided, and nothing on it
 is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
-Nothing is on it now (22 December 2026): each thing he named has
-been taken up and closed, below.
+One thing is on it (23 December 2026), and it is a thing to pass
+on, not to build here:
+
+- **Sliders for a site's own sound, under "Advanced".** With the
+  trial flags taken out ("The sound", "The flags are gone"), Giles:
+  "We can potentially put sliders into advanced settings for the
+  important ones, no?" That section of the sound menu is the shared
+  code's (`wwwad-core`'s `wwwad-sound.js`), and a site cannot add to
+  it. What would be asked of whoever keeps the template and core:
+  that a site may hand the sound controls numbers of its own (a
+  name, a range, what it is as built, and something to call when it
+  moves), shown under "Advanced" beside the voice code's, given back
+  by "Copy settings as JSON" and put back by "Reset advanced"; and
+  that "Advanced" not be hidden from a visitor who cannot speak when
+  a site has such numbers, since trying is mostly done on a server
+  with no sign-in. Here the ones worth it would be how much there is
+  of the horns, the choir, the drums and the birds, and the horns'
+  reverberation; in the Interstice, perhaps only the chant. One
+  thing to say with it: a slider is remembered by the browser, as a
+  flag was not, which is the trap the mix already has. He asked
+  that he be reminded of this once the template update then on its
+  way had been taken in ("you can remind me that we should pass the
+  sliders suggestion on to the template side. Please document that
+  in our to do list so that it doesn't get dropped"). Not yet
+  passed on.
+
+Each other thing he named has been taken up and closed, below.
 
 Closed, or never a thing of its own:
 

@@ -55,8 +55,11 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   can still be drawn.
 - The sleeper's stirring and the dreams in the doors go by the clock.
   `#clock=N` in the address sets a visitor's clock to N seconds (the
-  tests set theirs in `test/site.cjs`), `#wind=N` makes the wind that
-  carries the fog N times what it is. On 20 and 21 December 2026 ten
+  tests set theirs in `test/site.cjs`). It is the only flag the
+  site reads: every flag that was for trying something (`#wind=`,
+  `#hush=`, the sound's) was taken out on 23 December 2026 at
+  Giles's asking, each number left as built (`docs/REMAKE.md`, "The
+  flags are gone"). On 20 and 21 December 2026 ten
   things that might make the place threatening were tried behind
   flags; Giles kept six, which are now on for everybody, and dropped
   four, and the flags are gone (`docs/REMAKE.md`, "Trials", has each
@@ -89,8 +92,8 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   sound", has what it means, every verdict Giles gave by ear, what is
   settled (the choir and its slipping, the horns, the levels: do not
   change them without his asking), what was tried and refused, and
-  the address flags (`#warn=`, `#lure=`, `#drums=`, `#birds=`,
-  `#highs=`, `#solo=`). (The chord the horns replaced and the
+  the address flags there were for trying it, all gone since 23
+  December 2026. (The chord the horns replaced and the
   two makings of the choir he did not choose, with their `#chord=`
   and `#choir=` flags, were taken out on 23 December 2026 at his
   asking; the horns and the choir are built as they were.) It was worked out by rendering files,
@@ -220,8 +223,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   that nobody sees its back and it is never seen to turn. In a
   stirring the fog opens between it and a visitor who is near
   (`lane()` in `src/10-paint.js`), and by it there is a hush (the
-  wind drops, the rest is dulled; `#hush=N` makes it N times as
-  deep). It has no eyes, no light and no head: he withdrew the eyes,
+  wind drops, the rest is dulled). It has no eyes, no light and no head: he withdrew the eyes,
   and the brief's first rule stands. It is in no menu and not in
   `place.json`. He walked up to it on a server here and kept it,
   with the sound on: the hush "was just right" (so it is settled, as
@@ -246,7 +248,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
-  talked it through. Since 22 December 2026 nothing is on it.
+  talked it through. Since 23 December 2026 one thing is on it, to
+  pass on and not to build: sliders for a site's own sound under
+  "Advanced" in the shared sound menu, which he asked to be reminded
+  of once the next template update is in.
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.

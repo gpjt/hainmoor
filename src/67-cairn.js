@@ -15,7 +15,6 @@
 // ===========================================================================
 
 const CAIRN = { x: -28.2, z: -25.4, r: 2.15, h: 2.05, lane: [34, 48], hush: [5, 16] };       // where; how wide at the foot and how high; from how far the fog opens on it (all of it, none of it); from how near the hush is whole, and where it begins
-const HUSH_TRIED = (() => { const m = /(?:^|[#&])hush=(\d+(?:\.\d+)?)(?:&|$)/.exec(location.hash || ''); return m ? Math.min(+m[1], 2) : 1; })();       // #hush=N: the hush N times as deep, for trying by ear (0: none)
 const cairn = { form: null, top: 0, lane: 0, hush: 0 };    // the form's mesh; the height of the top of the heap; how far the fog is open on it for this visitor; how deep the hush is where they stand
 batches.form = [];
 

@@ -144,7 +144,7 @@ const fog = { part: 0, stir: 0, held: null, stirred: null, house: 0, housed: nul
 // wind has carried the fog, in metres.
 const WIND = [0.97, 0.24], CALM = 0.85;
 const gust = (t) => 0.5 + 0.3 * Math.sin(t * 0.31) + 0.2 * Math.sin(t * 0.83 + 1.7) * Math.sin(t * 0.13);       // 0 to 1
-const windSpeed = (t, stir) => (0.8 + 1.6 * gust(t)) * (1 - CALM * stir) * WIND_TRIED;                                         // metres a second
+const windSpeed = (t, stir) => (0.8 + 1.6 * gust(t)) * (1 - CALM * stir);                                         // metres a second
 // The hollow under the mound, where there is no fog: the passage and the chamber, as a box (way() in 10-paint.js).
 U.uHollowA.value.set(BARROW.face, BY - 0.5, BARROW.cz - 2.1); U.uHollowB.value.set(BARROW.end + 0.6, BY + 2.9, BARROW.cz + 2.1);
 function fogFrame(dt) {
