@@ -256,9 +256,20 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   server are as they were, and nothing of this site's own changed
   but the pin. No test here shows it (the voice test's one speaker
   presses the microphone once): it rests on core's own test of four
-  people speaking, and is to be tried with two devices. It is
+  people speaking. It is
   deployed: asked from outside on 28 December 2026, the public page
-  was the build of this repository's head (`9ed0a0f`). Core also
+  was the build of this repository's head (`9ed0a0f`). **Giles
+  tried it with two devices that day, here and on the Interstice,
+  and it works** ("That all worked!"): one speaks and is heard,
+  turns the microphone off and on, at once and after a minute or
+  more, and is heard again, each way round. Of this site he added:
+  "it seemed to take a second or two for the mic to come back after
+  the off/on, but it did come back (and Hainmoor is noisy enough on
+  its own that it can be hard to be sure)." Read in the shared
+  code, not measured: a listener plays a voice 0.12 to 0.4 seconds
+  behind, so a wait longer than that is on the speaker's side,
+  where each turning-on asks the browser for the microphone afresh
+  and starts its echo cancelling and levelling again. Core also
   notes that nothing holds down how loud several voices are
   together, and that nobody has yet heard whether that matters.
 - **What Giles wants looked at next** is kept in one list:
