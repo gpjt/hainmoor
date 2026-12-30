@@ -116,14 +116,14 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   "the sound is, I think, just right on Hainmoor", which closed
   every open question about the sound and the mix,
   `docs/REMAKE.md`, "The list"). It is
-  `wwwad-core`'s shared code (pinned at `081245f` since 30
-  December 2026, with `wwwad-walk` at `a6aa1fd`: "The arrow keys
-  look", below), joined by the
+  `wwwad-core`'s shared code (pinned at `55b4e5f` since 30
+  December 2026, with `wwwad-walk` at `59b59ac`: "The view is from
+  the figure's eyes", below), joined by the
   steps in the site template's `CHANGES.md`
   (`gpjt/wwwad-site-template` at `b4129c7`, brought up to its
   `38cd362`, "the owner's mix", the same day, to its `ff94314`
-  that night, to its `2d26fa5` on 23 December 2026 and to its
-  `b021204` on 30 December 2026: below), and
+  that night, to its `2d26fa5` on 23 December 2026, and to its
+  `b021204` and then its `839a834` on 30 December 2026: below), and
   `node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The
   page's side" before changing anything of it. What this site holds:
   - `place.json`: `"voice": {"radius": 12}` turns it on and says how
@@ -318,6 +318,51 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   new to a page. Giles then looked at both deployed sites himself:
   "the arrow key changes are confirmed, as are the changes to the
   Join dialog."
+- **The view is from the figure's eyes, and the site can be opened
+  to everyone** (30 December 2026, later: wwwad-core `55b4e5f` and
+  wwwad-walk `59b59ac`, by the template's `CHANGES.md` at its
+  `839a834`; Giles: "let's get everything including the eye fix").
+  - **Eyes.** Two people facing each other each seemed to the other
+    to be looking at the ground: every view was from 1.68 m, while
+    each visitor's figure is drawn a little larger or smaller than
+    the next one's (`v.s`, `v.tall`). Now `EYES` in
+    `src/85-visitors.js` (1.62 m: what shows of the face under the
+    hood) is where the figure sees from at its middle size;
+    `src/90-player.js` begins the view there; and `worn`, where
+    that file calls `wwwadVisitors`, puts it at `EYES * drawn.s *
+    drawn.tall` each time the visitor comes in, as the shared code
+    says their figure is drawn for everyone else. **Change `EYES`
+    if the figure changes.** A visitor alone, or watching, sees
+    from 6 cm lower than before. Checked with two visitors joined
+    in, two metres apart on the level ground before the barrow, each
+    looking level: each one's view was at the height the other's
+    page draws their eyes (1.67 m and 1.56 m above their feet, to
+    2 mm), and in the two pictures the taller sees the other's face
+    a little below the middle and the shorter a little above. No
+    test of this site's checks it. Not seen by a person yet.
+  - The camera's near limit here is 0.2 m (`src/00-core.js`). The
+    template says to keep it at 0.1 m or less where the view can
+    come close to a wall, which is for a small figure of a
+    visitor's own; left alone, and to be looked at if avatars are
+    ever turned on.
+  - **A change of name or colour no longer turns the microphone
+    off** (the shared code's; nothing here).
+  - **Opening the site.** A site may now have a list of those kept
+    out in place of its list of those let in, so that anyone else
+    with a Google account may join in. **Nothing opens by itself**:
+    it is two settings on the machine, after this update is there,
+    and Giles's choice (he means to open it for a blog post).
+    `docs/DEPLOY.md`, "Opening the site to everyone", has the
+    lines, how to keep someone out, and what it means: strangers
+    can chat and speak, the list is all the moderation there is,
+    and the server's log then holds strangers' addresses, which are
+    never to be pasted into a conversation. Whoever is turned away
+    is told "That Google account may not join in here, so you are
+    still watching."
+  - Avatars are still off: nothing about that changed.
+  `npm test` passed whole with all of this in. **The server and the
+  page go together**: deploy it whole, with a restart. Whether it
+  is deployed, and whether the site is open, is not known here.
 - **The barrow shuts a voice in, and nothing else on the moor does
   anything to one** (30 December 2026; `barrowBetween` in
   `src/89-voice.js`; `docs/REMAKE.md`, "The barrow and voices", has

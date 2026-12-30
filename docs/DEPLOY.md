@@ -334,6 +334,73 @@ To go back to an earlier build, do the same with
 If `deploy/nginx.conf` or `deploy/hainmoor.service` has changed, copy it
 again as in steps 3 and 4.
 
+## Opening the site to everyone
+
+Until 30 December 2026 only the people listed in
+`/etc/wwwad/allowed.txt` could join in. Since `wwwad-core` `55b4e5f`
+a site's owner may turn that round: a list of those kept out, and
+anyone else with a Google account may join in (core's
+`docs/SIGN-IN-SETUP.md`, "The site's list of emails"). **Nothing
+opens by itself, and whether to open is Giles's choice**: the site
+goes on with its list of friends until these lines are run.
+
+**Update the site first** ("Updating", above): a server older than
+that commit, given the new setting, does not start.
+
+```
+sudo touch /etc/wwwad/blocked.txt
+sudo chown root:wwwad /etc/wwwad/blocked.txt
+sudo chmod 640 /etc/wwwad/blocked.txt
+sudo sed -i 's|^WWWAD_ALLOWED_EMAILS=.*|WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt|' /etc/wwwad/hainmoor.env
+sudo systemctl restart hainmoor
+```
+
+The file may be empty and must exist; where another site on the
+machine already names it, the first three lines change nothing and
+the two share one list. A site has one list or the other: with both
+settings, or with neither, its server does not start. The log says
+which it has, each time it starts:
+
+```
+sudo journalctl -u hainmoor -n 30 --no-pager | grep -i 'join in'
+```
+
+It should read `anyone with a Google account may join in, but for
+those listed in /etc/wwwad/blocked.txt`. Then try it with a Google
+account that was never on the list of friends.
+
+What it means:
+
+- A stranger can do whatever a friend can: be seen, chat, and speak,
+  since this site has voice.
+- At most 50 people can have joined in at once, and 150 more be
+  watching (`MAX_PEOPLE` and `MAX_WATCHERS` in the server).
+- The list is all the moderation there is. To keep someone out, find
+  the address behind the name they chose, in the log's line for each
+  arrival, and add it to the file on a line of its own:
+
+  ```
+  sudo journalctl -u hainmoor --since "2 hours ago" --no-pager | grep arrived
+  ```
+
+  ```
+  sudoedit /etc/wwwad/blocked.txt
+  ```
+
+  **What the first prints is other people's addresses: read it, and
+  paste it nowhere, a conversation with an agent included.** They are
+  a watcher from their next connection on; to put them out at once,
+  restart the service. It is a low fence: someone kept out can make
+  another Google account.
+- The log of an open site holds strangers' addresses.
+
+To shut it again:
+
+```
+sudo sed -i 's|^WWWAD_BLOCKED_EMAILS=.*|WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt|' /etc/wwwad/hainmoor.env
+sudo systemctl restart hainmoor
+```
+
 ## How the pictures were brought out of the page
 
 A record, 18 December 2026. The machine ran this site with its

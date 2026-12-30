@@ -32,6 +32,10 @@ const bloomMaterial = (steady) => new THREE.ShaderMaterial({ uniforms: { ...U, u
   fragmentShader: /* glsl */`
     varying vec3 vC; varying float vA;
     void main() { float d = length(gl_PointCoord - 0.5) * 2.0, g = max(0.0, 1.0 - d); gl_FragColor = vec4(mix(vec3(1.0, 0.80, 0.42), vC, 0.45), g * g * (0.35 + 0.6 * g * g) * vA); }` });
+// Where a figure sees from, in metres above its feet at its middle size: what shows of its face under the hood, below. The
+// view is put there (90-player.js, and `worn` at the foot of this file), so that two people who face each other each see
+// the other looking at them. Change it if the figure changes.
+const EYES = 1.62;
 let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
 function buildVisitors() {
   const paint = (g, c) => { g.deleteAttribute('uv'); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).map((_, i) => c[i % 3]), 3)); return g; };
@@ -99,6 +103,10 @@ const net = wwwadVisitors({
   camera, view: canvas, headHeight: 2.0,
   me: () => [P.x, P.gy, P.z, P.yaw],
   draw: (list) => drawVisitors(list),
+  // The view is from the eyes of the figure the others see this visitor as: each visitor's is drawn a little larger or
+  // smaller than the next one's (v.s and v.tall, in drawVisitors above), and `drawn` is how theirs is. The shared code calls
+  // this each time they come in. (`figure` is a figure of their own from a file, which this place does not take: never given.)
+  worn: (figure, drawn) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : { eye: EYES * drawn.s * drawn.tall }),
   dress(v, n) { v.coat = COATS[n % COATS.length]; if (v.el) v.el.style.setProperty('--lean', -((n * 5 + 3) % 8) + 'deg'); },       // and how far the box round their name leans, 0 to 7 degrees, theirs for this stay (the rules for .wwwad-tag in page.html)
   ...((el) => ({ labels: el('labels'), who: el('who'), nameBox: el('name'), swatchRow: el('swatches'), chat: el('chat') }))((id) => document.getElementById(id)),       // the page's elements
   chatOptions: { buttonClass: 'chip',

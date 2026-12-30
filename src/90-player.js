@@ -29,7 +29,7 @@ function placeFor(slug) {
 wwwadIcon($('placesBtn'), 'places'); wwwadIcon($('fsBtn'), 'fullscreen');       // the buttons at the top are round pictures, as the sound controls' are (wwwad-icons.js in wwwad-core)
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
-  body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 }, start: { x: 1, z: 39, yaw: 0 },
+  body: { radius: 0.38, step: 0.5, drop: 0.95, eye: EYES }, speed: { walk: 2.7, run: 5.6 }, start: { x: 1, z: 39, yaw: 0 },
   ground: (x, z, y) => groundAt(x, z, y),
   refuse: (x, z) => { const out = x * x + z * z; return out > EDGE * EDGE && out > P.x * P.x + P.z * P.z; },       // far out in the fog there is no going further, only back
   places: PLACES, offMenu: OFF_MENU,
