@@ -116,12 +116,14 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   "the sound is, I think, just right on Hainmoor", which closed
   every open question about the sound and the mix,
   `docs/REMAKE.md`, "The list"). It is
-  `wwwad-core`'s shared code (pinned at `39b4d7e` since 23
-  December 2026, with `wwwad-walk` at `ebac33f`), joined by the
+  `wwwad-core`'s shared code (pinned at `081245f` since 30
+  December 2026, with `wwwad-walk` at `a6aa1fd`: "The arrow keys
+  look", below), joined by the
   steps in the site template's `CHANGES.md`
   (`gpjt/wwwad-site-template` at `b4129c7`, brought up to its
   `38cd362`, "the owner's mix", the same day, to its `ff94314`
-  that night and to its `2d26fa5` on 23 December 2026: below), and
+  that night, to its `2d26fa5` on 23 December 2026 and to its
+  `b021204` on 30 December 2026: below), and
   `node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The
   page's side" before changing anything of it. What this site holds:
   - `place.json`: `"voice": {"radius": 12}` turns it on and says how
@@ -272,15 +274,68 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   and starts its echo cancelling and levelling again. Core also
   notes that nothing holds down how loud several voices are
   together, and that nobody has yet heard whether that matters.
+- **The arrow keys look, and the shared code can do avatars, which
+  are off here** (30 December 2026, wwwad-core `081245f` and
+  wwwad-walk `a6aa1fd`, by the template's `CHANGES.md` at its
+  `b021204`; Giles asked for the move, "but leave avatars switched
+  off"). What a visitor meets that is new:
+  - W, A, S and D walk and the four arrow keys look, as dragging
+    does. Until now the up and down arrows walked. The hint, which
+    is the walking library's, reads "W A S D to walk, arrows or drag
+    to look, Shift to hurry". Nothing of this site's own said
+    anything about the arrow keys (looked for in the page, the
+    README and the notes).
+  - The box for joining in has the tick "Show my position" and a
+    "Cancel" button, as the You panel has, and the cursor goes to
+    the name box only for someone who has given no name in this
+    browser.
+  - **Avatars (figures of a visitor's own, from a file) are off**:
+    `place.json` has no `"avatars"` line, `build.mjs` does not list
+    `wwwad-avatar.js`, and there is no `test:avatar`. Read in core's
+    own tests: a server whose place does not take them says nothing
+    of them and refuses a file. To turn them on is Giles's decision
+    and a piece of work (the template's entries from 28 December
+    2026 on, and `node_modules/wwwad-core/docs/AVATARS.md`): this
+    place draws its people with a shader of its own, so "draw them
+    in your place's own manner" would be a design question here.
+  - Also in core since 26 December 2026 and not used here: a site
+    may tell the voice code what lies between two people
+    (`between`; `node_modules/wwwad-core/docs/VOICE.md`, "What lies
+    between two people"), so that a wall or a floor makes a voice
+    quieter or duller. Here a voice in the barrow's chamber is heard
+    on the mound above it as if nothing lay between. Told of it on
+    30 December 2026, Giles put it on the list, provisionally for
+    the barrow (`docs/REMAKE.md`, "The list", has his words): it is
+    not built before he has talked it through. The numbers are his
+    by ear, and a voice made quieter is not made private: never say
+    or suggest that it is.
+  `npm test` passed whole on the new pins (30 December 2026), and
+  the pictures of the box for joining in, the You panel and the
+  sound menu were looked at. On a phone the hint shows faintly
+  through the box for joining in, now behind the name box; by the
+  sizes it lay behind that box before the update too (worked out,
+  not seen). **The server and the page go together**
+  in this update: deploy it whole, with a restart
+  (`docs/DEPLOY.md`). Whether it is deployed is not known here.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
-  talked it through. Since 23 December 2026 one thing is on it, to
-  pass on and not to build: sliders for a site's own sound under
-  "Advanced" in the shared sound menu. He was reminded of it once
-  the template update of that day was in, and logged it for later
+  talked it through. Since 30 December 2026 two things are on it.
+  One is to be built here once he has talked it through: what the
+  barrow does to a voice (core's `between`, above), provisionally,
+  in his words "Provisionally we should do it for hainmoor's
+  barrow". The other is to pass on and not to build: sliders for
+  a site's own sound under "Advanced" in the shared sound menu
+  (23 December 2026). He was reminded of it once the template
+  update of that day was in, and logged it for later
   ("there may be other stuff we should do first"): it is not passed
-  on yet.
+  on yet. Since then the template has written advice of its own on
+  this (its entry of 26 December 2026, "sliders for the owner to
+  balance a place's sounds"), which goes the other way: a temporary
+  panel of the site's own, shown only when asked for, nothing
+  remembered, and "Do not put your sliders into the shared menu".
+  Told so, he kept it pending (30 December 2026): "I need to
+  decide which direction I prefer."
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.

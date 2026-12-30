@@ -1738,8 +1738,9 @@ middle of "The sound"). Nothing on it is decided, and nothing on it
 is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
-One thing is on it (23 December 2026), for later, and it is a thing
-to pass on, not to build here:
+Two things are on it (30 December 2026). The first is for later, and
+is a thing to pass on, not to build here; the second is to be built
+here, once he has talked it through:
 
 - **Sliders for a site's own sound, under "Advanced".** With the
   trial flags taken out ("The sound", "The flags are gone"), Giles:
@@ -1769,6 +1770,47 @@ to pass on, not to build here:
   list, or when the sound next needs trying by ear. When he says
   to, write it as an entry in a new `TEMPLATE-NOTES.md` for him to
   hand over.
+
+  Since then (read on 30 December 2026, when the pins were moved to
+  core `081245f` and walk `a6aa1fd`): the template has advice of its
+  own on this, its entry of 26 December 2026, "sliders for the owner
+  to balance a place's sounds", written at the owner's asking after
+  four sites set their mix so. It goes the other way from what is
+  logged here: a temporary panel of the site's own with a slider for
+  each sound, shown only when something in the address asks for it,
+  one button to copy the numbers, nothing remembered between visits,
+  and "Do not put your sliders into the shared menu, and do not
+  change it." That is how the levels were set here ("The sound"),
+  and it answers the trap named above. So what is left to pass on
+  may be nothing: that is his to say, and he was told. His answer
+  (30 December 2026): "I think that we should keep our sliders
+  suggestion pending. I need to decide which direction I prefer."
+  So it stays here as it is, not passed on and not withdrawn, until
+  he has chosen between the two ways.
+
+- **What the barrow does to a voice.** The shared code can be told
+  what lies between two people since core's change of 26 December
+  2026, which this site has had since its pins moved on 30 December
+  2026 (`between`, given to `wwwadVoice`;
+  `node_modules/wwwad-core/docs/VOICE.md`, "What lies between two
+  people": up to six numbers that make one voice quieter, duller,
+  centred or dry). Nothing here uses it: a voice carries 12 m in a
+  straight line, so someone in the chamber is heard on the mound
+  above and outside its walls as if nothing lay between. Told of
+  it, Giles put it on this list (30 December 2026): "Let's put the
+  wall-aware sound on our list. Provisionally we should do it for
+  hainmoor's barrow, but I think that the Interstice is open enough
+  that sound has many possible routes and so should not use it. But
+  we can revisit". So: provisionally for the barrow, and not built
+  until he has talked it through. What is known before that talk,
+  from the template's notes: which side of the mound someone is on
+  is this site's own code to work out; the numbers are his by ear,
+  with a second person; a voice made quieter is still sent to every
+  page within the radius, so nothing here may say or suggest that
+  the barrow keeps what is said in it from anyone; and it must not
+  be the only sign that there is a wall. The voice test can check
+  pairs of spots, listed as `between` under `voice` in
+  `test/site.cjs`.
 
 Each other thing he named has been taken up and closed, below.
 
