@@ -332,20 +332,23 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   cairn and the fog do nothing to a voice, and that is his decision
   ("would lose the openness of the scene"): do not add them.
   `BARROW_VOICE` holds the numbers, which are places to start and
-  **his to set by ear: nobody has heard it yet**. `VOICE_RADIUS`
+  **his to set by ear** (he has heard it as built and changed
+  none: below). `VOICE_RADIUS`
   beside it must be the radius in `place.json`. **It keeps nothing
   private**: the voice is still sent to every page within the
   radius, and nothing in the place may say or suggest that the
   barrow keeps what is said in it from anyone. `npm run test:barrow`
   asks the rule about spots inside and out, and `npm run
   test:voice` tries four pairs with two real pages (`between` in
-  `test/site.cjs`). Whether it is deployed is not known here.
+  `test/site.cjs`). **Deployed and tried by Giles** the same day
+  (commit `3062143`; the public page was that build byte for byte):
+  "That worked well!", to be noted as "done and working".
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
-  talked it through. Since 30 December 2026 two things are on it.
-  One is built and waits for his ear: what the barrow does to a
-  voice (above). The other is to pass on and not to build: sliders for
+  talked it through. One thing is on it (what the barrow does to
+  a voice was on it for a day, 30 December 2026, and is done:
+  above), to pass on and not to build: sliders for
   a site's own sound under "Advanced" in the shared sound menu
   (23 December 2026). He was reminded of it once the template
   update of that day was in, and logged it for later

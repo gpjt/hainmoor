@@ -1832,9 +1832,22 @@ pairs with two real pages and the real server (`between` under
 `voice` in `test/site.cjs`): both in the passage and through the
 open mouth, heard as usual; round the corner of the doorway, less;
 the chamber and the mound over it, nothing, though the voice is
-still sent. Both pass. **No test can say how it sounds, and nobody
-has heard it.** To try it: the deployed site, two devices or two
-people, one in the barrow and one walking round and over it.
+still sent. Both pass. No test can say how it sounds.
+
+**Deployed, and tried by Giles** (30 December 2026, commit
+`3062143`; asked from outside that day, the public page was that
+build byte for byte). He was given these steps, for two devices both
+joined in: one a couple of metres into the passage and kept
+talking; the other in front of the mouth (as it always was), then
+sideways along the front stones (quieter, duller, toward the
+middle), then on the mound over the passage near the front (a
+faint, dull trace, to be named if it sounded like a leak), then the
+speaker in the chamber and the listener on the mound over it
+(silence), then the two the other way round. His answer: "That
+worked well!", and to note it as "done and working". He named no
+leak and asked for no number to be changed, so `BARROW_VOICE`
+stands as built. Which of the steps he did, and on which devices,
+he did not say.
 
 ## The list
 
@@ -1844,9 +1857,8 @@ middle of "The sound"). Nothing on it is decided, and nothing on it
 is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
-Two things are on it (30 December 2026). The first is for later, and
-is a thing to pass on, not to build here; the second is built, and
-waits to be heard:
+One thing is on it (30 December 2026), for later, and it is a thing
+to pass on, not to build here:
 
 - **Sliders for a site's own sound, under "Advanced".** With the
   trial flags taken out ("The sound", "The flags are gone"), Giles:
@@ -1894,19 +1906,18 @@ waits to be heard:
   So it stays here as it is, not passed on and not withdrawn, until
   he has chosen between the two ways.
 
+Each other thing he named has been taken up and closed, below.
+
+Closed, or never a thing of its own:
+
 - **What the barrow does to a voice.** Put on this list on 30
   December 2026 ("Let's put the wall-aware sound on our list.
   Provisionally we should do it for hainmoor's barrow, but I think
   that the Interstice is open enough that sound has many possible
   routes and so should not use it. But we can revisit"), talked
-  through the same day, and **built that day: "The barrow and
-  voices", above, has all of it.** What is left is his: to hear it,
-  with a second person or device, and to change the numbers by ear.
-  Nobody has heard it yet.
-
-Each other thing he named has been taken up and closed, below.
-
-Closed, or never a thing of its own:
+  through, built and deployed the same day, and tried by him on the
+  deployed site: "That worked well!" Its account is "The barrow and
+  voices". He changed none of the numbers.
 
 - **"I think we need at least one more discoverable thing."** (21
   December 2026.) Taken up on 22 December 2026: a cairn out to the
