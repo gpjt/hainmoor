@@ -1857,8 +1857,28 @@ middle of "The sound"). Nothing on it is decided, and nothing on it
 is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
-One thing is on it (30 December 2026), for later, and it is a thing
-to pass on, not to build here:
+Two things are on it (30 December 2026). The first is to be built
+here, later, once he has talked it through. The second is a thing to
+pass on, not to build here:
+
+- **A figure's head does not show whether its visitor is looking up
+  or down.** Found by Giles on 30 December 2026, trying the eye
+  heights with two devices on the deployed sites (the view is now
+  at the figure's own eyes, so two people facing each other meet
+  each other's gaze; "Tests passed OK"): "One issue is that in
+  neither of our sites does the pitch of someone's gaze alter how
+  their head looks -- we need to address that, but not right now".
+  So it is here, and at the Interstice in its own list, and nothing
+  is built. What is known, read in the code and not tried: a figure
+  here is one merged shape, drawn many at once, with no head that
+  can turn by itself (`buildVisitors` in `src/85-visitors.js`); and
+  this page does not tell the server which way up or down its
+  visitor looks (`me` there gives four numbers, and the template's
+  gives a fifth, `P.pitch`), so the others' pages are not told
+  either. The shared code hands a site each visitor's `pitch`.
+  Both would have to change, and how far a hooded head tips is a
+  design question for him.
+
 
 - **Sliders for a site's own sound, under "Advanced".** With the
   trial flags taken out ("The sound", "The flags are gone"), Giles:

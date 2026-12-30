@@ -361,8 +361,20 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     still watching."
   - Avatars are still off: nothing about that changed.
   `npm test` passed whole with all of this in. **The server and the
-  page go together**: deploy it whole, with a restart. Whether it
-  is deployed, and whether the site is open, is not known here.
+  page go together**: deploy it whole, with a restart.
+  **Deployed, and the site is open** (30 December 2026). Giles ran
+  the update; asked from outside, the public page was the build of
+  this repository's head (`072911d`) byte for byte. He then ran the
+  lines that open the site, here and at the Interstice (the file of
+  those kept out "already existed from the previous deployments",
+  and is shared), and the log showed that "both sites were started
+  correctly" once it was asked after a pause. He was asked to sign
+  in with an account never on the list, and to stand two devices
+  facing each other; his answer: "Tests passed OK." From now on
+  strangers may be here, and **the server's log holds their
+  addresses: nothing from it is pasted into a conversation**.
+  What he found in trying it is on the list, below: a figure's head
+  does not show which way up or down its visitor is looking.
 - **The barrow shuts a voice in, and nothing else on the moor does
   anything to one** (30 December 2026; `barrowBetween` in
   `src/89-voice.js`; `docs/REMAKE.md`, "The barrow and voices", has
@@ -391,9 +403,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
-  talked it through. One thing is on it (what the barrow does to
-  a voice was on it for a day, 30 December 2026, and is done:
-  above), to pass on and not to build: sliders for
+  talked it through. Two things are on it (what the barrow does
+  to a voice was on it for a day, 30 December 2026, and is done:
+  above). One is to be built, later: a figure's head should show
+  whether its visitor is looking up or down (30 December 2026: "we
+  need to address that, but not right now"). The other is to pass
+  on and not to build: sliders for
   a site's own sound under "Advanced" in the shared sound menu
   (23 December 2026). He was reminded of it once the template
   update of that day was in, and logged it for later
