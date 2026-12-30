@@ -298,17 +298,11 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     2026 on, and `node_modules/wwwad-core/docs/AVATARS.md`): this
     place draws its people with a shader of its own, so "draw them
     in your place's own manner" would be a design question here.
-  - Also in core since 26 December 2026 and not used here: a site
-    may tell the voice code what lies between two people
-    (`between`; `node_modules/wwwad-core/docs/VOICE.md`, "What lies
-    between two people"), so that a wall or a floor makes a voice
-    quieter or duller. Here a voice in the barrow's chamber is heard
-    on the mound above it as if nothing lay between. Told of it on
-    30 December 2026, Giles put it on the list, provisionally for
-    the barrow (`docs/REMAKE.md`, "The list", has his words): it is
-    not built before he has talked it through. The numbers are his
-    by ear, and a voice made quieter is not made private: never say
-    or suggest that it is.
+  - Also in core since 26 December 2026: a site may tell the voice
+    code what lies between two people (`between`;
+    `node_modules/wwwad-core/docs/VOICE.md`, "What lies between two
+    people"). This site uses it for the barrow, and for nothing
+    else: the next point.
   `npm test` passed whole on the new pins (30 December 2026), and
   the pictures of the box for joining in, the You panel and the
   sound menu were looked at. On a phone the hint shows faintly
@@ -324,14 +318,34 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   new to a page. Giles then looked at both deployed sites himself:
   "the arrow key changes are confirmed, as are the changes to the
   Join dialog."
+- **The barrow shuts a voice in, and nothing else on the moor does
+  anything to one** (30 December 2026; `barrowBetween` in
+  `src/89-voice.js`; `docs/REMAKE.md`, "The barrow and voices", has
+  what Giles decided in his words, the rule, its numbers and what
+  is not done: read it before changing any of this). Between
+  someone in the passage or the chamber and someone who is not,
+  nothing comes through the earth (his choice: silence), and what
+  is heard has come by the mouth: unchanged where the mouth is open
+  between the two, and otherwise quieter, duller and nearer the
+  middle the more sharply the way round bends there, to nothing
+  where that way is longer than a voice carries. The stones, the
+  cairn and the fog do nothing to a voice, and that is his decision
+  ("would lose the openness of the scene"): do not add them.
+  `BARROW_VOICE` holds the numbers, which are places to start and
+  **his to set by ear: nobody has heard it yet**. `VOICE_RADIUS`
+  beside it must be the radius in `place.json`. **It keeps nothing
+  private**: the voice is still sent to every page within the
+  radius, and nothing in the place may say or suggest that the
+  barrow keeps what is said in it from anyone. `npm run test:barrow`
+  asks the rule about spots inside and out, and `npm run
+  test:voice` tries four pairs with two real pages (`between` in
+  `test/site.cjs`). Whether it is deployed is not known here.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
   talked it through. Since 30 December 2026 two things are on it.
-  One is to be built here once he has talked it through: what the
-  barrow does to a voice (core's `between`, above), provisionally,
-  in his words "Provisionally we should do it for hainmoor's
-  barrow". The other is to pass on and not to build: sliders for
+  One is built and waits for his ear: what the barrow does to a
+  voice (above). The other is to pass on and not to build: sliders for
   a site's own sound under "Advanced" in the shared sound menu
   (23 December 2026). He was reminded of it once the template
   update of that day was in, and logged it for later
@@ -367,7 +381,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:signs, test:sound, test:presence, test:portal, test:voice
+npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:signs, test:sound, test:barrow, test:presence, test:portal, test:voice
 npm run serve       # http://127.0.0.1:8767/
 npm run shot -- '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
 ```

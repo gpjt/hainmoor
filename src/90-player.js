@@ -227,6 +227,7 @@ function installDebug() {                                  // hooks for the head
     frames(n, dt = 0.1) { for (let i = 0; i < n; i++) update(dt); return { part: +fog.part.toFixed(3), yaw: +P.yaw.toFixed(3) }; },       // run the place on for a while, as the frame loop would
     stats: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, colliders: colliders.length, floors: floors.length, programs: renderer.info.programs.length }),
     voice, sound,                                            // voice chat and the sound controls (89-voice.js), for the voice test
+    barrowBetween, underMound,                               // what the barrow does to a voice (89-voice.js; test/barrow.json)
     moor: () => (audio ? { made: !!audio.ctx, on: audio.on, level: audio.level, state: audio.ctx ? audio.ctx.state : 'none' } : null),       // the moor's own sound, as the controls have left it (test/sound.json)
     P, PLACES, THREE, scene, camera, renderer, net, keys, Q, CAIRN, cairn, portalLeaving: () => portalWays.leaving, floorAt: groundAt, BY, terrainHeight, portalReset() { portalWays.leaving = null; delete window.__dbg.portalTaken; }, drawVisitors: (list) => drawVisitors(list),
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),

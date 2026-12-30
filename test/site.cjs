@@ -15,7 +15,17 @@ module.exports = {
   // Voice: where the one who speaks stands, where the one who listens stands (4.5 m off, well within the radius in
   // place.json), and the listener at that same spot turned so the speaker is square on their right, then on their left.
   // The speaker is north of the listener: facing west (90) puts the north on the right, facing east (270) on the left.
-  voice: { speaker: { walk: [0.9, 22] }, listener: { walk: [1.2, 26.5] }, onRight: { walk: [1.2, 26.5], yaw: 90 }, onLeft: { walk: [1.2, 26.5], yaw: 270 }, ownSound: '__dbg.moor() && __dbg.moor().on ? __dbg.moor().level : 0', phoneDensity: 2 },
+  // between: what the barrow does to a voice (`barrowBetween` in src/89-voice.js), tried with the two real pages: both in
+  // the passage; one outside with the mouth open between them; one round the corner of the doorway; and one in the chamber
+  // with the other on the mound over them, where nothing is to be heard though they are under five metres apart. `under`
+  // starts someone beneath the mound and not on it. What the rule answers everywhere else is test/barrow.json's to check.
+  voice: { speaker: { walk: [0.9, 22] }, listener: { walk: [1.2, 26.5] }, onRight: { walk: [1.2, 26.5], yaw: 90 }, onLeft: { walk: [1.2, 26.5], yaw: 270 }, ownSound: '__dbg.moor() && __dbg.moor().on ? __dbg.moor().level : 0', phoneDensity: 2,
+    between: [
+      { name: 'both in the barrow\'s passage', speaker: { walk: [24, -5], under: 1.5 }, listener: { walk: [27, -5], under: 1.5 }, metres: 3, hears: 'as usual' },
+      { name: 'one in the passage and one outside, with the mouth open between them', listener: { walk: [18.6, -5] }, metres: 5.4, hears: 'as usual' },
+      { name: 'one in the passage and one round the corner of the doorway', listener: { walk: [19.8, -8.5] }, metres: 5.5, hears: 'less' },
+      { name: 'one in the chamber and one on the mound over it', speaker: { walk: [30.9, -5], under: 1.5 }, listener: { walk: [30.5, -5] }, metres: 4.6, speakerAt: [30.9, 0.46, -5], listenerAt: [30.5, 5.03, -5], hears: 'nothing' },
+    ] },
 
   // Where a visitor with no link starts, and one place by the name a link would use.
   spots: { start: [1, 39], named: ['the-ring', [0.4, 11.5]] },

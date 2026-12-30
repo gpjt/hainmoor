@@ -1730,6 +1730,112 @@ hidden from anyone who cannot speak (so from everyone on a server
 with no sign-in, where most trying has been done). It is on the
 list, to be passed to whoever keeps the shared code.
 
+## The barrow and voices
+
+Built on 30 December 2026, at Giles's asking, after the shared code
+learned to be told what lies between two people (`between`, in
+`wwwad-core` since its change of 26 December 2026;
+`node_modules/wwwad-core/docs/VOICE.md`, "What lies between two
+people", is the guide, and says how soon a change is heard). Until
+then a voice went 12 m in a straight line through anything: someone
+on top of the mound heard a person in the chamber 4.6 m under their
+feet at about 70% of full.
+
+**What he decided.**
+
+- Only the barrow: "I think that muting due to any of the other
+  scenery on the page would lose the openness of the scene, but the
+  barrow is naturally enclosed." (Agreed, and for two more reasons
+  put to him: a standing stone is a slab in open air, which a voice
+  goes round; and in fog a voice is how people find each other. The
+  place's own sound already treats the barrow as enclosed: the wind
+  is shut out under the mound.)
+- Nothing comes through the earth. Asked whether it should be
+  silence or a faint dull murmur: "Silence, I think. Let's start
+  with that and tweak if we need to".
+- Not the Interstice, for now ("open enough that sound has many
+  possible routes").
+
+**What was built** (`barrowBetween` in `src/89-voice.js`, given to
+`wwwadVoice` as `between`). The shape was put to him before he chose
+silence, and he did not question it; the numbers are places to
+start, and are his by ear.
+
+- Two people who are both under the mound, or both not: nothing is
+  said of the voice, and it is as it always was. "Under the mound"
+  is in the passage or the chamber, by where the feet are
+  (`underMound`): not on the mound above them.
+- One under the mound and one not: the voice is taken to have come
+  by the mouth, the only way in or out.
+  - Where the straight line between them passes through the
+    opening of the doorway, nothing is said of the voice. So
+    someone standing in front of the mouth hears the passage as
+    before, and nothing changes at a step over the threshold.
+  - Otherwise the way round is found: from the one inside to the
+    nearest part of the opening's edge, and from there to the one
+    outside. The voice is made as loud as that longer way would
+    make it by the shared code's own fall with distance (so it is
+    never louder than distance alone would make it), and then
+    quieter, duller and nearer the middle of the head the more
+    sharply the way bends at the mouth: at a right angle 0.35 of
+    it is left and what is above 1,200 Hz is dulled; turned right
+    back, 0.1 and 600 Hz; hardly bent, all of it and 8,000 Hz
+    (`BARROW_VOICE`; the right angle's numbers are the guide's for
+    a wall). It is put in the middle because the shared code would
+    place it on the side its speaker is, through the hillside.
+  - Where the way round is longer than a voice carries, the voice
+    is silent. That is every pair with the chamber on one side and
+    the top or the flanks of the mound on the other.
+- It is the same whichever of the two is listening.
+
+**What that does, by the numbers** (from the rule itself, asked in
+the page; nothing was heard): from the passage 2.4 m in, someone
+5.5 m off round the corner of the doorway gets 0.66 of what
+distance gives, dulled above 3,400 Hz; further along the front,
+0.46 and 2,200 Hz; on the stone over the mouth, 0.27 and 1,100 Hz.
+Someone on the mound over the passage near its front still gets a
+faint, dull part of a voice just inside (about 0.18 of what distance
+gives, under 1,000 Hz): that is round by the mouth, not through the
+earth, and is the first thing to turn down (`gain90`, `gain180`) if
+it sounds like a leak. Over the chamber and beside the mound there
+is nothing.
+
+**What is not done, and why.**
+
+- **The passage's length is counted as it is**, so a voice in the
+  chamber hardly reaches the open air: at the mouth it is at about
+  a quarter, as it was before this. A stone passage carries better
+  than open ground, and counting its length at a discount was put
+  to him as a number to set later. It can only do so much: past
+  12 m in a straight line the server sends no voice at all, and the
+  chamber's middle is 9.3 m from the mouth.
+- **No ring to a voice in the chamber.** A site may only take away
+  from a voice's echo, not add to it, so voices under the mound
+  echo as they do on the moor.
+- **Nothing else on the moor does anything to a voice**: not the
+  stones, the cairn or the fog. That is his decision, above.
+- **It keeps nothing private.** The server still sends the voice to
+  every page within 12 m. Nothing in the place may say or suggest
+  that the barrow keeps what is said in it from anyone.
+- A voice silenced here still counts among the four nearest that a
+  listener is sent (the guide, "A voice you silence still takes a
+  place"). With four people talking in the chamber, someone on the
+  mound might not hear a fifth beside them. Not met yet.
+
+**What was checked.** `npm run test:barrow` (`test/barrow.json`)
+asks the rule about spots inside and out: who counts as under the
+mound, where it says nothing, that it grows quieter and duller the
+further round, silence over the chamber and beside the mound, that
+it is the same both ways round, and that over some hundreds of
+pairs every answer is in range. `npm run test:voice` tries four
+pairs with two real pages and the real server (`between` under
+`voice` in `test/site.cjs`): both in the passage and through the
+open mouth, heard as usual; round the corner of the doorway, less;
+the chamber and the mound over it, nothing, though the voice is
+still sent. Both pass. **No test can say how it sounds, and nobody
+has heard it.** To try it: the deployed site, two devices or two
+people, one in the barrow and one walking round and over it.
+
 ## The list
 
 What Giles has said he wants looked at and has not yet been done,
@@ -1739,8 +1845,8 @@ is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
 Two things are on it (30 December 2026). The first is for later, and
-is a thing to pass on, not to build here; the second is to be built
-here, once he has talked it through:
+is a thing to pass on, not to build here; the second is built, and
+waits to be heard:
 
 - **Sliders for a site's own sound, under "Advanced".** With the
   trial flags taken out ("The sound", "The flags are gone"), Giles:
@@ -1788,29 +1894,15 @@ here, once he has talked it through:
   So it stays here as it is, not passed on and not withdrawn, until
   he has chosen between the two ways.
 
-- **What the barrow does to a voice.** The shared code can be told
-  what lies between two people since core's change of 26 December
-  2026, which this site has had since its pins moved on 30 December
-  2026 (`between`, given to `wwwadVoice`;
-  `node_modules/wwwad-core/docs/VOICE.md`, "What lies between two
-  people": up to six numbers that make one voice quieter, duller,
-  centred or dry). Nothing here uses it: a voice carries 12 m in a
-  straight line, so someone in the chamber is heard on the mound
-  above and outside its walls as if nothing lay between. Told of
-  it, Giles put it on this list (30 December 2026): "Let's put the
-  wall-aware sound on our list. Provisionally we should do it for
-  hainmoor's barrow, but I think that the Interstice is open enough
-  that sound has many possible routes and so should not use it. But
-  we can revisit". So: provisionally for the barrow, and not built
-  until he has talked it through. What is known before that talk,
-  from the template's notes: which side of the mound someone is on
-  is this site's own code to work out; the numbers are his by ear,
-  with a second person; a voice made quieter is still sent to every
-  page within the radius, so nothing here may say or suggest that
-  the barrow keeps what is said in it from anyone; and it must not
-  be the only sign that there is a wall. The voice test can check
-  pairs of spots, listed as `between` under `voice` in
-  `test/site.cjs`.
+- **What the barrow does to a voice.** Put on this list on 30
+  December 2026 ("Let's put the wall-aware sound on our list.
+  Provisionally we should do it for hainmoor's barrow, but I think
+  that the Interstice is open enough that sound has many possible
+  routes and so should not use it. But we can revisit"), talked
+  through the same day, and **built that day: "The barrow and
+  voices", above, has all of it.** What is left is his: to hear it,
+  with a second person or device, and to change the numbers by ear.
+  Nobody has heard it yet.
 
 Each other thing he named has been taken up and closed, below.
 
