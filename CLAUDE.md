@@ -316,7 +316,14 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   sizes it lay behind that box before the update too (worked out,
   not seen). **The server and the page go together**
   in this update: deploy it whole, with a restart
-  (`docs/DEPLOY.md`). Whether it is deployed is not known here.
+  (`docs/DEPLOY.md`). Giles ran that update on both sites on 30
+  December 2026 ("Done!"); asked from outside the same day, the
+  public page was the build of this repository's head (`801d968`)
+  byte for byte. That shows the page; that the server was restarted
+  rests on his word, since a server with avatars off says nothing
+  new to a page. Giles then looked at both deployed sites himself:
+  "the arrow key changes are confirmed, as are the changes to the
+  Join dialog."
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
