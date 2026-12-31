@@ -108,6 +108,7 @@ const net = wwwadVisitors({
   // this each time they come in. (`figure` is a figure of their own from a file, which this place does not take: never given.)
   worn: (figure, drawn) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : { eye: EYES * drawn.s * drawn.tall }),
   dress(v, n) { v.coat = COATS[n % COATS.length]; if (v.el) v.el.style.setProperty('--lean', -((n * 5 + 3) % 8) + 'deg'); },       // and how far the box round their name leans, 0 to 7 degrees, theirs for this stay (the rules for .wwwad-tag in page.html)
+  privacy: 'https://wwwad.gpjt.dev/privacy.html',         // the owner's privacy page, for all his sites: a "Privacy" link ends the row of buttons at the foot of the page
   ...((el) => ({ labels: el('labels'), who: el('who'), nameBox: el('name'), swatchRow: el('swatches'), chat: el('chat') }))((id) => document.getElementById(id)),       // the page's elements
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing

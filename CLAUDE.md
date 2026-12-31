@@ -116,8 +116,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   "the sound is, I think, just right on Hainmoor", which closed
   every open question about the sound and the mix,
   `docs/REMAKE.md`, "The list"). It is
-  `wwwad-core`'s shared code (pinned at `55b4e5f` since 30
-  December 2026, with `wwwad-walk` at `59b59ac`: "The view is from
+  `wwwad-core`'s shared code (pinned at `0ff39b7` since 31
+  December 2026, "A link to the privacy page", below; `wwwad-walk`
+  at `59b59ac` since 30 December 2026: "The view is from
   the figure's eyes", below), joined by the
   steps in the site template's `CHANGES.md`
   (`gpjt/wwwad-site-template` at `b4129c7`, brought up to its
@@ -375,6 +376,32 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   addresses: nothing from it is pasted into a conversation**.
   What he found in trying it is on the list, below: a figure's head
   does not show which way up or down its visitor is looking.
+- **A link to the privacy page ends the row of buttons** (31
+  December 2026, wwwad-core `0ff39b7`, by the template's
+  `CHANGES.md` at its `80ed4d2`). Giles has a privacy page for all
+  his World-wide WAD sites, https://wwwad.gpjt.dev/privacy.html,
+  kept in a repository of its own that is not this one's to change.
+  Its address is `privacy` where `src/85-visitors.js` calls
+  `wwwadVisitors`; the shared code makes the link, "Privacy", last
+  in the row at the foot of the page, for a watcher (beside "Sign in
+  with Google") and for someone who has joined in (after Chat, the
+  count of watchers and You). It opens in a tab of its own and the
+  page it opens is not told where from. With no address there is no
+  link. Only the page's side of core changed: the server is as it
+  was. Looked at on a phone's width, 390 and 360 px, both ways, with
+  a second page watching so that the count showed: the row is one
+  line and ends at 291 px. No test of this site's checks it;
+  `npm test` passed whole with it in.
+  **That page says it lists everything the site keeps, logs, stores
+  in a visitor's browser or sends to anyone** (read against this
+  site and the shared code on 30 December 2026, twice, at Giles's
+  asking). So a change here that alters any of that (a new host a
+  file is fetched from, something more remembered in the browser,
+  avatars turned on, a bot let in) is to be raised with him as a
+  change to that page too; a move of the pins likewise, and
+  `node_modules/wwwad-core/docs/PRIVACY.md` is core's own list to
+  read against. Nothing in the place may say that anything is
+  private that is not.
 - **The barrow shuts a voice in, and nothing else on the moor does
   anything to one** (30 December 2026; `barrowBetween` in
   `src/89-voice.js`; `docs/REMAKE.md`, "The barrow and voices", has
