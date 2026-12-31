@@ -391,7 +391,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   was. Looked at on a phone's width, 390 and 360 px, both ways, with
   a second page watching so that the count showed: the row is one
   line and ends at 291 px. No test of this site's checks it;
-  `npm test` passed whole with it in.
+  `npm test` passed whole with it in. **Deployed and checked by
+  Giles** (31 December 2026, commit `7dc0fdd`): "the privacy link is
+  in the right place and goes to the right URL. Checked both signed
+  in and as a watcher on both desktop and mobile."
   **That page says it lists everything the site keeps, logs, stores
   in a visitor's browser or sends to anyone** (read against this
   site and the shared code on 30 December 2026, twice, at Giles's
