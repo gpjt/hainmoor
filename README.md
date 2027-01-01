@@ -45,6 +45,31 @@ which `place.json` lists): the page asks for them once it has started,
 and the place is whole without them but for those views. With the
 server unreachable it is the same place, empty of other people.
 
+### Looking at work as it is made
+
+`npm run serve` answers this machine alone. To look from a phone or
+another machine as the place is worked on, which is how it gets built
+quickest, serve it at an address of this machine's that the other
+device can reach:
+
+```
+npm run serve -- --host 192.0.2.10
+```
+
+with the machine's own address in place of that one: its address on a
+private network you trust (a Tailscale address, say). `--host 0.0.0.0`
+listens on every network the machine is on, which is more than one
+phone needs. Leave it running: after each change the page is built
+again (`npm run build`), and you load it again. No address of a real
+machine is written in this repository.
+
+The agent that works on the place sends links that open the page at a
+view of what it has just made: `?tour=moor` after the address opens
+the first of a few views, with nobody else there and arrows to step
+through them (`src/82-tour.js`, and "Showing the owner" in
+`CLAUDE.md`). A tour makes no connection to the server, so there is no
+chat, no voice and nobody to meet; the moor's own sound still plays.
+
 ## Licence
 
 Apache 2.0; see `LICENSE`.

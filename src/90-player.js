@@ -118,6 +118,14 @@ function resize() {
   camera.fov = camera.aspect >= 1.2 ? (walker.mode === 'intro' ? 50 : 62) : clamp(2 * Math.atan(Math.tan(27.5 * PI / 180) / camera.aspect) * 180 / PI, 60, 84);   // keep the width of view on a tall phone
   camera.updateProjectionMatrix();
 }
+// The clocks, and how near the view is, put somewhere else at a stroke: for a stop of a tour (82-tour.js) and a picture of one.
+// wallClockTo: the clock that the stirring, the dreams, the far house, the lights and the tape go by (00-core.js), with what
+// builds up as it runs made as it would be by then: the fog's parting, for somebody at `at` ([x, z]; where the visitor is, if
+// left out), and the drums' place on the tape. pageClockTo: the page's own clock, with the fog carried as far as a middling
+// wind would have carried it by then. zoomTo: how many times nearer the view is brought, 1 for as usual.
+function wallClockTo(n, at) { clockShift = n - Date.now() / 1000; fogSettle(at); if (audio && audio.music) audio.music.jumped(); }
+function pageClockTo(t) { clock = t; fog.blown = REDUCED ? 0 : t * 1.6; }
+function zoomTo(times) { camera.zoom = times || 1; camera.updateProjectionMatrix(); }
 function update(dt) {
   clock += dt;
   for (const fn of animated) fn(clock, dt);
@@ -190,6 +198,7 @@ async function main() {
   window.__boot('ready'); document.body.dataset.ready = '1';
   walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card (decision 20 in the design note)
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
+  if (tour) tourBegin();                                    // the address asked for a tour: its bar, and its first view (82-tour.js)
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame_(t); });
@@ -199,19 +208,24 @@ async function main() {
 function installDebug() {                                  // hooks for the headless render harness; never set on the published page
   window.__dbg = {
     // A picture. Besides where to stand: part holds the fog and the stirring at a value, wherever that is (0 shut, 1 parted; null lets them go by the clock again),
-    // and clock sets this visitor's clock, in seconds.
+    // and clock sets this visitor's clock, in seconds. tour: 'moor.ring' is a stop of a tour (82-tour.js), which is then the view Giles is shown by that name; what
+    // else the shot gives is laid over the stop's own. after: seconds later than the stop's own times (or than t, with no stop). zoom: times brings the view nearer.
     view(s) {
+      const named = !!s.tour;
+      if (named) { const stop = tourShot(s.tour); if (!stop) throw new Error('no such stop of a tour: ' + s.tour); s = Object.assign(stop, s); }
+      if (s.after) { if (s.clock !== undefined) s.clock += s.after; if (s.t !== undefined || s.clock === undefined) s.t = (s.t || 0) + s.after; }
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
       if (s.part !== undefined) fog.held = s.part;
       if (s.house !== undefined) fog.housed = s.house;       // how far the fog has opened on the far house (0 to 1; null lets it go by the clock again)
       if (s.stir !== undefined) fog.stirred = s.stir;       // only the stirring held (null lets it go by the clock again): the fog is then as it would be where the eye is, as a visitor finds it
-      if (s.clock !== undefined) clockShift = s.clock - Date.now() / 1000;
-      if (s.t !== undefined) { clock = s.t; fog.blown = REDUCED ? 0 : s.t * 1.6; }       // the fog as it would be after that long of a middling wind
+      if (s.clock !== undefined) { if (named) wallClockTo(s.clock, s.walk); else clockShift = s.clock - Date.now() / 1000; }       // a stop's clock brings the fog's parting with it, as the tour does; a plain shot's does not, and the tests count on that
+      if (s.t !== undefined) pageClockTo(s.t);              // the fog as it would be after that long of a middling wind
       if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]); walker.setMode('walk'); update(0.016); }
       else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
       else if (s.intro !== undefined) { walker.setMode('intro'); clock = s.intro; update(0); }
       else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); for (const fn of animated) fn(clock, 0); fogFrame(0); }
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else { resize(); if (walker.mode === 'intro') update(0); }
+      zoomTo(s.zoom);                                       // a view that asks for none is at 1, whatever the one before was. After resize(), which sets the field of view and leaves the zoom alone
       for (const fn of animated) fn(clock, 0);            // once more, now that the fog is as asked: what shows in the parting goes by it
       draw();
       return { calls: drawn.calls, tris: drawn.tris, cam: camera.position.toArray().map((v) => +v.toFixed(1)), part: +fog.eased.toFixed(2) };
@@ -222,6 +236,8 @@ function installDebug() {                                  // hooks for the head
     portals: () => Object.fromEntries(PORTALS.map((p) => [p.key, pictures[p.key].has])),       // which doors have their pictures
     dreams: (t) => { const d = dreamsAt(t ?? wallClock()); return { barrow: d.barrow.key, parting: d.parting.key }; },       // which dreams are here at a time
     stirring: (t) => +stirring(t ?? wallClock()).toFixed(3), fog, draw, windSpeed, PACE, U, leftShown: () => !!leftMesh && leftMesh.visible, wisps, wisp, lightsAt, lightsShown: () => !!wispPoints && wispPoints.visible,
+    get time() { return clock; },                            // the page's own clock, in seconds: what a shot's t sets. (Not `clock`: in these tests that word is the wall clock, which wallClock() gives)
+    get zoom() { return camera.zoom; },                      // how near the view is brought: 1 unless a stop or a shot says otherwise
     setClock(n) { clockShift = n - Date.now() / 1000; }, turn: (t) => turn(t ?? wallClock()), glimpse, housing: (t) => +housing(t ?? wallClock()).toFixed(3), wallClock, placeFor,
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     frames(n, dt = 0.1) { for (let i = 0; i < n; i++) update(dt); return { part: +fog.part.toFixed(3), yaw: +P.yaw.toFixed(3) }; },       // run the place on for a while, as the frame loop would

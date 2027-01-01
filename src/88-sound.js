@@ -240,5 +240,9 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
     lure.gain.setTargetAtTime(0.42 * l * open, t, 1.6); birds.gain.setTargetAtTime(0.8 * b * open, t, 1.2);
     drums.gain.setTargetAtTime(d * open, t, d >= drummed ? 5 : 1.2); drummed = d;
   }
-  return { out, plan, follow, strike, tape, wow };
+  // jumped(): the clock has been put somewhere else at a stroke (a stop of a tour, 82-tour.js). The drums' place on the tape is found afresh, since within one turn
+  // it is only ever counted on, and a clock put back would have had none until it passed where it had been; and a stirring that the jump has left is not taken for
+  // one that ended, so the ground is not blown for it. Nothing of how anything sounds is changed.
+  function jumped() { struck = { k: -1, at: 0 }; slipTo = -1; stirred = false; }
+  return { out, plan, follow, strike, tape, wow, jumped };
 }

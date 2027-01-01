@@ -79,6 +79,10 @@ let pixelRatio = Math.min(window.devicePixelRatio || 1, Q.maxPixelRatio);
 renderer.setPixelRatio(pixelRatio);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, 1, 0.2, 400);
+// Half the height of the view, as a tangent: whatever is sized by how much of the picture it fills is worked out from this.
+// It takes the camera's zoom (a stop of a tour, or a picture, may bring the view nearer: 82-tour.js), which camera.fov alone
+// does not: something sized from the fov alone is drawn half its size in a view brought twice as near.
+const viewHalf = () => Math.tan(camera.fov * PI / 360) / camera.zoom;
 camera.rotation.order = 'YXZ';
 
 // --- the lie of the land (docs/remake-plan.svg) --------------------------------------

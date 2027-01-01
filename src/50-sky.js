@@ -83,7 +83,7 @@ function paceFrame(dt) {
       if (k.idle > 6) k.side = Math.sin(wallClock() * 1.7) > 0 ? 1 : -1;
       k.idle = 0; const f = Math.min(1, dt * 4), dx = k.dx + (mx / m - k.dx) * f, dz = k.dz + (mz / m - k.dz) * f, l = Math.hypot(dx, dz) || 1; k.dx = dx / l; k.dz = dz / l;
     } else k.idle += dt;
-    const bear = PACE.out * Math.atan(Math.tan(camera.fov * PI / 360) * camera.aspect), ahead = PACE.far * Math.cos(bear), aside = PACE.far * Math.sin(bear);
+    const bear = PACE.out * Math.atan(viewHalf() * camera.aspect), ahead = PACE.far * Math.cos(bear), aside = PACE.far * Math.sin(bear);
     const tx = P.x + k.dx * ahead - k.dz * k.side * aside, tz = P.z + k.dz * ahead + k.dx * k.side * aside;
     let ex = tx - k.x, ez = tz - k.z, e = Math.hypot(ex, ez);
     if (!k.placed || e > 25) { k.x = tx; k.z = tz; k.s = 0; k.trail.length = 0; k.placed = true; e = 0; }
@@ -147,6 +147,18 @@ const gust = (t) => 0.5 + 0.3 * Math.sin(t * 0.31) + 0.2 * Math.sin(t * 0.83 + 1
 const windSpeed = (t, stir) => (0.8 + 1.6 * gust(t)) * (1 - CALM * stir);                                         // metres a second
 // The hollow under the mound, where there is no fog: the passage and the chamber, as a box (way() in 10-paint.js).
 U.uHollowA.value.set(BARROW.face, BY - 0.5, BARROW.cz - 2.1); U.uHollowB.value.set(BARROW.end + 0.6, BY + 2.9, BARROW.cz + 2.1);
+// fogSettle(at): the parting as it would be by now for somebody who had stood at `at` ([x, z]; where the visitor is, if left
+// out) since this turn of the clock began. For when the clock is put somewhere else at a stroke (a stop of a tour, 82-tour.js):
+// the parting is eased from frame to frame, and left alone it would carry on from wherever the clock had been before. It is
+// shut at the start of every turn (a stirring ends eight seconds or more before one, and the fog shuts in eight), so the
+// easing is played through from there.
+function fogSettle(at) {
+  if (fog.held !== null || fog.stirred !== null) return;
+  const now = wallClock(), [x, z] = at || [P.x, P.z], here = 1 - smoothstep(LOW + 0.8, TALL, Math.hypot(x, z)), dt = 0.05;
+  let part = 0;
+  for (let t = Math.floor(now / TURN) * TURN; t < now; t += dt) { const stir = stirring(t), to = stir * here; part = to > part ? Math.min(to, part + dt / 8) : Math.max(to, part - dt / (stir > 0 ? 18 : 8)); }
+  fog.part = part;
+}
 function fogFrame(dt) {
   fog.stir = fog.held !== null ? fog.held : fog.stirred !== null ? fog.stirred : stirring(wallClock());
   const out = Math.hypot(camera.position.x, camera.position.z), to = fog.stir * (walker.mode === 'intro' ? 0 : 1 - smoothstep(LOW + 0.8, TALL, out));

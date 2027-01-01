@@ -1,0 +1,9 @@
+{"w": 390, "h": 780, "touch": true, "mobile": true, "address": "?tour=moor.ring", "tol": 0.02,"eval":[
+{"js": "['a link to one stop opens there', [...document.getElementById('tourHere').children].map((e) => e.textContent).join(', '), __dbg.P.x, __dbg.P.z]", "expect": ["a link to one stop opens there", "The ring, as it stirs, 2 of 2", 0.4, 11.5]},
+{"js": "['the bar fits the screen, its buttons are big enough for a thumb, and its words are not cut off', (() => { const bar = document.getElementById('tour').getBoundingClientRect(); return bar.left >= 0 && bar.right <= innerWidth && bar.bottom <= innerHeight; })(), [...document.querySelectorAll('#tour button, #tour a')].every((b) => b.getBoundingClientRect().height >= 40), document.getElementById('tourName').scrollWidth <= document.getElementById('tourName').clientWidth]", "expect": ["the bar fits the screen, its buttons are big enough for a thumb, and its words are not cut off", true, true, true]},
+{"js": "['the hint gives way to the bar', getComputedStyle(document.getElementById('hint')).display]", "expect": ["the hint gives way to the bar", "none"]}
+],"shots":[
+{"out": "shots/tour_ring_phone.jpg", "tour": "moor.ring", "ui": 1},
+{"out": "shots/tour_ring_later_phone.jpg", "tour": "moor.ring", "after": 30, "ui": 1},
+{"out": "shots/tour_arrival_phone.jpg", "tour": "moor.arrival", "clock": 1100, "ui": 1}
+]}

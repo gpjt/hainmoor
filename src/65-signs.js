@@ -83,6 +83,6 @@ function lightsFrame(dt) {
   }
   wispPoints.visible = wisp.show > 0 && wisp.now >= 0; if (!wispPoints.visible) return;
   const w = wisps[wisp.now]; at.setXYZ(0, w.x, terrainHeight(w.x, w.z) + 0.95 + (REDUCED ? 0 : 0.035 * Math.sin(t * 3.1 + w.i * 2)), w.z); at.needsUpdate = true;
-  const m = wispPoints.material.uniforms; m.uScale.value = renderer.domElement.height / (2 * Math.tan(camera.fov * PI / 360)); m.uGain.value = 1.8 * wisp.show;
+  const m = wispPoints.material.uniforms; m.uScale.value = renderer.domElement.height / (2 * viewHalf()); m.uGain.value = 1.8 * wisp.show;
 }
 

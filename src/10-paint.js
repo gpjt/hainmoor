@@ -366,7 +366,7 @@ function draw() {                                          // one picture: the p
   sizePaper();
   renderer.setRenderTarget(paint); renderer.render(scene, camera); renderer.setRenderTarget(null);
   drawn.calls = renderer.info.render.calls; drawn.tris = renderer.info.render.triangles;
-  const perRadian = paint.height / (2 * Math.tan(camera.fov * PI / 360));
+  const perRadian = paint.height / (2 * viewHalf());
   paperUniforms.uShift.value.set(-camera.rotation.y * perRadian, camera.rotation.x * perRadian);
   paperUniforms.uNear.value = camera.near; paperUniforms.uFar.value = camera.far;
   paperScene.children[0].material = paperSheets[Q.paper]; renderer.render(paperScene, paperCamera);

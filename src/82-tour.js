@@ -1,0 +1,103 @@
+// ===========================================================================
+// Tours: a few views of one thing, for Giles to look at.
+//
+// When something has been built or changed, he is sent a link, and the link opens the page at a view of it with two arrows
+// to step through the others. It is how he looks at work on a phone without having to walk to it, and how he and the agent
+// come back to the same view after each change. CLAUDE.md, "Showing the owner", says when to make one and what goes in it.
+// (The site template's src/70-tour.js, taken on 1 January 2027. It is numbered to come before 85-visitors.js, which reads
+// `tour` as the page loads, to connect to nothing.)
+//
+//   ?tour=moor            the first stop of the tour called moor
+//   ?tour=moor.ring       that tour, at its stop called ring
+//
+// A tour is walked alone: the page makes no connection for presence, chat or voice, so nobody is met and no one need sign
+// in (it still fetches its pictures). Walking and looking work as ever, the moor's own sound can be turned on, and the
+// arrows bring the view back. A tour is not a place: it is not in the Places menu, not in place.json, and no other site can
+// ask for it. Whatever else the address holds is kept as the stops change (?tour=moor.ring&paint=off, say, for a switch
+// made to compare two ways of doing something). The same stops serve the pictures the tests take: a shot may name one
+// ({ "tour": "moor.ring" } in a spec for the shot tool).
+//
+// **A tour on the published site can be opened by anyone who has its address.** So a stop shows nothing that a visitor is
+// meant to find by walking (the cairn), and the tours of trials that were dropped are taken out.
+//
+// To add a tour, add a list. To add a stop, add a row:
+//   [name, what the bar says, x, z, heading, how far up they look, more]
+// The numbers are as for PLACES in 90-player.js. Keep the words short: about twenty letters fit a phone, and longer ones
+// are cut off with dots. `more` may be left out. It can hold:
+//   tall: [x, z, heading, up, zoom]   where to stand on a screen taller than it is wide, when the first framing loses the point there.
+//                                Its zoom is its own: left out it is 1, whatever the stop's `zoom` is
+//   zoom: times                  how much nearer the view is brought, for a thing no one can walk close enough to; less than 1 takes it
+//                                further off. An ordinary stop is 1. The zoom stays while the visitor walks and looks about from the
+//                                stop, and goes at the next stop
+//   clock: seconds               THE WALL CLOCK is put to this on arriving, and again when the bar's words are pressed. Nearly all that
+//                                happens here goes by it, so that every visitor has it together: the sleeper's stirring, the dreams
+//                                in the doors, the far house, the lights, the tape. A second or two before the moment worth seeing,
+//                                so that it need not be waited for. What builds up as that clock runs is made as it would be by
+//                                then (wallClockTo in 90-player.js: the fog's parting, the drums). It is what #clock= in the
+//                                address sets as the page loads; a stop's own wins over that
+//   t: seconds                   the page's own clock, which counts from when the page opened and only the wind, the fog's drift
+//                                and the breath in it go by. Seldom wanted
+//   under: y                     the floor at or below this height, for a stop under the barrow's mound (1.5 there)
+//
+// For pictures of a stop (`npm run check`, then `npm run shot`), a shot names it: {"out":"shots/try.jpg","tour":"moor.ring"}.
+// With "address":"?tour=moor" beside "shots" in the spec the page is opened at that address, as a link opens it, so the tour is
+// open and the bar is in the picture. There is no test setting that opens a tour, and there should be none: one that stood in
+// for the address would pass when the address itself was broken. Any shot may give "clock", "t" and "zoom". A shot of a stop
+// may give "after", seconds later than the stop's own times: the start, the middle and the end of a stirring are then three
+// shots of one stop. The clocks jump there, and the frames between are not played.
+//
+// test/tour.json and test/tour-phone.json check this file's own tour (npm run test:tour). Change them when the tours change.
+// ===========================================================================
+// The one tour is the least that the tests can step between: the site needs the means to show something, not a tour of
+// itself. The ring's stop is two seconds before a stirring (turn 6 of the clock, in which the sleeper stirs from 1129.6 for
+// 87.5 seconds: `__dbg.turn(1130)` says so. It is the turn the tests' own clock is in, test/site.cjs).
+const TOURS = {
+  moor: [
+    ['arrival', 'On arriving', 1, 39, 0, 2],
+    ['ring', 'The ring, as it stirs', 0.4, 11.5, 0, 3, { clock: 1127.6 }],
+  ],
+};
+
+// Which tour was asked for, by the page's address: the tour's name, then a stop's if one is named. A stop's name need only be
+// its own within its tour, since the address always says both. What the address says is only ever looked up in the lists
+// above: a name that is not there opens the page as usual.
+const tour = (() => {
+  const asked = String(new URLSearchParams(location.search).get('tour') || '');
+  const [name, stop] = asked.split('.'), stops = Object.hasOwn(TOURS, name) ? TOURS[name] : null;
+  return stops ? { name, stops, at: Math.max(0, stops.findIndex((row) => row[0] === stop)) } : null;
+})();
+
+// A stop as a view: where to stand, which way to look, how near the view is brought, and the clocks' times if it sets them.
+// The shot tool's shots are the same shape, which is how one row serves a picture and a tour.
+function tourView(row) {
+  const more = row[6] || {}, tall = more.tall && camera.aspect < 1, v = tall ? more.tall : row.slice(2, 6);
+  return { walk: [v[0], v[1]], yaw: v[2], pitch: v[3] || 0, under: more.under, clock: more.clock, t: more.t, zoom: (tall ? more.tall[4] : more.zoom) || 1 };
+}
+// The view of a stop named as an address names it ('moor.ring'), or null. For the test hooks in 90-player.js. If that tour
+// is the one open, the tour goes to the stop as it does for a visitor, so that the bar in the picture, and the address, are
+// the stop's own.
+function tourShot(asked) {
+  const [name, stop] = String(asked).split('.'), stops = Object.hasOwn(TOURS, name) ? TOURS[name] : [], row = stops.find((r) => r[0] === stop) || (stop === undefined ? stops[0] : null);
+  if (row && tour && tour.name === name) tourGo(stops.indexOf(row) - tour.at);
+  return row ? tourView(row) : null;
+}
+// Go to the stop `step` on from this one (0 is this one again, from its start), and say so in the bar and in the address, so
+// that a link copied now, or a page loaded again, opens here.
+function tourGo(step) {
+  const n = tour.stops.length; tour.at = (tour.at + step + n) % n;
+  const row = tour.stops[tour.at], v = tourView(row);
+  placeAt(v.walk[0], v.walk[1], v.yaw, v.pitch, v.under);
+  if (v.clock !== undefined) wallClockTo(v.clock);          // after the visitor is put there: the fog parts by where they stand
+  if (v.t !== undefined) pageClockTo(v.t);
+  zoomTo(v.zoom);
+  $('tourName').textContent = row[1]; $('tourCount').textContent = (tour.at + 1) + ' of ' + n;       // the words are this file's own, and are put in as text
+  const address = new URL(location.href); address.searchParams.set('tour', tour.name + '.' + row[0]);       // only the tour's part of the address changes
+  history.replaceState(null, '', address);
+  address.searchParams.delete('tour'); $('tourExit').href = address.pathname + address.search + address.hash;       // the way out: the page as it is now, with no tour
+}
+// Called once the place is made, if a tour was asked for: show the bar and go to the first stop asked for.
+function tourBegin() {
+  document.body.classList.add('tour');
+  $('tourPrev').onclick = () => tourGo(-1); $('tourNext').onclick = () => tourGo(1); $('tourHere').onclick = () => tourGo(0);
+  tourGo(0);
+}

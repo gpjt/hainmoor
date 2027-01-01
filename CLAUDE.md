@@ -116,10 +116,8 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   "the sound is, I think, just right on Hainmoor", which closed
   every open question about the sound and the mix,
   `docs/REMAKE.md`, "The list"). It is
-  `wwwad-core`'s shared code (pinned at `0ff39b7` since 31
-  December 2026, "A link to the privacy page", below; `wwwad-walk`
-  at `59b59ac` since 30 December 2026: "The view is from
-  the figure's eyes", below), joined by the
+  `wwwad-core`'s shared code (pinned at `47b8c79`, and `wwwad-walk`
+  at `6ef3ccb`, since 1 January 2027: "Tours", below), joined by the
   steps in the site template's `CHANGES.md`
   (`gpjt/wwwad-site-template` at `b4129c7`, brought up to its
   `38cd362`, "the owner's mix", the same day, to its `ff94314`
@@ -169,7 +167,8 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     at them. With `ownSound` there it also checks the moor's own
     sound under the loudspeaker and its slider, and
     `npm run test:sound` checks that a new visitor gets the moor at
-    0.75. **None of the test commands builds the page**: run
+    0.75. **None of the test commands builds the page** (but
+    `test:tour`, since 1 January 2027): run
     `npm run check` first, or they test the last build.
     It cannot say how anything sounds or that a real microphone
     works.
@@ -405,6 +404,69 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   `node_modules/wwwad-core/docs/PRIVACY.md` is core's own list to
   read against. Nothing in the place may say that anything is
   private that is not.
+- **Tours: links that open the page at a view, for Giles to look at
+  work as it is made** (1 January 2027, by the three newest entries
+  of the template's `CHANGES.md` at its `c0e006f`; wwwad-core
+  `47b8c79` and wwwad-walk `6ef3ccb`). "Showing the owner", below,
+  is the way of working they are for, and is the point of this
+  update: read it. What the site holds:
+  - `src/82-tour.js`: the tours, and at its top all that a stop can
+    hold. `?tour=moor.ring` after the address opens the page at that
+    stop, alone (no connection for presence, chat or voice: the `url`
+    line in `src/85-visitors.js`), with a bar to step between stops
+    (`#tour` in `src/page.html`, in the look of a door's sign). The
+    one tour, `moor`, has two stops, for the tests: where a visitor
+    arrives, and the ring two seconds before a stirring. The site
+    took the means, not a tour of itself.
+  - **A stop can set the wall clock** (`clock`), which the template's
+    cannot: nearly all that happens here goes by it. `wallClockTo` in
+    `src/90-player.js` puts it there and makes what builds up as it
+    runs as it would be by then: the fog's parting (`fogSettle` in
+    `src/50-sky.js`, which plays the easing through from the start
+    of the turn) and the sound (`jumped` in `src/88-sound.js`: the
+    drums' place on the tape is found afresh, and a stirring that a
+    jump has left does not blow the ground as one that ended does).
+    Nothing of how anything sounds was changed. Giles tried the
+    ring's stop on a server here, over Tailscale, pressing its name
+    with the sound on (1 January 2027): "Sound works well and
+    restarts cleanly." A plain shot's `clock`, and
+    `setClock`, do none of this, as before: the tests count on it.
+  - `__dbg.view` takes `tour` (a stop by name), `after` (seconds
+    later than the stop's own times) and `zoom`; `__dbg.time` is the
+    page's own clock and `__dbg.zoom` the zoom. (`time`, because
+    `clock` in these tests is the wall clock.)
+  - **Whatever is sized from the camera's field of view takes its
+    zoom too**: `viewHalf()` in `src/00-core.js`, used by the
+    paper's shift, the wisps, the lanterns' glow and the bearing of
+    the shape that paces. Use it, and not `camera.fov`, for anything
+    new of the kind. The glow and the wisps were not in any picture
+    taken with a zoom: that they come out right is read, not seen.
+  - `test/tour.json` and `test/tour-phone.json`, run by
+    `npm run test:tour`, which builds the page first (the template's
+    advice; the other test commands still do not) and is the last
+    part of `npm test`. They open the page at a real address and
+    load it again. Their pictures, `shots/tour_*.jpg`, were looked
+    at, at a desktop's shape and a phone's. `npm test` passed whole
+    with the tours in (1 January 2027).
+  - What the pins brought besides: the shot tool counts an error on
+    the page's console as a problem (this site's shots printed none:
+    `npm test` passed whole on the new pins before anything else was
+    changed); a touch numbered below zero is a touch like any other
+    (an iPhone fault, the walking library's); and the test tools
+    take turns on a machine, so a test that finds another site's
+    running prints whose it is waiting for (`WWWAD_TEST_LOCK=off`
+    runs without waiting; allow for the wait in a time limit). Core
+    also tips an avatar's head, which is nothing here while avatars
+    are off.
+  - **Nothing for the privacy page**: core's `docs/PRIVACY.md` is
+    unchanged, and a tour stores nothing in the browser and connects
+    to no server (it still fetches three.js, the fonts and the
+    pictures, as the page always does).
+  - Not taken: the template's entry of 31 December 2026, "a figure's
+    head tips with its visitor's view" (`headAt` in its
+    `src/80-visitors.js`, and `test/gaze.cjs`). It is the template's
+    answer to the first thing on "The list", which waits on Giles:
+    start from that entry when he takes it up.
 - **The barrow shuts a voice in, and nothing else on the moor does
   anything to one** (30 December 2026; `barrowBetween` in
   `src/89-voice.js`; `docs/REMAKE.md`, "The barrow and voices", has
@@ -474,7 +536,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:signs, test:sound, test:barrow, test:presence, test:portal, test:voice
+npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:signs, test:sound, test:barrow, test:presence, test:portal, test:voice, test:tour
 npm run serve       # http://127.0.0.1:8767/
 npm run shot -- '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
 ```
@@ -528,6 +590,11 @@ route's starting point shows there first.
   code. After any visual change, render pictures with `npm run shot` and
   view them. After any change to geometry or colliders, run
   `npm run test:walk`.
+- **Make it easy for Giles to look too.** When he says to try
+  something that can be seen, what comes back is links that open the
+  page at views of it, and not a description of it. It is built in
+  for good when he has looked and said it is right. "Showing the
+  owner", below, has how.
 - **The page works alone.** With the server unreachable it must still
   load and be walkable, empty of other people.
 - **What is shared lives in its own repository.** Presence, chat, portal
@@ -555,6 +622,149 @@ route's starting point shows there first.
   optional: the page must work and look acceptable without them.
 - Phones matter as much as desktops. Test touch as well as keyboard and
   mouse.
+
+## Showing the owner
+
+Giles cannot review a place by reading what was built, any more than
+an agent can by reading code. This is the way of working that has
+served best in the sites made from the template (its `AGENTS.md`,
+"Showing the owner", taken here on 1 January 2027 at his asking: "the
+Vaporum agent and I have converged on a very rapid way to add stuff
+and get it out the door"):
+
+1. He says what he would like, or you suggest something and say
+   briefly what you would do. Once he has said to try it, or to build
+   what was his own idea, that is the go-ahead: do not ask twice.
+   (What is on "The list" is still talked through with him first:
+   this is what happens after the talking.)
+2. **You build the least that shows it, look at it yourself, and send
+   links** that open the page at views of it, with what you make of
+   it.
+3. He looks, usually on a phone, and says what he thinks. You change
+   it and he loads the same links again, as often as it takes.
+4. When he says it is right, it is finished properly (tests, notes)
+   and it stays. Until then it is a trial. "That is right" is not
+   "commit it": he asks for that separately ("Owner preferences").
+
+The links are there to get the two of you standing in the same spot.
+What is said there can go anywhere. If he starts on another idea
+while looking at this one, he is doing what the views are for: go
+with him, and do not hold him to the question you asked.
+
+This is for whatever one visitor can see or hear. For sign-in,
+deploying or a fix to a test, a test's result or a plain account is
+the answer. For what visitors see and hear of each other (whether two
+figures' eyes meet, how a voice carries, what the barrow does to
+one), give him a short script for two devices: what to do on each, in
+order, and what should then be seen or heard.
+
+- **How he looks.** On his phone and on another machine, over
+  Tailscale, which this machine is on too. Serve the working copy at
+  this machine's Tailscale address and no wider (`README.md`,
+  "Looking at work as it is made"; `tailscale ip -4` says what it
+  is): `npm run serve -- --host ADDRESS`. **The address is his: do
+  not write it in the repository**, nor the machine's name. Before a
+  first link is sent, check that the server answers at it, with the
+  page just built. He does not look in a browser on this machine,
+  which cannot draw the place. If his device cannot reach this
+  machine, send pictures (`npm run shot`) and say that a link would
+  be better.
+- **One question at a time, and the smallest thing that settles it.**
+  One stone stood on the empty moor settles how tall the stones are,
+  and the ring is then designed round a stone that is known to be
+  right. A whole ring built first is expensive to think again about.
+  Small is not rough: the one stone must be finished enough to judge
+  what standing by it is like. (The ten trials of 20 and 21 December
+  2026 were this, behind flags: `docs/REMAKE.md`, "Trials".)
+- **Decide where he will stand as you decide what to build.** Ask
+  from where the thing will be judged, and what must be in view
+  together for that. It often changes what you build. Sometimes what
+  is to be judged is going from one spot to another (in at the
+  barrow's mouth, out from the ring into thick fog), and no view from
+  one spot shows it: start him where the movement starts, and say
+  what to do.
+- **Choose the views that help him judge it.** A tour is a list in
+  `src/82-tour.js` and a view is a row of it, a stop; the top of that
+  file says all that a stop can hold. `?tour=moor.ring` after the
+  page's address opens the page there, alone, with arrows to the
+  tour's other stops. Every stop is there because it helps him judge
+  something. Sometimes that is one stop. Do not make a tour because
+  this file says to: a stone moved a little is one link to a stop
+  that is there already, and a sentence. For a thing nobody can walk
+  close to (the far house), a stop can bring the view nearer
+  (`zoom`).
+- **Nearly everything that happens here goes by the wall clock**, so
+  that every visitor has it together: the stirring, the dreams in the
+  doors, the far house, the lights, the tape. A stop sets that clock
+  (`clock`), a second or two before the moment worth seeing: he sees
+  it at once, and again by pressing the stop's name. What builds up
+  as the clock runs is made as it would be by then (`wallClockTo` in
+  `src/90-player.js`: the fog's parting, the drums' place on the
+  tape). **If you make something else that builds up as the clock
+  runs, add it there**, or a stop shows it wrongly the second time.
+  The page's own clock (`t`) moves only the wind, the fog's drift and
+  the breath in it.
+- **Sound.** A tour makes no connection, so there are no voices in
+  it, but the moor's own sound plays once the loudspeaker is pressed:
+  a stop set before a stirring is the quick way for him to hear one.
+  Nothing here can hear, so how anything sounds is his to judge, and
+  the settled levels are not changed without his asking.
+- **Let him try a choice with his own hands.** Where the question is
+  which of two looks better, or how much of something is right (a
+  colour, a size, a speed, how loud), a switch or a slider on the
+  page, for a while, answers it faster than rounds of pictures. Show
+  the number it is at, so that he can send it back. A setting in the
+  address (`?tour=moor.ring&paint=off`) is kept from stop to stop, so
+  two links can show the two ways. When the choice is made, write the
+  number into the code and take the control out (`docs/REMAKE.md`,
+  "The flags are gone", is the last time that was done).
+- **Look at every stop yourself before you send it**, as he will see
+  it: with the bar, and at a phone's shape as well as a desktop's.
+  `npm run shot` does not build the page, so build first:
+
+  ```
+  npm run check
+  npm run shot -- '{"w":390,"h":780,"address":"?tour=moor","shots":[{"out":"shots/try.jpg","tour":"moor.ring","after":30,"ui":1}]}'
+  ```
+
+  See that the thing is in the view at all, and not under the bar or
+  lost in fog. Run the tests that bear on the change too
+  (`npm run test:walk` after a change to what is solid). He should
+  not be the first to find that a trial is broken.
+- **Send the links, and say what you make of it.** He has a
+  collaborator who has looked, and not only a builder. Say what
+  changed and what did not, give each link whole with what to look
+  for, and say what you think. If a choice is left, or you are unsure
+  of something, say what. Like this (the address is made up):
+
+  > The fog now takes twelve seconds to part in the ring, where it
+  > took eight. Nothing else has changed.
+  >
+  > http://192.0.2.10:8767/?tour=moor.ring
+  > From inside the ring, two seconds before the sleeper stirs. Press
+  > the name to see it again.
+  >
+  > I think twelve is slow enough to be noticed coming. I am less
+  > sure of the end, where it still shuts in eight: does that feel
+  > abrupt to you now?
+
+  Do not find a doubt to fill the space. Sometimes the whole message
+  is one link and "I think we have it."
+- **When he says something is wrong, keep everything that was
+  right**: what he had agreed to, and the stop and the moment he
+  looked from, so that he compares like with like. If he says where
+  he stood when he saw a fault (`#position=on` after the address
+  shows it), make that the first stop of what you send back.
+- **Afterwards**, keep the tours that show something he agreed to,
+  and say in `docs/REMAKE.md`, with the thing itself, which link
+  shows it. Take out those of trials that were dropped. **A tour on
+  the published site can be opened by anyone who has its address**:
+  so no stop shows what a visitor is meant to find by walking (the
+  cairn is in no menu, and in no tour).
+
+The one tour there is, `moor`, has two stops and is there for the
+tests to step between (`npm run test:tour`): the site took the means
+to show something, not a tour of itself.
 
 ## Owner preferences
 

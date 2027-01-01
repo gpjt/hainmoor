@@ -89,7 +89,7 @@ function buildVisitors() {
     if (n) {
       for (const mesh of [figures, lamps]) { mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; }
       gp.needsUpdate = true; gc.needsUpdate = true;
-      glowMat.uniforms.uScale.value = renderer.domElement.height / (2 * Math.tan(camera.fov * PI / 360));
+      glowMat.uniforms.uScale.value = renderer.domElement.height / (2 * viewHalf());
     }
     return n;
   };
@@ -99,7 +99,7 @@ function buildVisitors() {
 // --- everything else ---------------------------------------------------------------
 // Who is here, their names and what they say, the name box and the chat: the shared code in wwwad-visitors.js in wwwad-core.
 const net = wwwadVisitors({
-  url: TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
+  url: tour ? null : TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a tour is walked alone (82-tour.js); a test can name a server, or say there is none
   camera, view: canvas, headHeight: 2.0,
   me: () => [P.x, P.gy, P.z, P.yaw],
   draw: (list) => drawVisitors(list),
