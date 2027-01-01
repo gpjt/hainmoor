@@ -1,6 +1,6 @@
 // ===========================================================================
 // The sky and the fog. There is no sky: paper in every direction. And the fog
-// is the heart of the place (docs/BRIEF.md): shut, a visitor sees a few stones
+// is the heart of the place (docs/DESIGN.md): shut, a visitor sees a few stones
 // and no more; when the sleeper stirs it parts for whoever is in the ring, and
 // they see where they are. From out on the moor there is then a light in it.
 // ===========================================================================
@@ -36,7 +36,7 @@ function stirring(t) { const u = turn(t), at = t - u.from; return at <= 0 || at 
 // The house with the lit window, far to the south (farLight() in 10-paint.js), is the builders': the horns would drive a
 // visitor from the stones, and the house would draw them away. So it is not seen while the sleeper stirs. It is seen
 // between stirrings: once in each gap between one stirring and the next the fog opens toward it, for a minute, and closes
-// again (docs/REMAKE.md, "The far light"; Giles, 22 December 2026: "random (but the same for everyone), but about once
+// again (docs/DECISIONS.md, "The far house"; Giles, 22 December 2026: "random (but the same for everyone), but about once
 // every 3 minutes, for 1 minute"). The gaps are from a quarter of a minute to nearly four minutes long, as the stirrings
 // fall: where there is not room for a minute the glimpse is shorter, and in a gap with no room for a short one there is none.
 // long: seconds the house is seen for. comes, goes: seconds the fog takes to open on it and to close. after: seconds it
@@ -60,7 +60,7 @@ function housing(t) {
 // again, as slowly as something very large breathes asleep: once in eleven seconds, in for five, held for one, out for
 // five. It goes by the clock, so two visitors see it together. breathing(t): 1 drawn in, -1 let out.
 // deep: how far, against the first build of it, which was too faint to see: Giles tried depths in his own browser and chose
-// four (docs/REMAKE.md, "The fog breathes").
+// four (docs/DECISIONS.md, "Ten trials").
 const BREATH = 11, BREATH_DEEP = 4;
 function breathing(t) { const f = (((t % BREATH) + BREATH) % BREATH) / BREATH; return f < 0.45 ? -Math.cos(PI * f / 0.45) : f < 0.55 ? 1 : Math.cos(PI * (f - 0.55) / 0.45); }
 
@@ -106,7 +106,7 @@ function paceFrame(dt) {
 // everybody has it at once; where it goes is each visitor's own, over their own head and the way they are looking, a
 // little to one side. It is never seen for what it is, and it is not there for a visitor who has asked for less motion.
 // As first built it went round and round slowly, and Giles could not see it at all; this is what he asked for instead
-// (docs/REMAKE.md).
+// (docs/DECISIONS.md, "Ten trials").
 // speed: metres a second. from, to: how far behind the visitor it begins and how far ahead it ends. aside: how far off
 // the way they look it may go, in radians.
 const SHADE = { speed: 75, from: 25, to: 42, aside: 0.45, deep: 2.2 };
@@ -128,7 +128,7 @@ function shadeFrame(dt) {
 // --- the parting: of the ring ---------------------------------------------------------------
 // While the sleeper stirs, the fog is parted in the low ring, for whoever is there: it goes by where a visitor is, and so
 // two people at one spot see the same. (Until 22 December 2026 it came only to somebody who had stood still in the ring
-// for ten seconds. Giles: "I suspect no visitor will ever actually discover it". docs/REMAKE.md, "The clearing".) In the
+// for ten seconds. Giles: "I suspect no visitor will ever actually discover it". docs/DECISIONS.md, "The fog".) In the
 // low ring the fog is as parted as the sleeper is stirring; from there out to the tall stones less and less; beyond them
 // not at all, and there a visitor sees thick fog with a warm light in it where the ring is (lured() in 10-paint.js). It
 // opens over eight seconds for somebody walking in. It shuts when the stirring ends, or when they walk out: over eighteen

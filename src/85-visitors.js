@@ -40,7 +40,7 @@ const EYES = 1.62;
 // the next), and no further than a neck goes: a visitor may look nearly straight up, and a head does not. at: how high the neck
 // is, in metres, at the figure's middle size. up and down: the most the head tips each way, in radians. Thirty degrees up
 // and fifty-four down are Giles's, chosen with a slider on 1 January 2027: "There's something quite Hainmooresque about not
-// wanting to look too far up." (docs/REMAKE.md, "The people".) The view itself is from EYES whichever way the head tips.
+// wanting to look too far up." (docs/DECISIONS.md, "The people".) The view itself is from EYES whichever way the head tips.
 const NECK = { at: 1.5, up: 30 * PI / 180, down: 54 * PI / 180 };
 let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
 function buildVisitors() {

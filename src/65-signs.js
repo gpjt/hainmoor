@@ -1,7 +1,7 @@
 // ===========================================================================
 // Signs: what people left, and a light that is not a visitor. They were tried
 // behind flags with several other things on 20 and 21 December 2026, and
-// these are the two that Giles kept (docs/REMAKE.md, "Trials", which also
+// these are the two that Giles kept (docs/DECISIONS.md, "Ten trials", which also
 // says what was dropped). Three more that he kept are in 50-sky.js: the
 // breath, what keeps pace, and the dimming that goes over; and the leaning to
 // the middle is in the rags' and the lanterns' shaders. Nothing here is ever a
@@ -45,7 +45,7 @@ function buildLeft() {
 }
 
 // --- a light that is not a visitor ---------------------------------------------------------------
-// "Some lights in the fog are not visitors" (docs/BRIEF.md). About once in five minutes, for fifty seconds, a lantern light
+// "Some lights in the fog are not visitors" (the brief's words). About once in five minutes, for fifty seconds, a lantern light
 // out past the tall stones, at the height a lantern is carried, going slowly about as somebody walking would, with nobody
 // under it. It is not quite a lantern's colour: there is some of the parting's green in it. And it does not gutter when
 // the sleeper stirs, as every lantern does, because no flame is in it. Walk toward it and it draws back, further out, and

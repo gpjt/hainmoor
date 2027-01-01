@@ -1,5 +1,5 @@
 // ===========================================================================
-// The cairn (docs/REMAKE.md, "The cairn"). Out to the north-west, past the
+// The cairn (docs/DESIGN.md, "The cairn"). Out to the north-west, past the
 // pool: a heap of stones too steep to climb, a stake in the top of it, and
 // slumped against the stake a form that might be a body or might be a thing
 // made of sacking. Whichever side a visitor comes from, it is slumped toward

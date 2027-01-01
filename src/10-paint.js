@@ -65,7 +65,7 @@ vec3 farLight(vec3 d) {
   float veil = smoothstep(0.25, 0.75, fbm(vec2(u * 22.0 - uBlown.x * 0.13, v * 30.0 + uBlown.x * 0.02) + 51.0)), seen = come * mix(1.0 - 0.75 * veil, 1.0, come * come * 0.4);
   return vec3(max(house, smoke) * seen, lit * flame * come * mix(1.0 - 0.35 * veil, 1.0, come * 0.4), house * exp(-dot(q, q) / 0.00042) * flame * seen);
 }
-// The light where the ring is (22 December 2026; docs/REMAKE.md, "The clearing"): from out in the fog while the sleeper stirs, a warm light toward the middle stone. uLure: the way to the middle stone from
+// The light where the ring is (22 December 2026; docs/DECISIONS.md, "The fog"): from out in the fog while the sleeper stirs, a warm light toward the middle stone. uLure: the way to the middle stone from
 // the eye (xy: east, south), how strong the light is (z), and how narrow (w: one over the square of half its width, in radians; it is wider from near by).
 // lured(): a colour of the paper, with that light in it, for the direction it is truly seen in: the light is round, and low, and does not lie along the ground
 // to the visitor's feet.
@@ -274,7 +274,7 @@ const standMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
     }` });
 
 // --- under the mound -------------------------------------------------------------------
-// Inside the barrow the paper does not come: it is dark, and each stone is given its light once, in its corners (caveLit
+// Inside the barrow the paper does not come: it is dark, and each stone is given its light once, in its corners (caveLight
 // in 60-stones.js): grey day falling off from the mouth, and from the far end the colour of whatever dream is there (uDream).
 const caveMaterial = () => new THREE.ShaderMaterial({ uniforms: U,
   vertexShader: /* glsl */`

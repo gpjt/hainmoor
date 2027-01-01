@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ---------------------------------------------------------------------------
-// Hainmoor, remade (docs/BRIEF.md, docs/REMAKE.md): a ring of low stones on a
+// Hainmoor (docs/DESIGN.md): a ring of low stones on a
 // moor in fog, with taller, older stones standing round it and a barrow to one
 // side. It is drawn as a watercolour: the fog is the paper. Everything is made
 // by this page when it opens. Units are metres. +Y is up; north is -Z.
@@ -85,7 +85,7 @@ const camera = new THREE.PerspectiveCamera(60, 1, 0.2, 400);
 const viewHalf = () => Math.tan(camera.fov * PI / 360) / camera.zoom;
 camera.rotation.order = 'YXZ';
 
-// --- the lie of the land (docs/remake-plan.svg) --------------------------------------
+// --- the lie of the land (docs/plan.svg) --------------------------------------
 const LOW = 7;                                       // radius of the ring of low stones
 const TALL = 15;                                     // and of the tall ones outside it
 const THICK = 42;                                    // from here out the fog thickens

@@ -20,7 +20,7 @@ const PLACES = [   // name, x, z, heading (0 = north, 90 = west, 180 = south, 27
 // the other end of each asks for its one by name, and place.json lists them all.
 const OFF_MENU = PLACES.slice(3).map((p) => p[0]);
 // The place a name leads to just now. A visitor who asks for the gate of a dream that is not in the barrow at this hour, or for
-// a place that is not here at all, begins lost in the mist (docs/BRIEF.md, "The portals").
+// a place that is not here at all, begins lost in the mist (docs/DESIGN.md, "The portals").
 function placeFor(slug) {
   const i = PLACES.findIndex((p) => wwwadSlug(p[0]) === slug), dream = DREAMS.find((d) => wwwadSlug(d.back) === slug);
   return i < 0 || (dream && dreamsAt(wallClock()).barrow !== dream) ? 0 : i;

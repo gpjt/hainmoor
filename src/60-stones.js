@@ -1,5 +1,5 @@
 // ===========================================================================
-// The stones (docs/remake-plan.svg). A ring of low rounded stones with a flat
+// The stones (docs/plan.svg). A ring of low rounded stones with a flat
 // one in the middle: the holy place, as later people left it. Outside it,
 // far taller, what the builders made: dark slabs, some broken, some gone.
 // Two more of those make a gate on the way in. To the east a barrow. A thorn,

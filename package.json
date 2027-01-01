@@ -1,7 +1,7 @@
 {
   "name": "hainmoor",
   "private": true,
-  "description": "Hainmoor: a henge and a barrow on a moor in fog. A World-wide WAD site.",
+  "description": "Hainmoor: stones and a barrow on a moor in fog, and something under them. A World-wide WAD site.",
   "license": "Apache-2.0",
   "scripts": {
     "build": "node build.mjs",

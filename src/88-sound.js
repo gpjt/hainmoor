@@ -1,6 +1,6 @@
 'use strict';
 // --- what is heard besides the wind ------------------------------------------------------------
-// Two voices, and they disagree (docs/REMAKE.md, "The sound"). The fog is the builders' work, and so is the dark sound
+// Two voices, and they disagree (docs/DESIGN.md, "The sound"). The fog is the builders' work, and so is the dark sound
 // in it: a warning, to turn people away. It is horns: one low one blown again and again, and two higher ones over it,
 // seldom, tuned neither to it nor to each other. When the sleeper stirs the warning falters, and in the parting, where the
 // sleeper is getting through, there is the other voice: a choir, hand drums, and the birds of the forest that was. It
@@ -8,7 +8,7 @@
 // does on a worn drive. When the stirring ends the warning comes back at a blow.
 //
 // All of it is made here from noise and oscillators. Nobody who wrote it has heard it: Giles set its numbers by ear
-// (docs/REMAKE.md, "The sound"), and they are not to be changed without his asking. Until 23 December 2026 the address
+// (docs/DECISIONS.md, "The sound"), and they are not to be changed without his asking. Until 23 December 2026 the address
 // bar could move them, for trying (#warn=, #lure=, #birds=, #drums=, #highs=, #wow=, #ground=, five for the horns' hall,
 // and #solo= for one part alone). He had those taken out, the numbers being chosen.
 //
@@ -35,7 +35,7 @@ const DRUMS = [{ note: 39, every: 0.954, where: -0.5, sure: 0.8, lean: 2 }, { no
 // The warning is horns (since 21 December 2026). Bronze horns with no holes, which can sound only the notes their own
 // tubes have. One long one gives the ground: a single low note, blown again and again, a growl with more in its upper harmonics than in the note. Two shorter
 // ones go over it, high and seldom, on the notes of their own tubes, which are not tuned to the ground's or to each other's: that is the discord, and nobody
-// chose it. They hold a note, waver on it, and slide to the next. TUBE: the ground's note (Hz), and how many semitones above it each high horn's tube is.
+// chose it. They hold a note, waver on it, and take a new breath for the next. TUBE: the ground's note (Hz), and how many semitones above it each high horn's tube is.
 const TUBE = { ground: 69.3, high: [4.6, 7.3] };
 // Each kind of horn: how its loudness shakes (flutter, about 15 times a second; tremble, at trembleAt; rough, about 32), where its bell and head ring (Hz, dB,
 // how narrowly), how much brass there is to the note and how steeply that grows as it is blown harder, where the bell stops carrying harmonics when soft and when
@@ -138,7 +138,7 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
   const blast = (t) => ground.blow(t, [[TUBE.ground, 4.5]], { loud: 0, shape: blasted, lean: [[0, -30], [0.05, 0], [1, -10]], body: 1.2 });                                      // and blown as hard as it can be
   // A high horn: one to four notes of its tube, each held and wavered on, and a new breath for each. It does not go from note to note within a breath: three ways of
   // doing that were built and Giles heard each as false (a cut, "artificial"; a smooth slide, "artificial"; a break with the pitch thrown about, as such horns
-  // measure, "just sound like glitches"). docs/REMAKE.md has them.
+  // measure, "just sound like glitches"). docs/DECISIONS.md, "The horns", has them.
   function phrase(h, t) {
     let p = 3 + Math.floor(r() * 6);
     for (let n = 1 + Math.floor(r() * r() * 4); n > 0; n--) { const long = between(1.6, 6); t = h.horn.blow(t, [[h.tube * p, long]], { loud: between(-6, -2), shape: held, scoop: between(30, 120), lean: waver(long, 45, 0) }) + between(0.25, 0.9);
@@ -227,7 +227,7 @@ function buildMusic(ctx, dest, seed, TURN) {       // TURN: the length of a turn
     // part goes by where the listener is (the parting is of the ring: 50-sky.js), so all this is heard changing on the way in. Out in the fog the horns fall to a half
     // and the ground to a quarter, and the choir is at a half; and choir and drums are fainter the further out (s.away), by a third at the edge. They are heard from where
     // the ring is: s.side, how far to the right of the way the listener faces it lies. (Until 22 December 2026 the horns fell to seven tenths out there and the ground to
-    // four, the choir was at three tenths, and nothing was to one side: docs/REMAKE.md, "The clearing".)
+    // four, the choir was at three tenths, and nothing was to one side: docs/DECISIONS.md, "The levels".)
     const faint = 1 - 0.35 * (s.away || 0);
     let w = stir > 0 ? (1 - 0.92 * part) * (1 - 0.5 * stir) : Math.max(1 - 0.92 * part, 0.9), low = stir > 0 ? Math.pow(1 - part, 2) * (1 - 0.75 * stir) : 1;       // the bass goes from under it first
     let l = Math.min(1, 0.5 * stir + 0.6 * part) * faint, b = part * part, d = stir * DRUM_MIX * faint;

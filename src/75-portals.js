@@ -1,5 +1,5 @@
 // ===========================================================================
-// The ways out (docs/BRIEF.md, "The portals"). They are the sleeper's hunting
+// The ways out (docs/DESIGN.md, "The portals"). They are the sleeper's hunting
 // grounds: what it sees in its dreams.
 //
 // One is always there: the gate, two tall stones beside the way in, with the
@@ -13,7 +13,7 @@
 // the north, or, if it is the drowned city, in the pool, looked down into.
 //
 // Each shows a small picture of the place it leads to, kept as a file beside
-// the page (static/pictures; docs/DESIGN.md says where each comes from). The
+// the page (static/pictures; docs/DESIGN.md, "The pictures", says where each comes from). The
 // place starts without them, and a door leads where it leads whether or not
 // its picture has come. Walking into one navigates the browser to that site,
 // as clicking a link would (wwwad-links.js in wwwad-core).

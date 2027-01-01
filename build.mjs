@@ -6,7 +6,7 @@
 // that folder, and wwwad-core's docs/STATIC.md says how such files are served. What goes into the page is the folder's name
 // and its address, so that the code can ask for a picture by name (wwwadStatic); the page cannot ask a server for them, since
 // it must work with no server at all. Until 17 December 2026 the pictures were written into the page as text, about two
-// fifths of its size. docs/DESIGN.md says where each comes from and how it is remade.
+// fifths of its size. docs/DESIGN.md, "The pictures", says where each comes from.
 import fs from 'node:fs';
 import path from 'node:path';
 import staticFiles from 'wwwad-core/scripts/static.cjs';

@@ -36,7 +36,7 @@
 //                                then (wallClockTo in 90-player.js: the fog's parting, the drums). It is what #clock= in the
 //                                address sets as the page loads; a stop's own wins over that
 //   t: seconds                   the page's own clock, which counts from when the page opened and only the wind, the fog's drift
-//                                and the breath in it go by. Seldom wanted
+//                                and its flicker go by. Seldom wanted
 //   under: y                     the floor at or below this height, for a stop under the barrow's mound (1.5 there)
 //   people: [[x, z, heading, look], ...]   stand-in figures, for work on how people are drawn (the foot of this file)
 //
@@ -47,9 +47,9 @@
 // may give "after", seconds later than the stop's own times: the start, the middle and the end of a stirring are then three
 // shots of one stop. The clocks jump there, and the frames between are not played.
 //
-// test/tour.json and test/tour-phone.json check this file's own tour (npm run test:tour). Change them when the tours change.
+// test/tour.json, test/tour-phone.json and test/tour-gaze.json check this file's own tours (npm run test:tour). Change them when the tours change.
 // ===========================================================================
-// The one tour is the least that the tests can step between: the site needs the means to show something, not a tour of
+// The tour `moor` is the least that the tests can step between: the site needs the means to show something, not a tour of
 // itself. The ring's stop is two seconds before a stirring (turn 6 of the clock, in which the sleeper stirs from 1129.6 for
 // 87.5 seconds: `__dbg.turn(1130)` says so. It is the turn the tests' own clock is in, test/site.cjs).
 const TOURS = {
@@ -57,7 +57,7 @@ const TOURS = {
     ['arrival', 'On arriving', 1, 39, 0, 2],
     ['ring', 'The ring, as it stirs', 0.4, 11.5, 0, 3, { clock: 1127.6 }],
   ],
-  // How a figure's head shows where its visitor is looking, up or down (85-visitors.js, NECK; docs/REMAKE.md, "The people").
+  // How a figure's head shows where its visitor is looking, up or down (85-visitors.js, NECK; docs/DECISIONS.md, "The people").
   // A tour is walked alone, so these are stand-ins: three figures on open ground south of the ring, the first looking up as
   // far as a head tips here (30 degrees), the second level, the third down as far as it tips (54). Giles chose the two limits
   // from a trial of this tour that had one figure and a slider (1 January 2027).
