@@ -499,6 +499,31 @@ route's starting point shows there first.
 
 ## Rules for working here
 
+- **This is the only site kept from here.** Until 1 January 2027 one
+  agent's session kept this site and the Interstice (a repository of
+  its own, `/home/giles/Dev/interstice`). That day Giles had the
+  session copied: the copy keeps the Interstice, and this one keeps
+  Hainmoor. His words: "From now on you keep only Hainmoor: do not
+  change anything in the Interstice's repository, and read it only
+  when I ask." What follows from it:
+  - Where these notes say "both sites" or "here and at the
+    Interstice", that is the record of what was done up to then,
+    and it stays. What has happened at the Interstice since is not
+    known here: ask Giles, and do not go and look.
+  - Each site's pins of the shared code are moved by its own agent
+    from now on, so the two may come to differ.
+  - What this place has from the Interstice is as it was read or
+    copied then, and to bring any of it up to date needs that
+    repository read, so ask him first: the list of dreams in the
+    barrow's doors, and the palace's and Tallowwick's pictures in
+    `static/pictures/`, which are copies of the Interstice's
+    (`docs/REMAKE.md`, "The portals").
+  - The Interstice's door to the moor asks for the place
+    `interstice-gate`. To rename or move that place is a change to
+    their site too: raise it with him.
+  - The two lists of what is to come were kept together. This
+    site's is `docs/REMAKE.md`, "The list", and speaks for Hainmoor
+    only; the Interstice's agent keeps that site's.
 - **Look at what you build.** A 3D scene cannot be reviewed by reading
   code. After any visual change, render pictures with `npm run shot` and
   view them. After any change to geometry or colliders, run

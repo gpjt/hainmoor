@@ -1868,8 +1868,11 @@ pass on, not to build here:
   each other's gaze; "Tests passed OK"): "One issue is that in
   neither of our sites does the pitch of someone's gaze alter how
   their head looks -- we need to address that, but not right now".
-  So it is here, and at the Interstice in its own list, and nothing
-  is built. What is known, read in the code and not tried: a figure
+  So it is here, and nothing is built. (He found it at both sites.
+  Since 1 January 2027 the Interstice has an agent of its own, and
+  that site's half of this was on that site's own list when the
+  two were parted: what comes of this entry is Hainmoor's figure
+  only.) What is known, read in the code and not tried: a figure
   here is one merged shape, drawn many at once, with no head that
   can turn by itself (`buildVisitors` in `src/85-visitors.js`); and
   this page does not tell the server which way up or down its
@@ -1894,8 +1897,10 @@ pass on, not to build here:
   a site has such numbers, since trying is mostly done on a server
   with no sign-in. Here the ones worth it would be how much there is
   of the horns, the choir, the drums and the birds, and the horns'
-  reverberation; in the Interstice, perhaps only the chant. One
-  thing to say with it: a slider is remembered by the browser, as a
+  reverberation. (Of the Interstice it was thought then that
+  perhaps only the chant was worth one: that is that site's to
+  say now.) One thing to say with it: a slider is remembered by
+  the browser, as a
   flag was not, which is the trap the mix already has. He asked
   that he be reminded of this once the template update then on its
   way had been taken in ("you can remind me that we should pass the
@@ -1925,6 +1930,14 @@ pass on, not to build here:
   suggestion pending. I need to decide which direction I prefer."
   So it stays here as it is, not passed on and not withdrawn, until
   he has chosen between the two ways.
+
+  The suggestion came of both sites. Since 1 January 2027 the
+  Interstice has an agent of its own. That site's notes held a
+  shorter account of this, which pointed here for the whole; what
+  they hold now is not known here. So what is written up from
+  here, when he says to, speaks for Hainmoor, and whether the
+  template's keeper gets one note or two is his to say: ask him,
+  so that it is not handed over twice.
 
 Each other thing he named has been taken up and closed, below.
 
