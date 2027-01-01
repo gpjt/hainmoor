@@ -36,21 +36,31 @@ const bloomMaterial = (steady) => new THREE.ShaderMaterial({ uniforms: { ...U, u
 // view is put there (90-player.js, and `worn` at the foot of this file), so that two people who face each other each see
 // the other looking at them. Change it if the figure changes.
 const EYES = 1.62;
+// The head tips about the neck as far as its visitor looks up or down (v.pitch, which the shared code eases from one message to
+// the next), and no further than a neck goes: a visitor may look nearly straight up, and a head does not. at: how high the neck
+// is, in metres, at the figure's middle size. up and down: the most the head tips each way, in radians. Thirty degrees up
+// and fifty-four down are Giles's, chosen with a slider on 1 January 2027: "There's something quite Hainmooresque about not
+// wanting to look too far up." (docs/REMAKE.md, "The people".) The view itself is from EYES whichever way the head tips.
+const NECK = { at: 1.5, up: 30 * PI / 180, down: 54 * PI / 180 };
 let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
 function buildVisitors() {
   const paint = (g, c) => { g.deleteAttribute('uv'); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).map((_, i) => c[i % 3]), 3)); return g; };
   const cloth = [1, 1, 1], face = [1.5, 1.2, 1.0], dark = [0.3, 0.3, 0.3];       // cloth takes each visitor's own cloak colour; the rest are tints of it
   const [lx, ly, lz] = LAMP_AT;
+  // The figure is in two pieces, so that the head can tip: the body, and the head (the hood, its peak and the face), which
+  // turns about the neck. The neck of the hood stays with the body, and the hood's round sits down into it, so no gap opens.
   const figure = mergeGeometries([                         // stands on y = 0, faces +z
     paint(new THREE.CylinderGeometry(0.2, 0.36, 1.4, 10).translate(0, 0.7, 0), cloth),                       // cloak, ground to shoulder
     paint(new THREE.SphereGeometry(0.27, 10, 6).scale(1, 0.42, 0.82).translate(0, 1.39, 0), cloth),            // its fall over the shoulders
     paint(new THREE.CylinderGeometry(0.12, 0.19, 0.2, 8).translate(0, 1.5, -0.01), cloth),                     // neck of the hood
-    paint(new THREE.SphereGeometry(0.15, 10, 8).scale(1, 1.08, 1.12).translate(0, 1.64, -0.02), cloth),        // hood
-    paint(new THREE.ConeGeometry(0.11, 0.26, 8).rotateX(-2.1).translate(0, 1.74, -0.17), cloth),               // and its peak, hanging back
-    paint(new THREE.SphereGeometry(0.1, 8, 6).translate(0, 1.615, 0.07), face),                                // what shows of the face
     paint(new THREE.CylinderGeometry(0.04, 0.045, 0.46, 6).rotateX(1.15).translate(lx - 0.04, 1.17, 0.21), cloth),       // the arm that holds the lantern out
     paint(new THREE.CylinderGeometry(0.006, 0.006, 0.17, 4).translate(lx, ly + 0.17, lz), dark),               // its ring and chain
     paint(new THREE.BoxGeometry(0.115, 0.025, 0.115).translate(lx, ly + 0.085, lz), dark), paint(new THREE.BoxGeometry(0.115, 0.025, 0.115).translate(lx, ly - 0.085, lz), dark),
+  ], false);
+  const head = mergeGeometries([
+    paint(new THREE.SphereGeometry(0.15, 10, 8).scale(1, 1.08, 1.12).translate(0, 1.64, -0.02), cloth),        // hood
+    paint(new THREE.ConeGeometry(0.11, 0.26, 8).rotateX(-2.1).translate(0, 1.74, -0.17), cloth),               // and its peak, hanging back: it swings as the head tips, which is what shows from the side
+    paint(new THREE.SphereGeometry(0.1, 8, 6).translate(0, 1.615, 0.07), face),                                // what shows of the face: it is what shows from in front
   ], false);
   // A figure is painted as a stone is: one uneven wash of its coat's colour, paler where it faces up, gone into the fog with distance.
   const figureVert = (tinted) => /* glsl */`
@@ -59,12 +69,14 @@ function buildVisitors() {
       vec4 w = modelMatrix * instanceMatrix * vec4(position, 1.0); vP = w.xyz; vN = normalize(mat3(modelMatrix * instanceMatrix) * normal);
       vC = instanceColor${tinted ? ' * color' : ''}; gl_Position = projectionMatrix * viewMatrix * w;
     }`;
-  const figures = new THREE.InstancedMesh(figure, new THREE.ShaderMaterial({ uniforms: U, vertexColors: true, vertexShader: figureVert(true), fragmentShader: /* glsl */`
+  const stain = new THREE.ShaderMaterial({ uniforms: U, vertexColors: true, vertexShader: figureVert(true), fragmentShader: /* glsl */`
     precision highp float; varying vec3 vP, vN, vC; ${COMMON}
     void main() {
       vec3 col = vC * (0.8 + 0.45 * fbm(vP.xy * 3.0 + vP.z * 2.0)); col = mix(col, col * 1.7 + 0.06, smoothstep(0.3, 0.95, normalize(vN).y) * 0.5);
       float w = washed(vP); gl_FragColor = vec4(dimmed(mix(col, gone(vP - uEye, w), w), vP), w);
-    }` }), VISITOR_MAX);
+    }` });
+  const figures = new THREE.InstancedMesh(figure, stain, VISITOR_MAX), heads = new THREE.InstancedMesh(head, stain, VISITOR_MAX);
+  figures.name = 'visitor bodies'; heads.name = 'visitor heads';       // named for a test to find
   const lamps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.15, 0.09).translate(lx, ly, lz), new THREE.ShaderMaterial({ uniforms: U, vertexShader: figureVert(false), fragmentShader: /* glsl */`
     precision highp float; varying vec3 vP, vN, vC; ${COMMON}
     void main() { float w = washed(vP) * 0.4; gl_FragColor = vec4(mix(vC, bare(normalize(vP - uEye)), w), 0.0); }` }), VISITOR_MAX);
@@ -72,22 +84,25 @@ function buildVisitors() {
   glowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(VISITOR_MAX * 3), 3)); glowGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(VISITOR_MAX * 3), 3));
   const glowMat = bloomMaterial(false);
   const glows = new THREE.Points(glowGeo, glowMat); glows.renderOrder = 4;
-  const M4 = new THREE.Matrix4(), R = new THREE.Quaternion(), S = new THREE.Vector3(), at = new THREE.Vector3(), C = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0);
-  for (const mesh of [figures, lamps]) { mesh.setColorAt(0, C.setRGB(1, 1, 1)); mesh.count = 0; }
-  for (const mesh of [figures, lamps, glows]) { mesh.frustumCulled = false; scene.add(mesh); }
+  const M4 = new THREE.Matrix4(), TIP = new THREE.Matrix4(), HEAD = new THREE.Matrix4(), R = new THREE.Quaternion(), S = new THREE.Vector3(), at = new THREE.Vector3(), C = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0);
+  for (const mesh of [figures, heads, lamps]) { mesh.setColorAt(0, C.setRGB(1, 1, 1)); mesh.count = 0; }
+  for (const mesh of [figures, heads, lamps, glows]) { mesh.frustumCulled = false; scene.add(mesh); }
+  // The head's place for a body at M4 whose visitor looks `pitch` up from level: turned about the neck. The figure faces +z, so
+  // looking up is a turn the other way about x.
+  const headAt = (body, pitch) => { const tip = -clamp(pitch || 0, -NECK.down, NECK.up); TIP.makeRotationX(tip).setPosition(0, NECK.at * (1 - Math.cos(tip)), -NECK.at * Math.sin(tip)); return HEAD.multiplyMatrices(body, TIP); };
   glowGeo.setDrawRange(0, 0);
   drawVisitors = (list) => {
     const n = Math.min(list.length, VISITOR_MAX), gp = glowGeo.attributes.position, gc = glowGeo.attributes.color;
     for (let i = 0; i < n; i++) {
       const v = list[i], turn_ = v.yaw + PI, cs = Math.cos(turn_), sn = Math.sin(turn_), sy = v.s * v.tall;       // a figure faces +z; a visitor's heading is the way their camera looks, which is -z
       M4.compose(at.set(v.x, v.y + v.bob, v.z), R.setFromAxisAngle(UP, turn_), S.set(v.s, sy, v.s));
-      figures.setMatrixAt(i, M4); lamps.setMatrixAt(i, M4);
-      figures.setColorAt(i, C.setRGB(v.coat[0], v.coat[1], v.coat[2])); lamps.setColorAt(i, C.set(wwwadCleanColour(v.colour)).lerp(C2, 0.35));
+      figures.setMatrixAt(i, M4); lamps.setMatrixAt(i, M4); heads.setMatrixAt(i, headAt(M4, v.pitch));
+      figures.setColorAt(i, C.setRGB(v.coat[0], v.coat[1], v.coat[2])); heads.setColorAt(i, C); lamps.setColorAt(i, C.set(wwwadCleanColour(v.colour)).lerp(C2, 0.35));
       gp.setXYZ(i, v.x + (lx * cs + lz * sn) * v.s, v.y + v.bob + ly * sy, v.z + (-lx * sn + lz * cs) * v.s); C.set(wwwadCleanColour(v.colour)); gc.setXYZ(i, C.r, C.g, C.b);
     }
-    figures.count = lamps.count = n; glowGeo.setDrawRange(0, n);
+    figures.count = heads.count = lamps.count = n; glowGeo.setDrawRange(0, n);
     if (n) {
-      for (const mesh of [figures, lamps]) { mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; }
+      for (const mesh of [figures, heads, lamps]) { mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; }
       gp.needsUpdate = true; gc.needsUpdate = true;
       glowMat.uniforms.uScale.value = renderer.domElement.height / (2 * viewHalf());
     }
@@ -101,7 +116,7 @@ function buildVisitors() {
 const net = wwwadVisitors({
   url: tour ? null : TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a tour is walked alone (82-tour.js); a test can name a server, or say there is none
   camera, view: canvas, headHeight: 2.0,
-  me: () => [P.x, P.gy, P.z, P.yaw],
+  me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, the way they face, and how far up or down they look (which tips their figure's head for the others)
   draw: (list) => drawVisitors(list),
   // The view is from the eyes of the figure the others see this visitor as: each visitor's is drawn a little larger or
   // smaller than the next one's (v.s and v.tall, in drawVisitors above), and `drawn` is how theirs is. The shared code calls

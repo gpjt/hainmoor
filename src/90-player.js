@@ -129,6 +129,7 @@ function zoomTo(times) { camera.zoom = times || 1; camera.updateProjectionMatrix
 function update(dt) {
   clock += dt;
   for (const fn of animated) fn(clock, dt);
+  if (tour) tourFrame();                                   // a stop's stand-in figures, if it has any (82-tour.js)
   soundFollows();
 
   if (walker.mode === 'intro') {                                  // an overview nobody reaches by walking: the test hooks use it, to remake the picture in another scene's portal. a slow walk round the stones at the edge of sight, looking in

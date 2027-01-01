@@ -38,6 +38,7 @@
 //   t: seconds                   the page's own clock, which counts from when the page opened and only the wind, the fog's drift
 //                                and the breath in it go by. Seldom wanted
 //   under: y                     the floor at or below this height, for a stop under the barrow's mound (1.5 there)
+//   people: [[x, z, heading, look], ...]   stand-in figures, for work on how people are drawn (the foot of this file)
 //
 // For pictures of a stop (`npm run check`, then `npm run shot`), a shot names it: {"out":"shots/try.jpg","tour":"moor.ring"}.
 // With "address":"?tour=moor" beside "shots" in the spec the page is opened at that address, as a link opens it, so the tour is
@@ -55,6 +56,14 @@ const TOURS = {
   moor: [
     ['arrival', 'On arriving', 1, 39, 0, 2],
     ['ring', 'The ring, as it stirs', 0.4, 11.5, 0, 3, { clock: 1127.6 }],
+  ],
+  // How a figure's head shows where its visitor is looking, up or down (85-visitors.js, NECK; docs/REMAKE.md, "The people").
+  // A tour is walked alone, so these are stand-ins: three figures on open ground south of the ring, the first looking up as
+  // far as a head tips here (30 degrees), the second level, the third down as far as it tips (54). Giles chose the two limits
+  // from a trial of this tour that had one figure and a slider (1 January 2027).
+  gaze: [
+    ['side', 'Looks, from the side', 4.8, 22, 90, 0, { people: [[0.9, 23.4, 180, 30], [0.9, 22, 180, 0], [0.9, 20.6, 180, -54]] }],
+    ['front', 'Looks, from in front', 5.2, 25.8, 0, 0, { people: [[3.8, 22, 180, 30], [5.2, 22, 180, 0], [6.6, 22, 180, -54]] }],       // east of the way in, clear of the gate: nearer it, the door's sign comes up over the view
   ],
 };
 
@@ -100,4 +109,17 @@ function tourBegin() {
   document.body.classList.add('tour');
   $('tourPrev').onclick = () => tourGo(-1); $('tourNext').onclick = () => tourGo(1); $('tourHere').onclick = () => tourGo(0);
   tourGo(0);
+}
+
+// --- stand-in figures at a stop -----------------------------------------------------------------------------------------
+// A tour is walked alone, so there is nobody in it to look at. A stop may stand figures, for work on how people are drawn:
+// `people: [[x, z, heading, how far up they look], ...]` in its `more`, the last in degrees and 0 if left out. They are
+// drawn as visitors are (drawVisitors in 85-visitors.js), with no names, and are nobody: they are not on the network, do not
+// move, and cannot be walked into or spoken to.
+// Each frame while a tour is open: the stop's stand-ins, if it has any.
+function tourFrame() {
+  const people = (tour.stops[tour.at][6] || {}).people;
+  if (!people) { if (tour.drawn) { drawVisitors([]); tour.drawn = false; } return; }
+  drawVisitors(people.map(([x, z, heading, look], i) => ({ x, y: terrainHeight(x, z), z, yaw: heading * PI / 180, pitch: (look || 0) * PI / 180, s: 1, tall: 1, bob: 0, coat: COATS[i % COATS.length], colour: ['#e8b34a', '#7fb7d9', '#c9d98a'][i % 3] })));
+  tour.drawn = true;
 }

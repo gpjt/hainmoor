@@ -415,7 +415,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     stop, alone (no connection for presence, chat or voice: the `url`
     line in `src/85-visitors.js`), with a bar to step between stops
     (`#tour` in `src/page.html`, in the look of a door's sign). The
-    one tour, `moor`, has two stops, for the tests: where a visitor
+    tour `moor` has two stops, for the tests: where a visitor
     arrives, and the ring two seconds before a stirring. The site
     took the means, not a tour of itself.
   - **A stop can set the wall clock** (`clock`), which the template's
@@ -462,11 +462,41 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     unchanged, and a tour stores nothing in the browser and connects
     to no server (it still fetches three.js, the fonts and the
     pictures, as the page always does).
-  - Not taken: the template's entry of 31 December 2026, "a figure's
-    head tips with its visitor's view" (`headAt` in its
-    `src/80-visitors.js`, and `test/gaze.cjs`). It is the template's
-    answer to the first thing on "The list", which waits on Giles:
-    start from that entry when he takes it up.
+  - The template's entry of 31 December 2026, "a figure's head tips
+    with its visitor's view", was not taken with this and was taken
+    later the same day: the next point.
+  **Deployed** (1 January 2027, commit `057781f`): Giles ran the
+  update ("Done."), and asked from outside, the public page was that
+  build byte for byte.
+- **A figure's head shows whether its visitor is looking up or
+  down** (1 January 2027; `docs/REMAKE.md`, "Where they look", has
+  what Giles decided in his words: read it before changing any of
+  this). It was the first thing worked the new way: a trial in a
+  tour, one stand-in figure and a slider, from which he chose how
+  far a head tips. What the site holds:
+  - `NECK` in `src/85-visitors.js`: thirty degrees up and fifty-four
+    down, and no further. **The two numbers are his** ("There's
+    something quite Hainmooresque about not wanting to look too far
+    up"). The figure is two instanced meshes now, 'visitor bodies'
+    and 'visitor heads', and `headAt` there turns the head about the
+    neck.
+  - **The page sends how far up or down its visitor looks** (the
+    fifth number of `me`), which it did not. It is new in what this
+    site sends to the server and on to the people nearby, so it was
+    raised with him as a thing for his privacy page; he answered
+    that his other sites already send it.
+  - `?tour=gaze`: three stand-in figures at the two limits and
+    level, from the side and from in front. A stop of a tour may
+    stand figures (`people`, at the foot of `src/82-tour.js`), for
+    work on how people are drawn: a tour is walked alone.
+  - `npm run test:gaze` (`test/gaze.cjs`, the template's, reading
+    this site's own meshes): two real pages against the real server.
+    It is part of `npm test`, and like the rest does not build the
+    page. `test/tour-gaze.json`, run by `test:tour`, checks the
+    stand-ins. Their pictures were looked at, and `npm test` passed
+    whole with all of this in.
+  - **Not yet tried by two people on the deployed site**, which is
+    what shows that it reads between visitors.
 - **The barrow shuts a voice in, and nothing else on the moor does
   anything to one** (30 December 2026; `barrowBetween` in
   `src/89-voice.js`; `docs/REMAKE.md`, "The barrow and voices", has
@@ -495,11 +525,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
-  talked it through. Two things are on it (what the barrow does
-  to a voice was on it for a day, 30 December 2026, and is done:
-  above). One is to be built, later: a figure's head should show
-  whether its visitor is looking up or down (30 December 2026: "we
-  need to address that, but not right now"). The other is to pass
+  talked it through. One thing is on it (what the barrow does
+  to a voice, and a head that shows where its visitor looks, were
+  on it and are done: above). It is to pass
   on and not to build: sliders for
   a site's own sound under "Advanced" in the shared sound menu
   (23 December 2026). He was reminded of it once the template
@@ -511,7 +539,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   panel of the site's own, shown only when asked for, nothing
   remembered, and "Do not put your sliders into the shared menu".
   Told so, he kept it pending (30 December 2026): "I need to
-  decide which direction I prefer."
+  decide which direction I prefer." Asked again on 1 January 2027,
+  with the template's way just used for the head's limits: "We can
+  leave pending."
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.
@@ -536,7 +566,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:signs, test:sound, test:barrow, test:presence, test:portal, test:voice, test:tour
+npm test            # check, then test:page, test:walk, test:pictures, test:fog, test:signs, test:sound, test:barrow, test:presence, test:portal, test:voice, test:gaze, test:tour
 npm run serve       # http://127.0.0.1:8767/
 npm run shot -- '{"shots":[{"out":"shots/look.jpg","place":1}]}'     # a picture, to be looked at
 ```
@@ -762,9 +792,10 @@ order, and what should then be seen or heard.
   so no stop shows what a visitor is meant to find by walking (the
   cairn is in no menu, and in no tour).
 
-The one tour there is, `moor`, has two stops and is there for the
-tests to step between (`npm run test:tour`): the site took the means
-to show something, not a tour of itself.
+Two tours are there. `moor` has two stops and is there for the tests
+to step between (`npm run test:tour`): the site took the means to
+show something, not a tour of itself. `gaze` shows what Giles agreed
+for a figure's head (`docs/REMAKE.md`, "Where they look").
 
 ## Owner preferences
 

@@ -879,6 +879,54 @@ it stands does this already. In a stirring every lantern gutters.
 Names are drawn by the shared code and are cleaned by it. (Built;
 seen in the pictures the two-browser test takes.)
 
+### Where they look
+
+A figure's head tips about its neck as far as its visitor looks up
+or down, so that people can read each other's gaze. Giles found the
+lack of it on 30 December 2026, trying the eye heights with two
+devices: "in neither of our sites does the pitch of someone's gaze
+alter how their head looks". Built on 1 January 2027.
+
+- **How far.** Up to thirty degrees up and fifty-four down, and no
+  further, however far the visitor looks (`NECK` in
+  `src/85-visitors.js`). Those are his, chosen from a trial that
+  stood one figure in a tour with a slider for its head, which went
+  to eighty degrees either way: "I think we can go up to 54 down, 30
+  up. There's something quite Hainmooresque about not wanting to
+  look too far up." **Do not change them without his asking.** (The
+  site template's limit is thirty-four each way. By sixty down the
+  head has slid forward off the shoulders.)
+- **How it is drawn.** The figure was one shape and is now two: the
+  body, and the head (the hood, its peak and what shows of the
+  face), which turns about the neck at a metre and a half. The neck
+  of the hood stays with the body, so no gap opens. From the side it
+  is the peak that tells, swinging down behind as the head tips up
+  and lifting as it tips down; from in front, the face rising or
+  sinking and the peak showing over the top. At eight metres in the
+  fog it barely reads, which he was told and let stand. The view
+  itself is from `EYES` whichever way the head tips.
+- **The page sends the look**, as it did not: the fifth number of
+  `me` where `src/85-visitors.js` calls `wwwadVisitors`. So the
+  server, and through it the people nearby, are now told how far up
+  or down a visitor here looks, as they were already told where they
+  stand and which way they face. That bears on his privacy page,
+  which was raised with him; his answer: "All of the other sites
+  already handle gaze pitch, I think, apart from the Interstice...?"
+  So this site now sends what his other sites send. (The page itself
+  was not read again for this: it is his.)
+- **Seeing it.** `?tour=gaze` after the page's address: three
+  stand-in figures, looking up as far as a head goes, level, and
+  down as far as it goes, from the side and from in front
+  (`src/82-tour.js`; a tour is walked alone, so they are nobody).
+  `npm run test:gaze` is two real pages against the real server: one
+  visitor looks up and down, and the other's page must be told and
+  must tip her head as far and no further, about a neck that stays
+  put. It leaves `shots/gaze_*.jpg`. **Not tried yet by two people
+  on the deployed site**, which is what shows that it reads between
+  visitors: two devices, joined in, facing each other a few metres
+  apart; one looks up at the sky and down at the ground, and the
+  other watches the head.
+
 ### The names
 
 How the names over people's heads and what they say look, since 22
@@ -1857,31 +1905,8 @@ middle of "The sound"). Nothing on it is decided, and nothing on it
 is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
-Two things are on it (30 December 2026). The first is to be built
-here, later, once he has talked it through. The second is a thing to
-pass on, not to build here:
-
-- **A figure's head does not show whether its visitor is looking up
-  or down.** Found by Giles on 30 December 2026, trying the eye
-  heights with two devices on the deployed sites (the view is now
-  at the figure's own eyes, so two people facing each other meet
-  each other's gaze; "Tests passed OK"): "One issue is that in
-  neither of our sites does the pitch of someone's gaze alter how
-  their head looks -- we need to address that, but not right now".
-  So it is here, and nothing is built. (He found it at both sites.
-  Since 1 January 2027 the Interstice has an agent of its own, and
-  that site's half of this was on that site's own list when the
-  two were parted: what comes of this entry is Hainmoor's figure
-  only.) What is known, read in the code and not tried: a figure
-  here is one merged shape, drawn many at once, with no head that
-  can turn by itself (`buildVisitors` in `src/85-visitors.js`); and
-  this page does not tell the server which way up or down its
-  visitor looks (`me` there gives four numbers, and the template's
-  gives a fifth, `P.pitch`), so the others' pages are not told
-  either. The shared code hands a site each visitor's `pitch`.
-  Both would have to change, and how far a hooded head tips is a
-  design question for him.
-
+One thing is on it (1 January 2027), and it is a thing to pass on,
+not to build here:
 
 - **Sliders for a site's own sound, under "Advanced".** With the
   trial flags taken out ("The sound", "The flags are gone"), Giles:
@@ -1942,6 +1967,13 @@ pass on, not to build here:
 Each other thing he named has been taken up and closed, below.
 
 Closed, or never a thing of its own:
+
+- **A figure's head shows whether its visitor is looking up or
+  down.** Put on this list on 30 December 2026 ("we need to address
+  that, but not right now"), taken up on 1 January 2027 ("Let's work
+  on that now"), tried by him alone in a tour with a slider, and
+  built the same day with the two limits he chose. Its account, with
+  his words, is "Where they look" under "The people".
 
 - **What the barrow does to a voice.** Put on this list on 30
   December 2026 ("Let's put the wall-aware sound on our list.
