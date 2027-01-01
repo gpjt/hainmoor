@@ -526,23 +526,15 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - **What Giles wants looked at next** is kept in one list:
   `docs/REMAKE.md`, "The list". Add to it when he names something
   for later, with his words; nothing on it is built before he has
-  talked it through. One thing is on it (what the barrow does
-  to a voice, and a head that shows where its visitor looks, were
-  on it and are done: above). It is to pass
-  on and not to build: sliders for
-  a site's own sound under "Advanced" in the shared sound menu
-  (23 December 2026). He was reminded of it once the template
-  update of that day was in, and logged it for later
-  ("there may be other stuff we should do first"): it is not passed
-  on yet. Since then the template has written advice of its own on
-  this (its entry of 26 December 2026, "sliders for the owner to
-  balance a place's sounds"), which goes the other way: a temporary
-  panel of the site's own, shown only when asked for, nothing
-  remembered, and "Do not put your sliders into the shared menu".
-  Told so, he kept it pending (30 December 2026): "I need to
-  decide which direction I prefer." Asked again on 1 January 2027,
-  with the template's way just used for the head's limits: "We can
-  leave pending."
+  talked it through. **Nothing is on it** (1 January 2027). What was
+  on it is closed there, each with where its account is: what the
+  barrow does to a voice, a head that shows where its visitor looks,
+  and a suggestion of sliders for a site's own sound in the shared
+  sound menu, which he closed with nothing passed on ("Temporary
+  sliders to get the right balance are easy for an agent to put
+  together and then delete"): when the sound next needs balancing,
+  make a panel of the site's own for it and delete it afterwards
+  ("Showing the owner", below).
 - If the Places change (`PLACES` in `src/90-player.js`), change
   `place.json` too: the server uses that list to tell a menu jump from an
   impossible move. The portal test checks that the two agree.

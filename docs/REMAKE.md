@@ -1906,10 +1906,15 @@ middle of "The sound"). Nothing on it is decided, and nothing on it
 is to be built before he has talked it through. When something is
 taken up, say so here and say where its account is.
 
-One thing is on it (1 January 2027), and it is a thing to pass on,
-not to build here:
+**Nothing is on it** (1 January 2027).
 
-- **Sliders for a site's own sound, under "Advanced".** With the
+Each thing he named has been taken up and closed, below.
+
+Closed, or never a thing of its own:
+
+- **Sliders for a site's own sound, under "Advanced": closed, and
+  nothing passed on** (1 January 2027; its end is the last paragraph
+  here). With the
   trial flags taken out ("The sound", "The flags are gone"), Giles:
   "We can potentially put sliders into advanced settings for the
   important ones, no?" That section of the sound menu is the shared
@@ -1957,17 +1962,22 @@ not to build here:
   So it stays here as it is, not passed on and not withdrawn, until
   he has chosen between the two ways.
 
-  The suggestion came of both sites. Since 1 January 2027 the
-  Interstice has an agent of its own. That site's notes held a
-  shorter account of this, which pointed here for the whole; what
-  they hold now is not known here. So what is written up from
-  here, when he says to, speaks for Hainmoor, and whether the
-  template's keeper gets one note or two is his to say: ask him,
-  so that it is not handed over twice.
-
-Each other thing he named has been taken up and closed, below.
-
-Closed, or never a thing of its own:
+  **Closed on 1 January 2027, with nothing passed on.** By then the
+  template's way had been used here, for how far a figure's head
+  tips ("Where they look", under "The people"): a slider on the page
+  for a while, the number written into the code, the slider taken
+  out. Asked which of the two ways he wanted, with that one
+  recommended, Giles: "Yes, I think you're right. Temporary sliders
+  to get the right balance are easy for an agent to put together and
+  then delete. Thinking about it, the same could be said of the
+  existing advanced audio. So let's get it off our list here (and
+  I'll do the same on the Interstice)." So when the sound next needs
+  balancing, a panel of the site's own is made for the purpose and
+  deleted afterwards (`CLAUDE.md`, "Showing the owner"), and nothing
+  is asked of the shared menu. He means to put to core's keeper
+  whether "Advanced" in the sound menu should itself go, or be shown
+  only to someone developing a site: that is his and theirs, and
+  nothing here waits on it.
 
 - **A figure's head shows whether its visitor is looking up or
   down.** Put on this list on 30 December 2026 ("we need to address
