@@ -921,11 +921,12 @@ alter how their head looks". Built on 1 January 2027.
   `npm run test:gaze` is two real pages against the real server: one
   visitor looks up and down, and the other's page must be told and
   must tip her head as far and no further, about a neck that stays
-  put. It leaves `shots/gaze_*.jpg`. **Not tried yet by two people
-  on the deployed site**, which is what shows that it reads between
-  visitors: two devices, joined in, facing each other a few metres
-  apart; one looks up at the sky and down at the ground, and the
-  other watches the head.
+  put. It leaves `shots/gaze_*.jpg`. What shows that it reads
+  between visitors is two devices on the deployed site, joined in,
+  facing each other a few metres apart: one looks up at the sky and
+  down at the ground, and the other watches the head. **Giles did
+  that on 1 January 2027**, with commit `f1a8d0e` deployed: "Tested
+  and that looks good!"
 
 ### The names
 

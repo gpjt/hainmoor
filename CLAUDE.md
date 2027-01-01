@@ -495,8 +495,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
     page. `test/tour-gaze.json`, run by `test:tour`, checks the
     stand-ins. Their pictures were looked at, and `npm test` passed
     whole with all of this in.
-  - **Not yet tried by two people on the deployed site**, which is
-    what shows that it reads between visitors.
+  - **Deployed, and tried by Giles with two devices** (1 January
+    2027, commit `f1a8d0e`; asked from outside, the public page was
+    that build byte for byte): "Tested and that looks good!"
 - **The barrow shuts a voice in, and nothing else on the moor does
   anything to one** (30 December 2026; `barrowBetween` in
   `src/89-voice.js`; `docs/REMAKE.md`, "The barrow and voices", has
