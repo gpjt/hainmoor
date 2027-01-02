@@ -88,6 +88,8 @@ him. A test does not know they are right, and nothing here can hear.
   over the eight seconds the fog takes to open, as the dream in the
   pool always did: "Yes, that's exactly right. Just the right level
   of fading in."
+  Both were then looked at by him on the deployed site, through
+  the `dream` tour's stops: "Confirmed good".
 - **The label on a door is kept**, as the shared code draws it. It
   was put to him as explanation, which the rules are against; it was
   not answered in words, and it stands because walking into an

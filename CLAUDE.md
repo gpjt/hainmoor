@@ -27,14 +27,12 @@ moor's own sound are beside each other.
 
 ## Where things stand
 
-- **Deployed**: the build of commit `f1a8d0e` (1 January 2027), which
+- **Deployed**: the build of commit `d1153a7` (2 January 2027), which
   is the last that changed what a visitor meets; asked from outside,
-  the public page was that build byte for byte. **Not yet deployed**
-  (2 January 2027): Vaporum Base as a fifth dream, and the dream in
-  the gap coming up with the parting. That needs the whole update
-  and a restart, since `place.json` has a new place. **Keep this
-  point true**: when he says a deploy is done and it is checked,
-  put the new commit here in place of the old.
+  the public page was that build byte for byte, and the newest
+  picture was served. **Keep this point true**: when he says a
+  deploy is done and it is checked, put the new commit here in place
+  of the old.
 - **Pins**: `wwwad-core` `47b8c79`, `wwwad-walk` `6ef3ccb`, brought up
   to the site template's `CHANGES.md` at its `c0e006f`. The template
   is `gpjt/wwwad-site-template` on GitHub: clone it into a scratch
