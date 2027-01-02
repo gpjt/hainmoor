@@ -27,10 +27,9 @@ moor's own sound are beside each other.
 
 ## Where things stand
 
-- **Deployed**: the build of commit `d1153a7` (2 January 2027), which
+- **Deployed**: the build of commit `2fbdad6` (2 January 2027), which
   is the last that changed what a visitor meets; asked from outside,
-  the public page was that build byte for byte, and the newest
-  picture was served. **Keep this point true**: when he says a
+  the public page was that build byte for byte. **Keep this point true**: when he says a
   deploy is done and it is checked, put the new commit here in place
   of the old.
 - **Pins**: `wwwad-core` `c8f8e23`, `wwwad-walk` `6ef3ccb`, brought up
