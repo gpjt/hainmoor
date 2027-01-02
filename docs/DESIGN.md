@@ -853,8 +853,11 @@ voice), with a bar to step between stops (`#tour` in `src/page.html`).
 `build.mjs` joins wwwad-core's client files, wwwad-walk and
 `src/*.js`, in name order, into `src/page.html`, and writes
 `dist/index.html`: one file. A file of wwwad-core's that `build.mjs`
-does not list is not in the page. `place.json` is what the server is
-told about the place. The test flag is `window.__HAINMOOR_TEST__`;
+does not list is not in the page. Before it writes anything it
+checks that `node_modules` holds the commits `package.json` names,
+and refuses if not; after building it prints a `NOTE` if the server
+has no `.venv` to run from (`docs/DEPLOY.md`, "Updating").
+`place.json` is what the server is told about the place. The test flag is `window.__HAINMOOR_TEST__`;
 the local server is on port 8767.
 
 | File | What is in it |

@@ -56,8 +56,8 @@ once").
    sudo -u wwwad -H bash
    cd /opt/hainmoor
    npm ci --omit=dev
-   npm run build
    uv sync --project node_modules/wwwad-core/server --no-dev
+   npm run build
    exit
    ```
 
@@ -291,8 +291,8 @@ sudo -u wwwad -H bash
 cd /opt/hainmoor
 git pull
 npm ci --omit=dev
-npm run build
 uv sync --project node_modules/wwwad-core/server --no-dev
+npm run build
 exit
 ```
 
@@ -305,25 +305,42 @@ sudo systemctl restart hainmoor
 As one line each:
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/hainmoor && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+sudo -u wwwad -H bash -c "cd /opt/hainmoor && git pull && npm ci --omit=dev && uv sync --project node_modules/wwwad-core/server --no-dev && npm run build"
 sudo systemctl restart hainmoor
 ```
 
 `npm ci` empties `node_modules` and fills it again, which takes the
 server's `.venv` with it; that is why `uv sync` is run every time, and
-why the service is restarted afterwards.
+why the service is restarted afterwards. **Never run `npm ci` here
+without the other two.** A site left with no `.venv` runs on from
+what its server has in memory, looks well, and cannot start again
+after a restart or a reboot: three of Giles's sites were found so
+around 1 January 2027. The build ends with nothing after its `built`
+line; a `NOTE` there means `uv sync` has not run.
 
-**When only this site's own page has changed** (the pins in
-`package.json` and all of `place.json` untouched), the short way is
-enough, with no restart, since the server reads the page from disk for
-each request:
+**When only the page or the files in `static/` have changed**
+(`package.json` and `place.json` untouched), the short way is enough,
+with no restart, since the server reads the page from disk for each
+request:
 
 ```
 sudo -u wwwad -H bash -c "cd /opt/hainmoor && git pull && npm run build"
 ```
 
-**When the pins move, the server and the page go together**: the whole
-update, with the restart.
+**Which of the two it is goes by those two files and nothing else.**
+A commit that moves a shared library's pin changes `package.json`, so
+it is the whole update, whatever the move was for. The build guards
+this: it refuses, writing nothing, when `node_modules` does not hold
+the commits `package.json` names (run the whole update), and it
+prints a `NOTE` when the server has no `.venv` to run from (run the
+`uv sync` part of the whole update now, before the service next
+restarts).
+
+To see that the server is on disk:
+
+```
+ls -l /opt/hainmoor/node_modules/wwwad-core/server/.venv/bin/wwwad-server
+```
 
 A restart drops everyone here for a few seconds. Pages reconnect by
 themselves and denizens rejoin without being asked.

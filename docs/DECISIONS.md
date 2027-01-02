@@ -498,7 +498,9 @@ He heard the horns alone six times. What each hearing settled:
   for it, shown only when the address asks, with the number beside
   each slider, and delete it afterwards. He means to ask core's
   keeper whether "Advanced" in the sound menu should itself go or be
-  for developers only; nothing here waits on it.
+  for developers only. It was done in the shared code on 2 January
+  2027: the section is "Tuning", shown only at `?sound=tune`, and no
+  browser remembers its numbers (`CLAUDE.md`, "Voice").
 - **A place's own sound is not turned down to make voices easier to
   hear.** It was suggested from here to whoever keeps the shared
   code, and refused for every site (22 December 2026): "The idea of

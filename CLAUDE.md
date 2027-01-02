@@ -33,8 +33,9 @@ moor's own sound are beside each other.
   picture was served. **Keep this point true**: when he says a
   deploy is done and it is checked, put the new commit here in place
   of the old.
-- **Pins**: `wwwad-core` `47b8c79`, `wwwad-walk` `6ef3ccb`, brought up
-  to the site template's `CHANGES.md` at its `c0e006f`. The template
+- **Pins**: `wwwad-core` `c8f8e23`, `wwwad-walk` `6ef3ccb`, brought up
+  to the site template's `CHANGES.md` at its `0912cbf` (its
+  `agents-size.mjs` is not taken: "Keeping the notes", below). The template
   is `gpjt/wwwad-site-template` on GitHub: clone it into a scratch
   folder to read it. Its `CHANGES.md` is the list of what a site
   takes, newest first, and each entry names the commits to pin to.
@@ -217,13 +218,17 @@ raise it with him if a change would touch one.
   anything else, keeps what is said from anyone.** A voice the barrow
   silences is still sent to every page within the radius.
 - **`SOUND_SETTINGS` in `src/89-voice.js` is his, by ear.** He copies
-  it from the sound menu on the deployed site ("Advanced", "Copy
-  settings as JSON"). What he copies goes there whole, in place of
-  what is there. Then ask him to press "Reset the mix" and "Reset
-  advanced" in his own browser, or he hears the mix twice over: his
-  remembered sliders on top of the site's. A number that does not fit
-  its range is named in a console warning, on which the voice test
-  fails.
+  it from the sound menu on the deployed site, under "Tuning", which
+  is shown only when the address ends `?sound=tune`
+  (`https://hainmoor.gpjt.dev/?sound=tune`). Signing in comes back to
+  the plain address, so he signs in and joins in first and then opens
+  that one; nothing moved under "Tuning" is remembered, so he presses
+  "Copy settings as JSON" before leaving the page. What he copies
+  goes there whole, in place of what is there. Then ask him to press
+  "Reset the mix" in his own browser, which still remembers the two
+  sliders for how loud, or he hears the mix twice over: his sliders
+  on top of the site's. A number that does not fit its range is named
+  in a console warning, on which the voice test fails.
 - **Do not change `MASTER` in `src/90-player.js` to set the moor
   against voices**: that is what the mix is for.
 - **No test can hear.** What is heard is tried by people, on the
@@ -433,7 +438,14 @@ agreed for a figure's head (`docs/DECISIONS.md`, "The people"), and
 - Commit or push only when asked, and each asking is for that commit
   only. Commit directly to `main`.
 - He deploys, by hand (`docs/DEPLOY.md`, "Updating"): tell him which
-  of the two ways a change needs. When he says it is done, ask the
+  of the two ways a change needs, by one test alone: are
+  `package.json` or `place.json` touched? Then it is the whole
+  update. **Give the commands to deploy, and what to try after them,
+  only once what they deploy is pushed**: ask whether to commit and
+  push in a message with no deploy command in it, and give the
+  commands in the message that reports the push. A command that
+  stands above a closing question is easily run before the question
+  is read. When he says it is done, ask the
   public page from outside and compare it with the build of the
   commit (`docs/DEPLOY.md` has the line; the working copy must be at
   the commit he deployed, with nothing changed in `src/`, comments
@@ -464,6 +476,13 @@ else.
   short.** It is not a diary: when something is built, its account
   goes in `docs/DESIGN.md` in place of what was there, and only a
   rule that an agent must know every time comes here.
+  One coding agent (Codex) loads only the first 32,768 bytes of a
+  project's instructions and works on as if the rest were not there;
+  this file was some 27,000 on 2 January 2027 (`wc -c CLAUDE.md`). The
+  template has a check of that size for its `AGENTS.md`
+  (`agents-size.mjs`, which warns past 26,000), **not taken here**:
+  if this file grows, move a long section ("Showing the owner" is
+  the longest) to a guide under `docs/` before it nears the limit.
 - **Write the place as it is, not the story of getting there.** "The
   fog shuts over eighteen seconds", not "on 22 December the fog was
   changed to shut over eighteen seconds". The day belongs with a

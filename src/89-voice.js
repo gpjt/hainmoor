@@ -18,12 +18,13 @@
 
 // How a voice sounds on the moor, and how loud voices and the moor's own sound are for a visitor who has touched nothing.
 // These are Giles's, set by ear on the deployed site with two devices on 22 December 2026, in the sound menu, and copied
-// from it ("Advanced", "Copy settings as JSON"): nothing here can hear, so they are his to change. What he copies goes
+// from it ("Copy settings as JSON", under "Tuning", which the menu shows only when the page's address ends ?sound=tune, and
+// of which no browser remembers anything): nothing here can hear, so they are his to change. What he copies goes
 // here whole, in place of what is here. The voice code takes its own numbers from it (`tune`: how much the far ear hears
 // of someone to one side, and the reverb: a little of it, long and dull, beginning late, and carrying far) and the sound
 // controls take theirs (`mix`: the moor at 75% of what 90-player.js makes, voices at full). Both sliders in the menu read
-// 100% at this mix. After a change here he presses "Reset the mix" and "Reset advanced" in his own browser, which still
-// remembers his sliders, or he hears the mix twice over.
+// 100% at this mix. After a change here he presses "Reset the mix" in his own browser, which still remembers those two
+// sliders, or he hears the mix twice over.
 const SOUND_SETTINGS = {"backgroundPercent":75,"voicesPercent":100,"farEar":0.3,"farDelay":true,"farDelayMs":1,"reverb":0.1,"reverbSeconds":1.7,"reverbBright":3000,"reverbDelayMs":70,"reverbFar":0.2};
 
 // --- what the barrow does to a voice (30 December 2026) ----------------------------------------------------------------
