@@ -27,13 +27,18 @@ const PORTALS = [
   { key: 'nerathis', label: 'Nerathis', href: PORTAL_HREF.nerathis || 'https://nerathis.gpjt.dev/', arrive: 'hainmoor-door', back: 'Nerathis gate', picture: 'portal-nerathis.jpg', aspect: 328 / 400, glow: [0.16, 0.74, 0.68] },
   { key: 'palazzo', label: 'the Palazzo Lariano', href: PORTAL_HREF.palazzo || 'https://palazzo.gpjt.dev/', arrive: 'hainmoor-door', back: 'Palazzo gate', picture: 'portal-palazzo.jpg', aspect: 896 / 672, glow: [1.0, 0.78, 0.42] },
   { key: 'tallowwick', label: 'Tallowwick', href: PORTAL_HREF.tallowwick || 'https://tallowwick.gpjt.dev/', arrive: 'hainmoor-door', back: 'Tallowwick gate', picture: 'portal-tallowwick.jpg', aspect: 896 / 672, glow: [1.0, 0.5, 0.18] },
+  { key: 'vaporum', label: 'Vaporum Base', href: PORTAL_HREF.vaporum || 'https://vaporum.gpjt.dev/', arrive: 'hainmoor-door', back: 'Vaporum gate', picture: 'portal-vaporum.jpg', aspect: 896 / 672, glow: [0.95, 0.71, 0.37] },
 ];
 const DREAMS = PORTALS.slice(1);
 
 // --- which dreams are here just now ----------------------------------------------------
 const DREAM_TURN = 1200;
+// The 618 was chosen, when Vaporum Base became the fifth dream, so that the turns the tests look at hold what they held
+// with four: Nerathis in the parting in turn 0, the street in the barrow and the palace in the parting in turn 1 (the tests'
+// own clock, 1205), Tallowwick in the barrow in turn 2. Vaporum Base is in the barrow in turn 3 and in the parting in turn 5.
+// A dream added or taken away moves every turn: find a number again that keeps those (test/fog.json checks them).
 function dreamsAt(t) {                                     // the dream in the barrow and the one in the parting at clock time t: never the same one
-  const r = mulberry32(Math.floor(t / DREAM_TURN) * 104729 + 5), i = (r() * DREAMS.length) | 0, j = (i + 1 + ((r() * (DREAMS.length - 1)) | 0)) % DREAMS.length;
+  const r = mulberry32(Math.floor(t / DREAM_TURN) * 104729 + 618), i = (r() * DREAMS.length) | 0, j = (i + 1 + ((r() * (DREAMS.length - 1)) | 0)) % DREAMS.length;
   return { barrow: DREAMS[i], parting: DREAMS[j] };
 }
 let dreams = dreamsAt(wallClock());
@@ -120,7 +125,7 @@ function buildPortals() {
     shows(gateSheet, PORTALS[0]); shows(doorSheet, dreams.barrow); U.uDream.value.setRGB(...dreams.barrow.glow);
     const drowned = dreams.parting.key === 'nerathis';       // the drowned city is looked down into; anything else stands in the gap
     shows(gapSheet, dreams.parting); shows(poolSheet, dreams.parting);
-    gapSheet.visible = !drowned && fog.eased > 0.01; gapSheet.material.uniforms.uShow.value = 1;
+    gapSheet.visible = !drowned && fog.eased > 0.01; gapSheet.material.uniforms.uShow.value = fog.eased;       // it comes up as the fog parts and goes as it shuts, as the one in the pool does: shown whole from the first, it jumped into being
     poolSheet.material.uniforms.uShow.value = drowned ? fog.eased : 0;
   });
 }

@@ -474,22 +474,43 @@ site, as clicking a link would.
   (`dreamsAt`). It can be walked into at any time.
 - **A third, only in the parting**: another dream, never the one in
   the barrow, in the gap to the north of the ring, or in the pool,
-  looked down into, if it is Nerathis, the drowned city. With the fog
-  shut it is not there and cannot be walked into.
+  looked down into, if it is Nerathis, the drowned city. It comes up
+  as the fog parts, over the eight seconds that takes, and goes as
+  the fog shuts, over eighteen (`uShow`, which is `fog.eased`). With
+  the fog shut it is not there, and it cannot be walked into until
+  the fog is a third open.
 - **The dreams** are every other site: Amagasa Street, Nerathis, the
-  Palazzo Lariano and Tallowwick (`PORTALS`).
+  Palazzo Lariano, Tallowwick and Vaporum Base (`PORTALS`).
+- **Which dream is where** is drawn afresh for each turn from a seed
+  (`dreamsAt`). The seed's number was chosen so that the turns the
+  tests look at hold particular dreams: a dream added or taken away
+  moves every turn, and a number that keeps them must be found again
+  (the comment there says which turns; `test/fog.json` checks them).
+- `?tour=dream.barrow`, `?tour=dream.door` and `?tour=dream.parting`
+  show a dream in the barrow from the passage, its door close to,
+  and the dream in the gap from two seconds before the sleeper
+  stirs. At those clocks the dream is Vaporum Base.
 - **Arriving.** Another site's door asks for a place here by name.
   `interstice-gate` is three metres in front of the gate. A dream's
   gate (`amagasa-gate`, `nerathis-gate`, `palazzo-gate`,
-  `tallowwick-gate`) is the barrow's chamber if that dream is in the
+  `tallowwick-gate`, `vaporum-gate`) is the barrow's chamber if that dream is in the
   barrow just now; otherwise, and for any name the place does not
   have, the visitor begins lost in the mist (`placeFor` in
   `src/90-player.js`). "Barrow chamber" is kept so that old links
   still lead there.
 - **Going.** Each door asks the other site for a place by name
-  (`arrive` in `PORTALS`). On 20 December 2026 the palace and
-  Tallowwick had no such place and no door back; whether they have
-  since is not known here.
+  (`arrive` in `PORTALS`).
+- **A dream need not have a door back.** The doors are what the
+  sleeper sees, and nobody at the other end built one: a site it
+  dreams of may have no door to the moor at all, and that is not a
+  fault to be mended (`docs/DECISIONS.md`, "The place"). The
+  Interstice, Amagasa Street and Nerathis each have a door to the
+  moor, with a picture of it ("The pictures", below). On 20 December
+  2026 the palace and Tallowwick had none, and no place for a visitor
+  from the moor to arrive at; whether they have since is not known
+  here, and need not be. Nor is it known whether Vaporum Base has the
+  place its door asks for (`hainmoor-door`) or a door to the moor:
+  its repository has not been read.
 - **The Places menu** has three: the moor (the start), the ring and
   the barrow. The places by doors are left out (`OFF_MENU`), so that
   doors are found by walking.
@@ -504,11 +525,16 @@ site, as clicking a link would.
 ### The pictures
 
 Each door shows a small picture of the place it leads to, because
-code here cannot draw another site's scene. They are five files in
+code here cannot draw another site's scene. They are six files in
 `static/pictures/`, served beside the page and not part of it
 (`place.json` lists the folder under `static`; wwwad-core's
 `docs/STATIC.md` is the account of such files).
 
+- **The files are plain pictures, and the door does the styling as
+  it draws one** (`SHEET_FRAG` in `src/75-portals.js`): without its
+  small detail, swimming a little; bright and guttering in the
+  barrow's dark; a stain of colour in the parted haze; ink on the
+  fog for the Interstice. A door cuts a picture down to its middle.
 - **A door does not wait for its picture.** The place starts without
   them. Without its picture the barrow's doorway glows in the dream's
   colour and the other doors show nothing, and each leads where it
@@ -521,14 +547,20 @@ code here cannot draw another site's scene. They are five files in
   (18 December 2026); Nerathis's in its own; the street's is the
   picture the palace showed of it; the palace's and Tallowwick's are
   copies of the Interstice's pictures of those sites (20 December
-  2026). To remake one needs another site's repository, which is not
+  2026), and so is Vaporum Base's (2 January 2027, at Giles's
+  asking). To remake one needs another site's repository, which is not
   this session's to read: ask Giles (`CLAUDE.md`, "Rules for working
   here"). A replaced picture needs no build.
 - **Opened from disk, with no server, the doors have no pictures.**
   Giles (17 December 2026): opening the page from a file is an edge
   case that need not be supported.
-- Whether the other sites' pictures of the moor have been remade
-  since the remake is not known here.
+- **The other sites' pictures of the moor are of the place as it
+  was remade.** The Interstice's was taken here on 22 December 2026
+  (the view on the path between the tall stones), while this session
+  kept that site; Amagasa Street's and Nerathis's are up to date on
+  Giles's word (2 January 2027). They are those sites' own files:
+  whatever changes here later is in them only when their keepers
+  take it.
 
 ## The people
 
@@ -805,10 +837,11 @@ voice), with a bar to step between stops (`#tour` in `src/page.html`).
   this: the tests count on it.
 - **A stop can stand figures** (`people`), for work on how people are
   drawn: a tour is walked alone.
-- Two tours are there. `moor` has two stops and is for the tests to
-  step between. `gaze` shows three stand-in figures looking up as far
-  as a head goes, level, and down as far as it goes, from the side
-  and from in front.
+- Three tours are there. `moor` has two stops and is for the tests
+  to step between. `gaze` shows three stand-in figures looking up as
+  far as a head goes, level, and down as far as it goes, from the
+  side and from in front. `dream` shows a dream in the barrow and in
+  the gap ("The portals").
 - **A tour on the published site can be opened by anyone who has its
   address**: no stop shows what a visitor is meant to find by
   walking.

@@ -29,10 +29,10 @@ moor's own sound are beside each other.
 
 - **Deployed**: the build of commit `f1a8d0e` (1 January 2027), which
   is the last that changed what a visitor meets; asked from outside,
-  the public page was that build byte for byte. Since then the notes
-  were rearranged, which changed comments in the source and so the
-  page, in its comments only: until Giles next updates, the public
-  page differs from the build of the head in those. **Keep this
+  the public page was that build byte for byte. **Not yet deployed**
+  (2 January 2027): Vaporum Base as a fifth dream, and the dream in
+  the gap coming up with the parting. That needs the whole update
+  and a restart, since `place.json` has a new place. **Keep this
   point true**: when he says a deploy is done and it is checked,
   put the new commit here in place of the old.
 - **Pins**: `wwwad-core` `47b8c79`, `wwwad-walk` `6ef3ccb`, brought up
@@ -124,7 +124,7 @@ route's starting point shows there first.
   - What has happened at another site is not known here: ask him,
     and do not go and look.
   - What this place has from other sites is as it was copied: the
-    list of dreams in the barrow's doors and the five pictures in
+    list of dreams in the barrow's doors and the six pictures in
     `static/pictures/` (`docs/DESIGN.md`, "The portals"). To bring
     any of it up to date needs another repository read, so ask him
     first.
@@ -177,7 +177,7 @@ route's starting point shows there first.
   below).
 - No real brands, people or copied artwork. At present, textures
   are painted in code; a picture of our own (a photograph Giles took,
-  say) may be used where it is the better way. The five pictures in
+  say) may be used where it is the better way. The six pictures in
   `static/pictures/` are the views through the doors, rendered from
   the other sites' own scenes (`docs/DESIGN.md`, "The pictures"). No
   recorded music that is not ours: the sound is made in the page.
@@ -420,10 +420,11 @@ order, and what should then be seen or heard.
   so no stop shows what a visitor is meant to find by walking (the
   cairn is in no menu, and in no tour).
 
-Two tours are there. `moor` has two stops and is there for the tests
-to step between (`npm run test:tour`): the site took the means to
-show something, not a tour of itself. `gaze` shows what Giles agreed
-for a figure's head (`docs/DECISIONS.md`, "The people").
+Three tours are there. `moor` has two stops and is there for the
+tests to step between (`npm run test:tour`): the site took the means
+to show something, not a tour of itself. `gaze` shows what Giles
+agreed for a figure's head (`docs/DECISIONS.md`, "The people"), and
+`dream` a dream in each of its two doors ("The place", there).
 
 ## Owner preferences
 

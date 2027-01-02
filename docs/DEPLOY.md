@@ -135,7 +135,7 @@ once").
 
 ## The portals' pictures
 
-The views through the portals are five pictures in `static/pictures`,
+The views through the portals are six pictures in `static/pictures`,
 which `place.json` lists as the site's static files (wwwad-core's
 `docs/STATIC.md` is the account of those). The page asks for each at
 `/static/pictures/` once it has started. A portal whose picture does not

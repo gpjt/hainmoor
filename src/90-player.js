@@ -14,7 +14,7 @@ const PLACES = [   // name, x, z, heading (0 = north, 90 = west, 180 = south, 27
   ['The ring', 0.4, 11.5, 0, 3], ['The barrow', BARROW.face - 5.5, BARROW.cz + 0.4, 268, 1],
   ['Interstice gate', -2.6, 28.4, 331, 2],                  // three metres in front of the gate, as if having stepped out of it and turned to the path: looking along it toward the ring
   ['Barrow chamber', ...CHAMBER],                           // kept so that old links to it still lead there
-  ['Amagasa gate', ...CHAMBER], ['Nerathis gate', ...CHAMBER], ['Palazzo gate', ...CHAMBER], ['Tallowwick gate', ...CHAMBER],       // where each dream's site sends people, when that dream is in the barrow
+  ['Amagasa gate', ...CHAMBER], ['Nerathis gate', ...CHAMBER], ['Palazzo gate', ...CHAMBER], ['Tallowwick gate', ...CHAMBER], ['Vaporum gate', ...CHAMBER],       // where each dream's site sends people, when that dream is in the barrow
 ];
 // Places by doors are left out of the Places menu, so that doors are found by walking. They are still places: the site at
 // the other end of each asks for its one by name, and place.json lists them all.

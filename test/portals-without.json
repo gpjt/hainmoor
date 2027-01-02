@@ -1,6 +1,6 @@
 {"w":900,"h":600,"noStatic":true,"eval":[
-{"js":"window.__dbg.loaded()","expect":[false,false,false,false,false]},
-{"js":"window.__dbg.portals()","expect":{"interstice":false,"amagasa":false,"nerathis":false,"palazzo":false,"tallowwick":false}}
+{"js":"window.__dbg.loaded()","expect":[false,false,false,false,false,false]},
+{"js":"window.__dbg.portals()","expect":{"interstice":false,"amagasa":false,"nerathis":false,"palazzo":false,"tallowwick":false,"vaporum":false}}
 ],"shots":[
 {"out":"shots/portal_interstice_without.png","ui":0,"walk":[-1.2,29.2],"yaw":62,"pitch":8,"part":0,"clock":1205,"t":4},
 {"out":"shots/portal_amagasa_without.png","ui":0,"walk":[29.6,-5],"yaw":270,"under":1.5,"part":0,"clock":1205,"t":4},

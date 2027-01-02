@@ -65,6 +65,15 @@ const TOURS = {
     ['side', 'Looks, from the side', 4.8, 22, 90, 0, { people: [[0.9, 23.4, 180, 30], [0.9, 22, 180, 0], [0.9, 20.6, 180, -54]] }],
     ['front', 'Looks, from in front', 5.2, 25.8, 0, 0, { people: [[3.8, 22, 180, 30], [5.2, 22, 180, 0], [6.6, 22, 180, -54]] }],       // east of the way in, clear of the gate: nearer it, the door's sign comes up over the view
   ],
+  // A dream in each of its two doors (75-portals.js): at the far end of the barrow, and in the gap north of the ring, where
+  // it comes up as the fog parts. Giles judged Vaporum Base as a dream by these, and how the door in the gap comes up
+  // (2 January 2027; docs/DECISIONS.md, "The place"). The clocks are turns in which Vaporum Base is the dream: turn 3 for the
+  // barrow, and turn 5 for the gap, two seconds before the sleeper stirs at 6225.3 (test/fog.json checks the turns).
+  dream: [
+    ['barrow', 'The dream in the barrow', 24.5, -5, 270, 0, { under: 1.5, clock: 3605 }],
+    ['door', 'Its door, close to', 29.6, -5, 270, 0, { under: 1.5, clock: 3605 }],
+    ['parting', 'The dream in the parting', -2.4, -9, 15, 8, { clock: 6223.3 }],
+  ],
 };
 
 // Which tour was asked for, by the page's address: the tour's name, then a stop's if one is named. A stop's name need only be

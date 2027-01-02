@@ -12,7 +12,8 @@
     {"name": "Amagasa gate", "p": [30.9, 0.46, -5], "yaw": 90},
     {"name": "Nerathis gate", "p": [30.9, 0.46, -5], "yaw": 90},
     {"name": "Palazzo gate", "p": [30.9, 0.46, -5], "yaw": 90},
-    {"name": "Tallowwick gate", "p": [30.9, 0.46, -5], "yaw": 90}
+    {"name": "Tallowwick gate", "p": [30.9, 0.46, -5], "yaw": 90},
+    {"name": "Vaporum gate", "p": [30.9, 0.46, -5], "yaw": 90}
   ],
   "static": [
     {"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"}

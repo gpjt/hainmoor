@@ -67,6 +67,27 @@ him. A test does not know they are right, and nothing here can hear.
   are dreams, and the list of dreams is every site there is. They
   come and go by the clock (his idea). A visitor who comes by a door
   that is not there just now is lost in the mist (his idea).
+- **A dream need not have a door back** (2 January 2027). Asked
+  whether the palace's and Tallowwick's lack of a door to the moor
+  was something left undone: "the idea was that the sleeper would
+  see other worlds in its dreams and manifest portals to them, but
+  they would not necessarily have portals back." So a site with no
+  door here is not a gap, and no other site is asked to add one.
+- **Vaporum Base is the fifth dream** (2 January 2027): "Yes, lets
+  add vaporum." Its picture is the Interstice's picture of it,
+  unchanged, at his asking ("look at the Interstice's and then
+  stylise it": the door does the styling, as for every dream). Seen
+  in the barrow and in the gap: "I think that it works." It was put
+  to him that close to, the door shows the lounge's chairs and
+  nothing that says the Moon, and that its light is near the
+  palace's amber; he took it as it is.
+- **The dream in the gap comes up with the parting** (2 January
+  2027). Until then it was shown whole from the moment the fog began
+  to part, for every dream; he saw it with Vaporum Base: "in the
+  ring, it seems to suddenly jump into existence". Now it comes up
+  over the eight seconds the fog takes to open, as the dream in the
+  pool always did: "Yes, that's exactly right. Just the right level
+  of fading in."
 - **The label on a door is kept**, as the shared code draws it. It
   was put to him as explanation, which the rules are against; it was
   not answered in words, and it stands because walking into an
